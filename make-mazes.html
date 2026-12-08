@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable Maze Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --path: #52525b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .maze-stage {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .maze-badges {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .badge-start {
+      padding: 3px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--soft);
+    }
+
+    .badge-end {
+      padding: 3px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .maze-canvas-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg#mazeSvg {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .maze-stage {
+        flex: 0 0 auto;
+      }
+
+      .maze-badges {
+        font-size: 11px;
+      }
+
+      .maze-canvas-wrap {
+        flex: 0 0 auto;
+        height: 340px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .maze-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .maze-canvas-wrap {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .badge-start {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .maze-stage {
+        gap: 4px !important;
+      }
+      body.print-landscape .maze-badges {
+        font-size: 11px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#mazes" class="back-link">&larr; Back</a>
+      <label>
+        Difficulty
+        <select id="sizeSelect">
+          <option value="10">Easy (10&times;10)</option>
+          <option value="15" selected>Medium (15&times;15)</option>
+          <option value="20">Challenge (20&times;20)</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="solutionToggle">
+        Show Solution
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="newMazeBtn">New Maze</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Puzzle Maze</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="maze-stage">
+      <div class="maze-badges">
+        <span class="badge-start">START (Top-Left)</span>
+        <span class="badge-end">FINISH (Bottom-Right)</span>
+      </div>
+      <div class="maze-canvas-wrap">
+        <svg id="mazeSvg" viewBox="0 0 600 600" aria-label="Printable puzzle maze"></svg>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Puzzle Maze</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const sizeSelect = document.getElementById("sizeSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const solutionToggle = document.getElementById("solutionToggle");
+    const newMazeBtn = document.getElementById("newMazeBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const mazeSvg = document.getElementById("mazeSvg");
+
+    let currentMaze = null;
+
+    function generateMaze(n) {
+      const grid = Array.from({ length: n }, () =>
+        Array.from({ length: n }, () => ({
+          visited: false,
+          walls: [true, true, true, true],
+          parent: null
+        }))
+      );
+
+      const dirs = [
+        { dr: -1, dc: 0, wall: 0, opp: 2 },
+        { dr: 0, dc: 1, wall: 1, opp: 3 },
+        { dr: 1, dc: 0, wall: 2, opp: 0 },
+        { dr: 0, dc: -1, wall: 3, opp: 1 }
+      ];
+
+      const stack = [[0, 0]];
+      grid[0][0].visited = true;
+
+      while (stack.length > 0) {
+        const [r, c] = stack[stack.length - 1];
+        const neighbors = [];
+
+        for (const d of dirs) {
+          const nr = r + d.dr;
+          const nc = c + d.dc;
+          if (nr >= 0 && nr < n && nc >= 0 && nc < n && !grid[nr][nc].visited) {
+            neighbors.push({ nr, nc, d });
+          }
+        }
+
+        if (neighbors.length === 0) {
+          stack.pop();
+        } else {
+          const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+          grid[r][c].walls[pick.d.wall] = false;
+          grid[pick.nr][pick.nc].walls[pick.d.opp] = false;
+          grid[pick.nr][pick.nc].visited = true;
+          grid[pick.nr][pick.nc].parent = [r, c];
+          stack.push([pick.nr, pick.nc]);
+        }
+      }
+
+      grid[0][0].walls[0] = false;
+      grid[n - 1][n - 1].walls[2] = false;
+
+      const path = [];
+      let curr = [n - 1, n - 1];
+      while (curr) {
+        path.push(curr);
+        curr = grid[curr[0]][curr[1]].parent;
+      }
+      path.reverse();
+
+      return { n, grid, path };
+    }
+
+    function renderMaze() {
+      if (!currentMaze) return;
+      const { n, grid, path } = currentMaze;
+      const pad = 16;
+      const boardSize = 600 - pad * 2;
+      const cell = boardSize / n;
+
+      let parts = [];
+
+      parts.push(`<rect x="${pad}" y="${pad}" width="${cell}" height="${cell}" fill="#f1f5f9" />`);
+      parts.push(`<rect x="${pad + (n - 1) * cell}" y="${pad + (n - 1) * cell}" width="${cell}" height="${cell}" fill="#e5e7eb" />`);
+
+      if (solutionToggle.checked && path.length > 1) {
+        const points = path
+          .map(([r, c]) => `${(pad + (c + 0.5) * cell).toFixed(1)},${(pad + (r + 0.5) * cell).toFixed(1)}`)
+          .join(" ");
+        parts.push(
+          `<polyline points="${points}" fill="none" stroke="#52525b" stroke-width="${Math.max(3, cell * 0.24).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />`
+        );
+      }
+
+      let wallLines = [];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const x1 = pad + c * cell;
+          const y1 = pad + r * cell;
+          const x2 = x1 + cell;
+          const y2 = y1 + cell;
+          const w = grid[r][c].walls;
+
+          if (w[0]) wallLines.push(`M${x1.toFixed(1)},${y1.toFixed(1)}H${x2.toFixed(1)}`);
+          if (w[1]) wallLines.push(`M${x2.toFixed(1)},${y1.toFixed(1)}V${y2.toFixed(1)}`);
+          if (w[2]) wallLines.push(`M${x1.toFixed(1)},${y2.toFixed(1)}H${x2.toFixed(1)}`);
+          if (w[3]) wallLines.push(`M${x1.toFixed(1)},${y1.toFixed(1)}V${y2.toFixed(1)}`);
+        }
+      }
+
+      parts.push(
+        `<path d="${wallLines.join(" ")}" stroke="#1f2937" stroke-width="${n >= 20 ? 2 : 2.5}" stroke-linecap="square" fill="none" />`
+      );
+
+      mazeSvg.innerHTML = parts.join("");
+    }
+
+    function buildNewMaze() {
+      const n = parseInt(sizeSelect.value, 10);
+      currentMaze = generateMaze(n);
+      renderMaze();
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    sizeSelect.addEventListener("change", buildNewMaze);
+    newMazeBtn.addEventListener("click", buildNewMaze);
+    solutionToggle.addEventListener("change", renderMaze);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    buildNewMaze();
+    applySettings();
+  </script>
+</body>
+</html>

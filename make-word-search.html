@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Search Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .puzzle-layout {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 205px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .letter-puzzle {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      max-height: 100%;
+      display: grid;
+      border: 2px solid var(--ink);
+    }
+
+    .puzzle-cell {
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .puzzle-cell.found-hint {
+      background: var(--soft);
+    }
+
+    .bank-panel {
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafafa;
+      min-height: 0;
+    }
+
+    .bank-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .word-bank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 6px;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+
+    .word-bank-item {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 4px 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .bank-tip {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      margin-top: 10px;
+      line-height: 1.35;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .puzzle-layout {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .letter-puzzle {
+        max-width: 340px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-layout {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .bank-panel {
+        background: #ffffff !important;
+      }
+
+      .puzzle-cell.found-hint {
+        background: #f4f4f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .letter-puzzle {
+        max-width: min(100%, 560px);
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#word-search" class="back-link">&larr; Back</a>
+      <label>
+        Theme
+        <select id="themeSelect">
+          <option value="animals" selected>Animals</option>
+          <option value="colors">Colors &amp; Shapes</option>
+          <option value="nature">Nature &amp; Space</option>
+        </select>
+      </label>
+      <label>
+        Grid Size
+        <select id="sizeSelect">
+          <option value="10" selected>10&times;10</option>
+          <option value="12">12&times;12</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="keyToggle">
+        Answer Key Shade
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Word Search</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="puzzle-layout">
+      <div class="grid-panel">
+        <div class="letter-puzzle" id="letterPuzzle" aria-label="Word search letter grid"></div>
+      </div>
+
+      <aside class="bank-panel" aria-label="Words to find">
+        <div>
+          <div class="bank-title">Find These Words</div>
+          <ul class="word-bank-list" id="wordBankList"></ul>
+        </div>
+        <div class="bank-tip">Words can run across (left to right) or down (top to bottom). Circle each word you spot.</div>
+      </aside>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Word Search</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const themeSelect = document.getElementById("themeSelect");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const keyToggle = document.getElementById("keyToggle");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const letterPuzzle = document.getElementById("letterPuzzle");
+    const wordBankList = document.getElementById("wordBankList");
+
+    const themes = {
+      animals: ["cat", "dog", "bird", "fish", "bear", "frog", "lion", "duck", "wolf", "deer"],
+      colors: ["red", "blue", "green", "star", "oval", "pink", "gold", "arch", "cube", "ring"],
+      nature: ["sun", "moon", "tree", "leaf", "rain", "wind", "rock", "pond", "hill", "snow"]
+    };
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    let puzzleData = null;
+
+    function buildPuzzle() {
+      const n = parseInt(sizeSelect.value, 10);
+      const words = (themes[themeSelect.value] || themes.animals)
+        .filter((w) => w.length <= n)
+        .map((w) => w.toUpperCase());
+
+      const board = Array.from({ length: n }, () => Array(n).fill(""));
+      const answerCells = new Set();
+      const placedWords = [];
+
+      const directions = [
+        { dr: 0, dc: 1 },
+        { dr: 1, dc: 0 }
+      ];
+
+      for (const word of words) {
+        let placed = false;
+        for (let attempt = 0; attempt < 150 && !placed; attempt++) {
+          const dir = directions[Math.floor(Math.random() * directions.length)];
+          const maxR = dir.dr === 1 ? n - word.length : n - 1;
+          const maxC = dir.dc === 1 ? n - word.length : n - 1;
+          if (maxR < 0 || maxC < 0) continue;
+
+          const startR = Math.floor(Math.random() * (maxR + 1));
+          const startC = Math.floor(Math.random() * (maxC + 1));
+
+          let fits = true;
+          for (let i = 0; i < word.length; i++) {
+            const r = startR + dir.dr * i;
+            const c = startC + dir.dc * i;
+            const existing = board[r][c];
+            if (existing !== "" && existing !== word[i]) {
+              fits = false;
+              break;
+            }
+          }
+
+          if (fits) {
+            for (let i = 0; i < word.length; i++) {
+              const r = startR + dir.dr * i;
+              const c = startC + dir.dc * i;
+              board[r][c] = word[i];
+              answerCells.add(`${r},${c}`);
+            }
+            placedWords.push(word);
+            placed = true;
+          }
+        }
+      }
+
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (board[r][c] === "") {
+            board[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+      }
+
+      puzzleData = { n, board, answerCells, placedWords };
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      if (!puzzleData) return;
+      const { n, board, answerCells, placedWords } = puzzleData;
+
+      letterPuzzle.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+      letterPuzzle.style.gridTemplateRows = `repeat(${n}, 1fr)`;
+      letterPuzzle.innerHTML = "";
+
+      const fontSize = n >= 12 ? "14px" : "16px";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          const cell = document.createElement("div");
+          cell.className = "puzzle-cell";
+          cell.style.fontSize = fontSize;
+          if (keyToggle.checked && answerCells.has(`${r},${c}`)) {
+            cell.classList.add("found-hint");
+          }
+          cell.textContent = board[r][c];
+          letterPuzzle.appendChild(cell);
+        }
+      }
+
+      wordBankList.innerHTML = "";
+      placedWords.forEach((word) => {
+        const li = document.createElement("li");
+        li.className = "word-bank-item";
+        li.textContent = word;
+        wordBankList.appendChild(li);
+      });
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    themeSelect.addEventListener("change", buildPuzzle);
+    sizeSelect.addEventListener("change", buildPuzzle);
+    shuffleBtn.addEventListener("click", buildPuzzle);
+    keyToggle.addEventListener("change", renderPuzzle);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    buildPuzzle();
+    applySettings();
+  </script>
+</body>
+</html>

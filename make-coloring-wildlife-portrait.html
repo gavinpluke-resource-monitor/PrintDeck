@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Portrait Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#wildlife-portrait" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Wildlife Portrait</h1>
+      <span class="sheet-subtitle" id="designLabel">Highland Stag &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Detailed wildlife portrait coloring page with contour shading and depth"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const portraits = [
+      { label: "Highland Stag • Set 1", species: "stag" },
+      { label: "Timber Wolf • Set 2", species: "wolf" },
+      { label: "Red Fox • Set 3", species: "fox" }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawPortraitFrame(parent) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 720, height: 940, rx: 8, "stroke-width": "2.6" }));
+      g.appendChild(createSvgEl("rect", { x: 34, y: 34, width: 692, height: 912, rx: 5, "stroke-width": "1.3" }));
+
+      g.appendChild(createSvgEl("ellipse", {
+        cx: 380,
+        cy: 525,
+        rx: 295,
+        ry: 375,
+        "stroke-width": "1.1",
+        "stroke-dasharray": "6,6"
+      }));
+
+      const corners = [
+        { x: 64, y: 64, rot: 45 },
+        { x: 696, y: 64, rot: 135 },
+        { x: 64, y: 916, rot: -45 },
+        { x: 696, y: 916, rot: -135 }
+      ];
+
+      corners.forEach(({ x, y, rot }) => {
+        const cg = createSvgEl("g", {
+          transform: `translate(${x}, ${y}) rotate(${rot})`,
+          fill: "#ffffff"
+        });
+        cg.appendChild(createSvgEl("path", { d: "M 0 0 Q 34 -4, 62 0", "stroke-width": "1.5" }));
+        cg.appendChild(createSvgEl("path", { d: "M 18 0 C 24 -12, 38 -12, 44 0 C 38 12, 24 12, 18 0 Z", "stroke-width": "1.3" }));
+        cg.appendChild(createSvgEl("path", { d: "M 34 0 C 40 -10, 52 -10, 58 0 C 52 10, 40 10, 34 0 Z", "stroke-width": "1.3" }));
+        g.appendChild(cg);
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawHatchGroup(parent, lines) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linecap": "round"
+      });
+      lines.forEach(([d, sw]) => {
+        g.appendChild(createSvgEl("path", { d, "stroke-width": sw || "1.1" }));
+      });
+      parent.appendChild(g);
+    }
+
+    function drawStagPortrait(parent) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const antlers = [
+        "M 325 365 C 295 315, 255 275, 215 245 L 185 258 L 178 246 L 210 232 C 192 205, 184 175, 192 142 L 206 146 C 200 172, 206 196, 224 218 L 245 182 L 258 188 L 238 228 C 266 248, 294 275, 316 312 L 314 252 L 328 252 L 332 325 C 338 342, 340 356, 338 368 Z",
+        "M 435 365 C 465 315, 505 275, 545 245 L 575 258 L 582 246 L 550 232 C 568 205, 576 175, 568 142 L 554 146 C 560 172, 554 196, 536 218 L 515 182 L 502 188 L 522 228 C 494 248, 466 275, 444 312 L 446 252 L 432 252 L 428 325 C 422 342, 420 356, 422 368 Z"
+      ];
+      antlers.forEach((d) => g.appendChild(createSvgEl("path", { d, "stroke-width": "2.3" })));
+
+      drawHatchGroup(g, [
+        ["M 295 318 C 272 288, 246 262, 222 242", "1.1"],
+        ["M 465 318 C 488 288, 514 262, 538 242", "1.1"],
+        ["M 326 355 L 328 272", "1.1"],
+        ["M 434 355 L 432 272", "1.1"]
+      ]);
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 308 388 C 252 355, 202 362, 184 388 C 206 416, 258 424, 306 412 Z",
+        "stroke-width": "2.2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 296 396 C 254 374, 218 378, 202 390 C 220 404, 258 408, 294 402 Z",
+        "stroke-width": "1.3"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 452 388 C 508 355, 558 362, 576 388 C 554 416, 502 424, 454 412 Z",
+        "stroke-width": "2.2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 464 396 C 506 374, 542 378, 558 390 C 540 404, 502 408, 466 402 Z",
+        "stroke-width": "1.3"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 278 555 C 258 640, 232 730, 192 825 L 568 825 C 528 730, 502 640, 482 555 Z",
+        "stroke-width": "2.4"
+      }));
+
+      drawHatchGroup(g, [
+        ["M 284 585 Q 268 655, 242 735", "1.4"],
+        ["M 298 615 Q 282 685, 262 765", "1.2"],
+        ["M 476 585 Q 492 655, 518 735", "1.4"],
+        ["M 462 615 Q 478 685, 498 765", "1.2"],
+        ["M 325 660 Q 380 688, 435 660", "1.5"],
+        ["M 310 705 Q 380 738, 450 705", "1.4"],
+        ["M 295 750 Q 380 785, 465 750", "1.3"],
+        ["M 340 725 L 332 795", "1.1"],
+        ["M 365 732 L 360 805", "1.1"],
+        ["M 395 732 L 400 805", "1.1"],
+        ["M 420 725 L 428 795", "1.1"]
+      ]);
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 312 375 C 335 352, 425 352, 448 375 C 462 415, 455 485, 434 548 C 416 596, 398 625, 380 628 C 362 625, 344 596, 326 548 C 305 485, 298 415, 312 375 Z",
+        "stroke-width": "2.6"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 316 425 C 345 415, 415 415, 444 425",
+        fill: "none",
+        "stroke-width": "1.3"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 325 485 C 350 472, 410 472, 435 485",
+        fill: "none",
+        "stroke-width": "1.3"
+      }));
+
+      [-54, 54].forEach((dx) => {
+        const ex = 380 + dx;
+        const ey = 452;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${ex - 22} ${ey - 8} Q ${ex} ${ey - 18}, ${ex + 22} ${ey - 6}`,
+          fill: "none",
+          "stroke-width": "1.8"
+        }));
+        g.appendChild(createSvgEl("path", {
+          d: `M ${ex - 20} ${ey} C ${ex - 10} ${ey - 12}, ${ex + 10} ${ey - 12}, ${ex + 20} ${ey} C ${ex + 10} ${ey + 11}, ${ex - 10} ${ey + 11}, ${ex - 20} ${ey} Z`,
+          "stroke-width": "1.9"
+        }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 3 : -3), cy: ey, r: 6.5, "stroke-width": "1.6" }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 5 : -1), cy: ey - 2.5, r: 2.2, "stroke-width": "1.1" }));
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 356 575 C 362 562, 398 562, 404 575 C 406 592, 390 604, 380 604 C 370 604, 354 592, 356 575 Z",
+        "stroke-width": "2.1"
+      }));
+      g.appendChild(createSvgEl("ellipse", { cx: 367, cy: 582, rx: 5, ry: 3, transform: "rotate(-18 367 582)", "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("ellipse", { cx: 393, cy: 582, rx: 5, ry: 3, transform: "rotate(18 393 582)", "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("path", { d: "M 380 604 L 380 618 M 368 622 Q 380 626, 392 622", fill: "none", "stroke-width": "1.5" }));
+
+      drawHatchGroup(g, [
+        ["M 312 435 L 328 442", "1.1"],
+        ["M 314 452 L 332 458", "1.1"],
+        ["M 318 470 L 336 475", "1.1"],
+        ["M 448 435 L 432 442", "1.1"],
+        ["M 446 452 L 428 458", "1.1"],
+        ["M 442 470 L 424 475", "1.1"]
+      ]);
+
+      parent.appendChild(g);
+    }
+
+    function drawWolfPortrait(parent) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 312 375 L 252 215 L 348 335 Z",
+        "stroke-width": "2.4"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 304 352 L 268 252 L 332 332 Z",
+        "stroke-width": "1.4"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 448 375 L 508 215 L 412 335 Z",
+        "stroke-width": "2.4"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 456 352 L 492 252 L 428 332 Z",
+        "stroke-width": "1.4"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 285 520 L 228 565 L 258 605 L 205 665 L 248 710 L 195 795 L 565 795 L 512 710 L 555 665 L 502 605 L 532 565 L 475 520 Z",
+        "stroke-width": "2.4"
+      }));
+
+      drawHatchGroup(g, [
+        ["M 265 565 L 298 585", "1.3"],
+        ["M 250 620 L 292 638", "1.3"],
+        ["M 235 680 L 285 698", "1.3"],
+        ["M 495 565 L 462 585", "1.3"],
+        ["M 510 620 L 468 638", "1.3"],
+        ["M 525 680 L 475 698", "1.3"],
+        ["M 320 675 Q 380 705, 440 675", "1.5"],
+        ["M 300 725 Q 380 760, 460 725", "1.4"],
+        ["M 345 715 L 335 785", "1.1"],
+        ["M 370 722 L 365 790", "1.1"],
+        ["M 390 722 L 395 790", "1.1"],
+        ["M 415 715 L 425 785", "1.1"]
+      ]);
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 312 375 C 345 352, 415 352, 448 375 L 478 465 L 448 525 L 418 595 L 380 628 L 342 595 L 312 525 L 282 465 Z",
+        "stroke-width": "2.6"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 352 435 L 380 452 L 408 435 M 352 435 L 346 555 L 380 582 L 414 555 L 408 435",
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      [-52, 52].forEach((dx) => {
+        const ex = 380 + dx;
+        const ey = 445;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${ex - 22} ${ey - 4} L ${ex + 4} ${ey - 10} L ${ex + 22} ${ey - 2} L ${ex} ${ey + 9} Z`,
+          "stroke-width": "1.9"
+        }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 3 : -3), cy: ey, r: 6, "stroke-width": "1.6" }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 5 : -1), cy: ey - 2, r: 2, "stroke-width": "1.1" }));
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 358 562 L 402 562 L 392 582 L 368 582 Z",
+        "stroke-width": "2.1"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 380 582 L 380 598 M 362 606 Q 380 612, 398 606",
+        fill: "none",
+        "stroke-width": "1.6"
+      }));
+
+      drawHatchGroup(g, [
+        ["M 294 468 L 318 475", "1.1"],
+        ["M 298 486 L 322 492", "1.1"],
+        ["M 466 468 L 442 475", "1.1"],
+        ["M 462 486 L 438 492", "1.1"],
+        ["M 348 510 L 362 515", "1.1"],
+        ["M 412 510 L 398 515", "1.1"]
+      ]);
+
+      parent.appendChild(g);
+    }
+
+    function drawFoxPortrait(parent) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 315 390 L 245 225 L 358 348 Z",
+        "stroke-width": "2.4"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 308 368 L 265 262 L 342 346 Z",
+        "stroke-width": "1.4"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 445 390 L 515 225 L 402 348 Z",
+        "stroke-width": "2.4"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 452 368 L 495 262 L 418 346 Z",
+        "stroke-width": "1.4"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 295 495 L 218 530 L 268 575 L 222 630 L 278 675 L 225 785 L 535 785 L 482 675 L 538 630 L 492 575 L 542 530 L 465 495 Z",
+        "stroke-width": "2.4"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 315 390 C 350 365, 410 365, 445 390 L 468 485 L 418 595 L 380 632 L 342 595 L 292 485 Z",
+        "stroke-width": "2.6"
+      }));
+
+      drawHatchGroup(g, [
+        ["M 298 485 C 325 510, 345 545, 365 595", "1.5"],
+        ["M 462 485 C 435 510, 415 545, 395 595", "1.5"],
+        ["M 320 685 Q 380 715, 440 685", "1.5"],
+        ["M 305 732 Q 380 765, 455 732", "1.4"],
+        ["M 350 715 L 342 780", "1.1"],
+        ["M 380 722 L 380 782", "1.1"],
+        ["M 410 715 L 418 780", "1.1"]
+      ]);
+
+      [-52, 52].forEach((dx) => {
+        const ex = 380 + dx;
+        const ey = 452;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${ex - 20} ${ey + 2} C ${ex - 8} ${ey - 12}, ${ex + 10} ${ey - 12}, ${ex + 20} ${ey - 2} C ${ex + 10} ${ey + 10}, ${ex - 8} ${ey + 10}, ${ex - 20} ${ey + 2} Z`,
+          "stroke-width": "1.9"
+        }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 3 : -3), cy: ey, r: 5.8, "stroke-width": "1.5" }));
+        g.appendChild(createSvgEl("circle", { cx: ex + (dx < 0 ? 5 : -1), cy: ey - 2, r: 2, "stroke-width": "1.1" }));
+      });
+
+      g.appendChild(createSvgEl("ellipse", { cx: 380, cy: 588, rx: 14, ry: 10, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 380 598 L 380 612 M 364 618 Q 380 624, 396 618",
+        fill: "none",
+        "stroke-width": "1.6"
+      }));
+
+      drawHatchGroup(g, [
+        ["M 262 548 L 288 556", "1.2"],
+        ["M 255 615 L 288 622", "1.2"],
+        ["M 498 548 L 472 556", "1.2"],
+        ["M 505 615 L 472 622", "1.2"]
+      ]);
+
+      parent.appendChild(g);
+    }
+
+    function renderWildlifePortrait() {
+      const current = portraits[designIndex % portraits.length];
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      drawPortraitFrame(artworkSvg);
+
+      if (current.species === "stag") {
+        drawStagPortrait(artworkSvg);
+      } else if (current.species === "wolf") {
+        drawWolfPortrait(artworkSvg);
+      } else {
+        drawFoxPortrait(artworkSvg);
+      }
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderWildlifePortrait();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderWildlifePortrait();
+  </script>
+</body>
+</html>

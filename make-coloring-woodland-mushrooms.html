@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enchanted Woodland &amp; Mushrooms Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#woodland-mushrooms" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Enchanted Woodland &amp; Mushrooms</h1>
+      <span class="sheet-subtitle" id="designLabel">Fairy Hollow &amp; Hobbit Burrow &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Enchanted woodland with fairy, hobbit cottage, mythical details, and 3D mushrooms"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const enchantedSets = [
+      { label: "Fairy Hollow & Hobbit Burrow • Set 1", mirror: false },
+      { label: "Moonlit Toadstool Ring • Set 2", mirror: true },
+      { label: "Ancient Root Sanctuary • Set 3", mirror: false }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawSparkleStar(parent, cx, cy, size, angle = 0) {
+      const g = createSvgEl("g", {
+        transform: `translate(${cx}, ${cy}) rotate(${angle})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.5",
+        "stroke-linejoin": "round"
+      });
+
+      const d = `
+        M 0 ${-size}
+        Q 0 0, ${size} 0
+        Q 0 0, 0 ${size}
+        Q 0 0, ${-size} 0
+        Q 0 0, 0 ${-size}
+        Z
+      `;
+      g.appendChild(createSvgEl("path", { d }));
+      parent.appendChild(g);
+    }
+
+    function drawMushroom3D(parent, cx, baseY, stemW, stemH, capW, capH, spotted = true, seed = 1) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const capY = baseY - stemH;
+      const halfStem = stemW / 2;
+      const halfCap = capW / 2;
+
+      g.appendChild(createSvgEl("ellipse", {
+        cx,
+        cy: baseY + 3,
+        rx: halfStem * 1.9,
+        ry: Math.max(4, halfStem * 0.25),
+        fill: "none",
+        "stroke-width": "1.3"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: `
+          M ${cx - halfStem * 1.32} ${baseY}
+          C ${cx - halfStem * 0.95} ${baseY - stemH * 0.45}, ${cx - halfStem * 0.85} ${capY + 8}, ${cx - halfStem} ${capY + 4}
+          L ${cx + halfStem} ${capY + 4}
+          C ${cx + halfStem * 0.85} ${capY + 8}, ${cx + halfStem * 0.95} ${baseY - stemH * 0.45}, ${cx + halfStem * 1.32} ${baseY}
+          Z
+        `,
+        "stroke-width": "2.2"
+      }));
+
+      [-0.45, 0.15, 0.52, 0.78].forEach((frac, idx) => {
+        const xTop = cx + frac * halfStem * 0.8;
+        const xBot = cx + frac * halfStem * 1.15;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${xTop} ${capY + 18} Q ${(xTop + xBot) * 0.5 + 2} ${baseY - stemH * 0.48}, ${xBot} ${baseY - 4}`,
+          fill: "none",
+          "stroke-width": idx >= 2 ? "1.45" : "1.0"
+        }));
+      });
+
+      const collarY = capY + Math.min(26, stemH * 0.22);
+      g.appendChild(createSvgEl("path", {
+        d: `
+          M ${cx - halfStem * 0.92} ${collarY - 4}
+          Q ${cx} ${collarY + 2}, ${cx + halfStem * 0.92} ${collarY - 4}
+          L ${cx + halfStem * 1.12} ${collarY + 8}
+          Q ${cx} ${collarY + 15}, ${cx - halfStem * 1.12} ${collarY + 8}
+          Z
+        `,
+        "stroke-width": "1.6"
+      }));
+
+      const rimCurveY = capY + Math.max(10, capH * 0.14);
+      const gillCount = 13;
+      for (let i = 0; i < gillCount; i++) {
+        const t = i / (gillCount - 1);
+        const gxTop = cx + (t - 0.5) * halfCap * 0.45;
+        const gxBot = cx + (t - 0.5) * halfCap * 1.76;
+        const gyBot = capY + 6 + Math.sin(t * Math.PI) * 8;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${gxTop} ${capY + 4} Q ${(gxTop + gxBot) * 0.5} ${capY + 9}, ${gxBot} ${gyBot}`,
+          fill: "none",
+          "stroke-width": "1.1"
+        }));
+      }
+
+      g.appendChild(createSvgEl("path", {
+        d: `
+          M ${cx - halfCap} ${capY + 6}
+          C ${cx - halfCap * 1.06} ${capY - capH * 0.76}, ${cx - halfCap * 0.44} ${capY - capH}, ${cx} ${capY - capH}
+          C ${cx + halfCap * 0.44} ${capY - capH}, ${cx + halfCap * 1.06} ${capY - capH * 0.76}, ${cx + halfCap} ${capY + 6}
+          Q ${cx} ${rimCurveY + 8}, ${cx - halfCap} ${capY + 6}
+          Z
+        `,
+        "stroke-width": "2.5"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${cx - halfCap * 0.72} ${capY - capH * 0.12} C ${cx - halfCap * 0.68} ${capY - capH * 0.72}, ${cx - halfCap * 0.25} ${capY - capH * 0.9}, ${cx + halfCap * 0.12} ${capY - capH * 0.94}`,
+        fill: "none",
+        "stroke-width": "1.2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: `M ${cx + halfCap * 0.42} ${capY - capH * 0.88} C ${cx + halfCap * 0.82} ${capY - capH * 0.66}, ${cx + halfCap * 0.94} ${capY - capH * 0.2}, ${cx + halfCap * 0.88} ${capY + 5}`,
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      if (spotted) {
+        const spots = [
+          { nx: 0.0, ny: -0.72, baseR: 0.068 },
+          { nx: -0.34, ny: -0.54, baseR: 0.062 },
+          { nx: 0.34, ny: -0.54, baseR: 0.062 },
+          { nx: -0.62, ny: -0.32, baseR: 0.055 },
+          { nx: 0.62, ny: -0.32, baseR: 0.055 },
+          { nx: -0.18, ny: -0.28, baseR: 0.052 },
+          { nx: 0.18, ny: -0.28, baseR: 0.052 },
+          { nx: -0.8, ny: -0.1, baseR: 0.045 },
+          { nx: 0.8, ny: -0.1, baseR: 0.045 },
+          { nx: 0.0, ny: -0.12, baseR: 0.046 }
+        ];
+        spots.forEach((s, idx) => {
+          const jitterX = (((seed + idx * 3) % 5) - 2) * 0.02;
+          const jitterY = (((seed + idx * 5) % 3) - 1) * 0.02;
+          const sxNorm = Math.max(-0.88, Math.min(0.88, s.nx + jitterX));
+          const syNorm = Math.max(-0.85, Math.min(-0.06, s.ny + jitterY));
+          const sx = cx + sxNorm * halfCap;
+          const sy = capY + syNorm * capH;
+          const foreshorten = 1 - Math.abs(sxNorm) * 0.55;
+          const rx = Math.max(2.5, capW * s.baseR * foreshorten);
+          const ry = Math.max(2.2, capW * s.baseR * 0.82);
+          g.appendChild(createSvgEl("ellipse", {
+            cx: sx,
+            cy: sy,
+            rx,
+            ry,
+            transform: `rotate(${sxNorm * 28} ${sx} ${sy})`,
+            "stroke-width": "1.5"
+          }));
+        });
+      } else {
+        for (let i = -5; i <= 5; i++) {
+          const t = i / 5;
+          g.appendChild(createSvgEl("path", {
+            d: `M ${cx + t * 10} ${capY - capH + Math.abs(t) * 14} Q ${cx + t * halfCap * 0.62} ${capY - capH * 0.42}, ${cx + t * halfCap * 0.92} ${capY + 6}`,
+            fill: "none",
+            "stroke-width": i > 1 ? "1.45" : "1.15"
+          }));
+        }
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawHobbitBurrowAndFigure(parent, hillX, hillY, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${hillX}, ${hillY}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -150 95 C -145 10, -85 -45, 0 -48 C 85 -45, 145 10, 150 95 Z",
+        "stroke-width": "2.4"
+      }));
+
+      g.appendChild(createSvgEl("rect", { x: 48, y: -64, width: 22, height: 34, rx: 2, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("rect", { x: 44, y: -68, width: 30, height: 6, rx: 2, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 58 -74 C 50 -90, 74 -98, 66 -116 C 60 -128, 76 -136, 70 -148",
+        fill: "none",
+        "stroke-width": "1.6"
+      }));
+
+      g.appendChild(createSvgEl("circle", { cx: -12, cy: 42, r: 44, "stroke-width": "2.4" }));
+      g.appendChild(createSvgEl("circle", { cx: -12, cy: 42, r: 38, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("line", { x1: -50, y1: 42, x2: 26, y2: 42, "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("line", { x1: -12, y1: 4, x2: -12, y2: 80, "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("circle", { cx: 16, cy: 46, r: 3.5, "stroke-width": "1.6" }));
+
+      g.appendChild(createSvgEl("circle", { cx: 56, cy: 46, r: 16, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("line", { x1: 40, y1: 46, x2: 72, y2: 46, "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("line", { x1: 56, y1: 30, x2: 56, y2: 62, "stroke-width": "1.4" }));
+
+      const hx = -86;
+      const hy = 95;
+      g.appendChild(createSvgEl("ellipse", { cx: hx - 8, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("ellipse", { cx: hx + 10, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("rect", { x: hx - 10, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("rect", { x: hx + 3, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("path", {
+        d: `M ${hx - 14} ${hy - 22} L ${hx - 10} ${hy - 50} L ${hx + 12} ${hy - 50} L ${hx + 16} ${hy - 22} Z`,
+        "stroke-width": "1.9"
+      }));
+      g.appendChild(createSvgEl("circle", { cx: hx + 1, cy: hy - 61, r: 11, "stroke-width": "1.9" }));
+      g.appendChild(createSvgEl("path", {
+        d: `M ${hx - 10} ${hy - 63} C ${hx - 14} ${hy - 72}, ${hx - 4} ${hy - 77}, ${hx + 3} ${hy - 73} C ${hx + 10} ${hy - 77}, ${hx + 16} ${hy - 70}, ${hx + 12} ${hy - 62}`,
+        "stroke-width": "1.6"
+      }));
+      g.appendChild(createSvgEl("line", { x1: hx + 22, y1: hy, x2: hx + 26, y2: hy - 78, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("polygon", {
+        points: `${hx + 26},${hy - 88} ${hx + 20},${hy - 78} ${hx + 32},${hy - 78}`,
+        "stroke-width": "1.5"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function drawEnchantedFairy(parent, fx, fy, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${fx}, ${fy}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -4 -26 C -48 -68, -82 -34, -56 -4 C -36 16, -12 4, -4 -14 Z",
+        "stroke-width": "2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 4 -26 C 48 -68, 82 -34, 56 -4 C 36 16, 12 4, 4 -14 Z",
+        "stroke-width": "2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -4 -10 C -42 6, -54 38, -26 42 C -10 44, -6 18, -4 -4 Z",
+        "stroke-width": "1.9"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 4 -10 C 42 6, 54 38, 26 42 C 10 44, 6 18, 4 -4 Z",
+        "stroke-width": "1.9"
+      }));
+
+      g.appendChild(createSvgEl("path", { d: "M -6 -22 Q -38 -40, -54 -14", fill: "none", "stroke-width": "1.2" }));
+      g.appendChild(createSvgEl("path", { d: "M 6 -22 Q 38 -40, 54 -14", fill: "none", "stroke-width": "1.2" }));
+
+      g.appendChild(createSvgEl("circle", { cx: 0, cy: -36, r: 9, "stroke-width": "1.9" }));
+      g.appendChild(createSvgEl("polygon", { points: "-9,-37 -17,-41 -10,-33", "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("polygon", { points: "9,-37 17,-41 10,-33", "stroke-width": "1.5" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -9 -39 C -14 -26, -16 -12, -12 4",
+        fill: "none",
+        "stroke-width": "1.7"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 9 -39 C 14 -26, 16 -12, 12 4",
+        fill: "none",
+        "stroke-width": "1.7"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -7 -26 L 7 -26 L 10 -6 L -10 -6 Z",
+        "stroke-width": "1.8"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -10 -6 C -22 8, -18 22, -6 18 C -2 24, 2 24, 6 18 C 18 22, 22 8, 10 -6 Z",
+        "stroke-width": "1.9"
+      }));
+
+      g.appendChild(createSvgEl("path", { d: "M -7 -22 L -24 -12 L -34 -20", fill: "none", "stroke-width": "1.8" }));
+      g.appendChild(createSvgEl("path", { d: "M 7 -22 L 24 -16 L 38 -34", fill: "none", "stroke-width": "1.8" }));
+      g.appendChild(createSvgEl("line", { x1: 30, y1: -24, x2: 52, y2: -54, "stroke-width": "1.8" }));
+      drawSparkleStar(g, 55, -58, 11, 15);
+
+      g.appendChild(createSvgEl("path", { d: "M -4 18 L -10 38 L -16 44", fill: "none", "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("path", { d: "M 4 18 L 12 36 L 20 40", fill: "none", "stroke-width": "1.7" }));
+
+      parent.appendChild(g);
+    }
+
+    function drawMythicalDragonfly(parent, x, y, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x}, ${y}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      g.appendChild(createSvgEl("ellipse", { cx: -22, cy: -6, rx: 22, ry: 7, transform: "rotate(-18 -22 -6)", "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("ellipse", { cx: 22, cy: -6, rx: 22, ry: 7, transform: "rotate(18 22 -6)", "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("ellipse", { cx: -18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(14 -18 2)", "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("ellipse", { cx: 18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(-14 18 2)", "stroke-width": "1.4" }));
+
+      g.appendChild(createSvgEl("ellipse", { cx: 0, cy: 0, rx: 5, ry: 6, "stroke-width": "1.6" }));
+      g.appendChild(createSvgEl("path", { d: "M 0 6 L 0 28", "stroke-width": "2.2" }));
+
+      parent.appendChild(g);
+    }
+
+    function drawFernFrond(parent, x, y, angleDeg, length, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x}, ${y}) rotate(${angleDeg}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: `M 0 0 Q ${length * 0.5} ${-length * 0.14}, ${length} ${-length * 0.04} C ${length * 1.08} ${-length * 0.02}, ${length * 1.06} ${length * 0.08}, ${length * 0.98} ${length * 0.05}`,
+        fill: "none",
+        "stroke-width": "1.9"
+      }));
+
+      const pairs = 7;
+      for (let i = 1; i <= pairs; i++) {
+        const t = i / (pairs + 1);
+        const px = length * t;
+        const py = -length * 0.14 * 4 * t * (1 - t) - length * 0.04 * t;
+        const leafletLen = (1 - Math.abs(t - 0.45)) * 26 + 8;
+
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px} ${py} Q ${px + leafletLen * 0.4} ${py - leafletLen * 0.65}, ${px + leafletLen} ${py - leafletLen * 0.35} Q ${px + leafletLen * 0.5} ${py}, ${px} ${py}`,
+          "stroke-width": "1.4"
+        }));
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px} ${py} Q ${px + leafletLen * 0.4} ${py + leafletLen * 0.65}, ${px + leafletLen} ${py + leafletLen * 0.35} Q ${px + leafletLen * 0.5} ${py}, ${px} ${py}`,
+          "stroke-width": "1.4"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function renderEnchantedWoodland() {
+      const current = enchantedSets[designIndex % enchantedSets.length];
+      const seed = designIndex + 1;
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 20,
+        y: 20,
+        width: 720,
+        height: 940,
+        rx: 8,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2.5"
+      }));
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 34,
+        y: 34,
+        width: 692,
+        height: 912,
+        rx: 4,
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.2"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 220 C 120 85, 250 55, 380 78 C 510 55, 640 85, 726 220",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "2.6"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 255 C 145 135, 260 105, 380 124 C 500 105, 615 135, 726 255",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.6"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 380 54 A 24 24 0 1 0 380 102 A 18 18 0 1 1 380 54 Z",
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.8"
+      }));
+      drawSparkleStar(artworkSvg, 250, 96, 12, 0);
+      drawSparkleStar(artworkSvg, 510, 96, 12, 20);
+      drawSparkleStar(artworkSvg, 165, 148, 9, 10);
+      drawSparkleStar(artworkSvg, 595, 148, 9, -10);
+
+      [185, 575].forEach((lx, idx) => {
+        const topY = 122 + idx * 4;
+        artworkSvg.appendChild(createSvgEl("line", { x1: lx, y1: topY, x2: lx, y2: topY + 34, stroke: "#1f2937", "stroke-width": "1.6" }));
+        artworkSvg.appendChild(createSvgEl("polygon", {
+          points: `${lx - 13},${topY + 62} ${lx + 13},${topY + 62} ${lx + 9},${topY + 34} ${lx - 9},${topY + 34}`,
+          fill: "#ffffff",
+          stroke: "#1f2937",
+          "stroke-width": "1.8"
+        }));
+        drawSparkleStar(artworkSvg, lx, topY + 48, 6, 0);
+      });
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 745 Q 190 700 380 735 T 726 720 L 726 946 L 34 946 Z",
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2.2"
+      }));
+
+      const stones = [
+        [380, 775, 22, 9],
+        [365, 805, 26, 10],
+        [392, 838, 30, 11],
+        [372, 874, 34, 12],
+        [395, 912, 38, 13]
+      ];
+      stones.forEach(([sx, sy, rx, ry]) => {
+        artworkSvg.appendChild(createSvgEl("ellipse", {
+          cx: sx,
+          cy: sy,
+          rx,
+          ry,
+          fill: "#ffffff",
+          stroke: "#1f2937",
+          "stroke-width": "1.6"
+        }));
+      });
+
+      if (!current.mirror) {
+        drawHobbitBurrowAndFigure(artworkSvg, 565, 765, 1.0);
+        drawEnchantedFairy(artworkSvg, 185, 395, 1.05);
+      } else {
+        drawHobbitBurrowAndFigure(artworkSvg, 195, 765, 1.0);
+        drawEnchantedFairy(artworkSvg, 575, 395, 1.05);
+      }
+
+      drawMushroom3D(artworkSvg, 285, 765, 44, 135, 195, 98, true, seed);
+      drawMushroom3D(artworkSvg, 475, 760, 42, 130, 188, 95, false, seed + 2);
+      drawMushroom3D(artworkSvg, 115, 825, 34, 98, 145, 78, true, seed + 4);
+      drawMushroom3D(artworkSvg, 645, 830, 34, 102, 150, 80, true, seed + 6);
+      drawMushroom3D(artworkSvg, 235, 865, 24, 65, 98, 52, false, seed + 8);
+      drawMushroom3D(artworkSvg, 535, 868, 24, 68, 102, 54, true, seed + 10);
+
+      drawMythicalDragonfly(artworkSvg, 315, 295, 0.9);
+      drawMythicalDragonfly(artworkSvg, 455, 275, 0.85);
+      drawSparkleStar(artworkSvg, 115, 330, 10, 0);
+      drawSparkleStar(artworkSvg, 260, 365, 9, 25);
+      drawSparkleStar(artworkSvg, 140, 480, 11, 15);
+      drawSparkleStar(artworkSvg, 635, 340, 10, 10);
+      drawSparkleStar(artworkSvg, 505, 370, 9, 30);
+
+      drawFernFrond(artworkSvg, 56, 865, -35, 130, 0.95);
+      drawFernFrond(artworkSvg, 74, 888, -12, 115, 0.85);
+      drawFernFrond(artworkSvg, 704, 865, -145, 130, 0.95);
+      drawFernFrond(artworkSvg, 686, 888, -168, 115, 0.85);
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderEnchantedWoodland();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderEnchantedWoodland();
+  </script>
+</body>
+</html>

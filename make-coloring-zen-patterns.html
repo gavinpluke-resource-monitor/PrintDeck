@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindful Zen Pattern Grid Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#zen-patterns" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Mindful Zen Pattern Grid</h1>
+      <span class="sheet-subtitle" id="designLabel">Twelve-Tile Zentangle Matrix &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Intricate twelve-tile mindful zen pattern grid coloring page"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const zenSets = [
+      { label: "Twelve-Tile Zentangle Matrix • Set 1", shift: 0 },
+      { label: "Rhythmic Wave & Lattice Folio • Set 2", shift: 4 },
+      { label: "Meditative Tangle Sampler • Set 3", shift: 8 }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawFrame(parent) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+      g.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 720, height: 940, rx: 8, "stroke-width": "2.6" }));
+      g.appendChild(createSvgEl("rect", { x: 34, y: 34, width: 692, height: 912, rx: 5, "stroke-width": "1.3" }));
+      parent.appendChild(g);
+    }
+
+    function tileSeigaiha(g, w, h) {
+      const cols = 4;
+      const rows = 5;
+      const rOuter = w / cols;
+      const dy = h / rows;
+
+      for (let row = rows; row >= 0; row--) {
+        const y = row * dy;
+        const offsetX = (row % 2) * (rOuter * 0.5);
+        for (let col = -1; col <= cols + 1; col++) {
+          const cx = col * rOuter + offsetX;
+          [1.0, 0.76, 0.52, 0.28].forEach((scale, idx) => {
+            g.appendChild(createSvgEl("circle", {
+              cx: cx.toFixed(1),
+              cy: y.toFixed(1),
+              r: (rOuter * 0.54 * scale).toFixed(1),
+              fill: "#ffffff",
+              "stroke-width": idx === 0 ? "1.6" : "1.1"
+            }));
+          });
+        }
+      }
+    }
+
+    function tileNestedDiamonds(g, w, h) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const steps = 8;
+      for (let i = 0; i < steps; i++) {
+        const frac = 1 - i / steps;
+        const rx = w * 0.48 * frac;
+        const ry = h * 0.48 * frac;
+        g.appendChild(createSvgEl("polygon", {
+          points: `${cx},${(cy - ry).toFixed(1)} ${(cx + rx).toFixed(1)},${cy} ${cx},${(cy + ry).toFixed(1)} ${(cx - rx).toFixed(1)},${cy}`,
+          fill: "#ffffff",
+          "stroke-width": i === 0 ? "1.7" : "1.2"
+        }));
+      }
+      [
+        [0, 0],
+        [w, 0],
+        [w, h],
+        [0, h]
+      ].forEach(([qx, qy]) => {
+        [0.42, 0.28, 0.15].forEach((f) => {
+          g.appendChild(createSvgEl("circle", {
+            cx: qx,
+            cy: qy,
+            r: (w * f).toFixed(1),
+            fill: "none",
+            "stroke-width": "1.15"
+          }));
+        });
+      });
+    }
+
+    function tileWovenBasket(g, w, h) {
+      const cols = 4;
+      const rows = 4;
+      const cw = w / cols;
+      const ch = h / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * cw;
+          const y = r * ch;
+          g.appendChild(createSvgEl("rect", {
+            x: x.toFixed(1),
+            y: y.toFixed(1),
+            width: cw.toFixed(1),
+            height: ch.toFixed(1),
+            fill: "#ffffff",
+            "stroke-width": "1.5"
+          }));
+
+          const horiz = (r + c) % 2 === 0;
+          const bars = 4;
+          for (let b = 1; b < bars; b++) {
+            if (horiz) {
+              const by = y + (ch * b) / bars;
+              g.appendChild(createSvgEl("line", {
+                x1: x.toFixed(1),
+                y1: by.toFixed(1),
+                x2: (x + cw).toFixed(1),
+                y2: by.toFixed(1),
+                "stroke-width": "1.1"
+              }));
+            } else {
+              const bx = x + (cw * b) / bars;
+              g.appendChild(createSvgEl("line", {
+                x1: bx.toFixed(1),
+                y1: y.toFixed(1),
+                x2: bx.toFixed(1),
+                y2: (y + ch).toFixed(1),
+                "stroke-width": "1.1"
+              }));
+            }
+          }
+        }
+      }
+    }
+
+    function tileLotusMandala(g, w, h) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.min(w, h) * 0.45;
+
+      g.appendChild(createSvgEl("circle", { cx, cy, r: maxR, fill: "#ffffff", "stroke-width": "1.6" }));
+
+      for (let i = 0; i < 12; i++) {
+        const ang = i * 30;
+        const pg = createSvgEl("g", { transform: `translate(${cx}, ${cy}) rotate(${ang})` });
+        pg.appendChild(createSvgEl("path", {
+          d: `M 0 0 C -14 ${(-maxR * 0.35).toFixed(1)}, -16 ${(-maxR * 0.78).toFixed(1)}, 0 ${(-maxR * 0.96).toFixed(1)} C 16 ${(-maxR * 0.78).toFixed(1)}, 14 ${(-maxR * 0.35).toFixed(1)}, 0 0 Z`,
+          fill: "#ffffff",
+          "stroke-width": "1.3"
+        }));
+        pg.appendChild(createSvgEl("line", {
+          x1: 0,
+          y1: -8,
+          x2: 0,
+          y2: (-maxR * 0.82).toFixed(1),
+          "stroke-width": "0.95"
+        }));
+        g.appendChild(pg);
+      }
+
+      g.appendChild(createSvgEl("circle", { cx, cy, r: (maxR * 0.34).toFixed(1), fill: "#ffffff", "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("circle", { cx, cy, r: (maxR * 0.14).toFixed(1), fill: "#ffffff", "stroke-width": "1.3" }));
+    }
+
+    function tileRibbonWaves(g, w, h) {
+      const rows = 9;
+      for (let i = 0; i <= rows; i++) {
+        const y = (h * i) / rows;
+        const amp = 14;
+        const d = `M -10 ${y.toFixed(1)} Q ${(w * 0.25).toFixed(1)} ${(y - amp).toFixed(1)}, ${(w * 0.5).toFixed(1)} ${y.toFixed(1)} T ${(w + 10).toFixed(1)} ${y.toFixed(1)}`;
+        g.appendChild(createSvgEl("path", {
+          d,
+          fill: "none",
+          "stroke-width": i % 2 === 0 ? "1.6" : "1.1"
+        }));
+
+        if (i < rows && i % 2 === 0) {
+          [0.25, 0.75].forEach((xf, idx) => {
+            const bx = w * xf;
+            const by = y + (h / rows) * 0.5 + (idx === 0 ? -4 : 4);
+            g.appendChild(createSvgEl("circle", {
+              cx: bx.toFixed(1),
+              cy: by.toFixed(1),
+              r: 6.5,
+              fill: "#ffffff",
+              "stroke-width": "1.2"
+            }));
+          });
+        }
+      }
+    }
+
+    function tileIsometricCubes(g, w, h) {
+      const cols = 3;
+      const rows = 3;
+      const cw = w / cols;
+      const ch = h / rows;
+
+      for (let r = -1; r <= rows; r++) {
+        for (let c = -1; c <= cols; c++) {
+          const cx = c * cw + (r % 2) * (cw * 0.5);
+          const cy = r * ch;
+          const rx = cw * 0.5;
+          const ry = ch * 0.28;
+          const sideH = ch * 0.44;
+
+          g.appendChild(createSvgEl("polygon", {
+            points: `${cx.toFixed(1)},${(cy - ry).toFixed(1)} ${(cx + rx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + ry).toFixed(1)} ${(cx - rx).toFixed(1)},${cy.toFixed(1)}`,
+            fill: "#ffffff",
+            "stroke-width": "1.4"
+          }));
+
+          g.appendChild(createSvgEl("polygon", {
+            points: `${(cx - rx).toFixed(1)},${cy.toFixed(1)} ${cx.toFixed(1)},${(cy + ry).toFixed(1)} ${cx.toFixed(1)},${(cy + ry + sideH).toFixed(1)} ${(cx - rx).toFixed(1)},${(cy + sideH).toFixed(1)}`,
+            fill: "#ffffff",
+            "stroke-width": "1.4"
+          }));
+          for (let f = 1; f <= 3; f++) {
+            const hx = cx - rx + (rx * f) / 4;
+            const hy = cy + (ry * f) / 4;
+            g.appendChild(createSvgEl("line", {
+              x1: hx.toFixed(1),
+              y1: hy.toFixed(1),
+              x2: hx.toFixed(1),
+              y2: (hy + sideH).toFixed(1),
+              "stroke-width": "0.9"
+            }));
+          }
+
+          g.appendChild(createSvgEl("polygon", {
+            points: `${cx.toFixed(1)},${(cy + ry).toFixed(1)} ${(cx + rx).toFixed(1)},${cy.toFixed(1)} ${(cx + rx).toFixed(1)},${(cy + sideH).toFixed(1)} ${cx.toFixed(1)},${(cy + ry + sideH).toFixed(1)}`,
+            fill: "#ffffff",
+            "stroke-width": "1.4"
+          }));
+        }
+      }
+    }
+
+    function tileSunburst(g, w, h) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.hypot(w, h) * 0.55;
+      const rays = 16;
+
+      for (let i = 0; i < rays; i++) {
+        const rad = ((i * (360 / rays)) * Math.PI) / 180;
+        g.appendChild(createSvgEl("line", {
+          x1: cx,
+          y1: cy,
+          x2: (cx + maxR * Math.cos(rad)).toFixed(1),
+          y2: (cy + maxR * Math.sin(rad)).toFixed(1),
+          "stroke-width": "1.2"
+        }));
+      }
+
+      [0.85, 0.65, 0.45, 0.25].forEach((f, idx) => {
+        g.appendChild(createSvgEl("circle", {
+          cx,
+          cy,
+          r: (Math.min(w, h) * 0.48 * f).toFixed(1),
+          fill: idx === 3 ? "#ffffff" : "none",
+          "stroke-width": "1.45"
+        }));
+      });
+    }
+
+    function tileBotanicalVines(g, w, h) {
+      g.appendChild(createSvgEl("path", {
+        d: `M ${(w * 0.15).toFixed(1)} ${(h * 0.88).toFixed(1)} C ${(w * 0.15).toFixed(1)} ${(h * 0.45).toFixed(1)}, ${(w * 0.85).toFixed(1)} ${(h * 0.55).toFixed(1)}, ${(w * 0.85).toFixed(1)} ${(h * 0.12).toFixed(1)}`,
+        fill: "none",
+        "stroke-width": "1.8"
+      }));
+
+      const leaves = [
+        [0.22, 0.72, -35],
+        [0.42, 0.58, 145],
+        [0.58, 0.42, -35],
+        [0.78, 0.28, 145]
+      ];
+      leaves.forEach(([fx, fy, rot]) => {
+        const lx = w * fx;
+        const ly = h * fy;
+        const lg = createSvgEl("g", { transform: `translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) rotate(${rot})` });
+        lg.appendChild(createSvgEl("path", {
+          d: "M 0 0 C 14 -14, 38 -14, 52 0 C 38 14, 14 14, 0 0 Z",
+          fill: "#ffffff",
+          "stroke-width": "1.4"
+        }));
+        lg.appendChild(createSvgEl("line", { x1: 2, y1: 0, x2: 46, y2: 0, "stroke-width": "1.0" }));
+        g.appendChild(lg);
+      });
+
+      [
+        [w * 0.25, h * 0.25],
+        [w * 0.75, h * 0.75]
+      ].forEach(([bx, by]) => {
+        g.appendChild(createSvgEl("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 16, fill: "#ffffff", "stroke-width": "1.4" }));
+        g.appendChild(createSvgEl("circle", { cx: bx.toFixed(1), cy: by.toFixed(1), r: 7, fill: "#ffffff", "stroke-width": "1.1" }));
+      });
+    }
+
+    function tilePointedArcade(g, w, h) {
+      const cols = 3;
+      const rows = 2;
+      const cw = w / cols;
+      const ch = h / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * cw;
+          const y = r * ch;
+          const midX = x + cw * 0.5;
+
+          g.appendChild(createSvgEl("path", {
+            d: `M ${x.toFixed(1)} ${(y + ch).toFixed(1)} L ${x.toFixed(1)} ${(y + ch * 0.42).toFixed(1)} Q ${x.toFixed(1)} ${(y + 10).toFixed(1)}, ${midX.toFixed(1)} ${(y + 4).toFixed(1)} Q ${(x + cw).toFixed(1)} ${(y + 10).toFixed(1)}, ${(x + cw).toFixed(1)} ${(y + ch * 0.42).toFixed(1)} L ${(x + cw).toFixed(1)} ${(y + ch).toFixed(1)} Z`,
+            fill: "#ffffff",
+            "stroke-width": "1.5"
+          }));
+          g.appendChild(createSvgEl("circle", {
+            cx: midX.toFixed(1),
+            cy: (y + ch * 0.42).toFixed(1),
+            r: (cw * 0.22).toFixed(1),
+            fill: "#ffffff",
+            "stroke-width": "1.2"
+          }));
+          g.appendChild(createSvgEl("line", {
+            x1: midX.toFixed(1),
+            y1: (y + ch * 0.54).toFixed(1),
+            x2: midX.toFixed(1),
+            y2: (y + ch).toFixed(1),
+            "stroke-width": "1.1"
+          }));
+        }
+      }
+    }
+
+    function tileTipplePebbles(g, w, h) {
+      const circles = [
+        [0.24, 0.22, 24], [0.54, 0.2, 28], [0.8, 0.25, 22],
+        [0.2, 0.5, 26], [0.48, 0.48, 30], [0.78, 0.52, 25],
+        [0.26, 0.78, 25], [0.55, 0.78, 27], [0.8, 0.8, 21],
+        [0.38, 0.34, 13], [0.66, 0.36, 14], [0.35, 0.64, 14], [0.66, 0.65, 13]
+      ];
+      circles.forEach(([fx, fy, r]) => {
+        const cx = w * fx;
+        const cy = h * fy;
+        g.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r, fill: "#ffffff", "stroke-width": "1.5" }));
+        g.appendChild(createSvgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: (r * 0.55).toFixed(1), fill: "none", "stroke-width": "1.0" }));
+      });
+    }
+
+    function tileSquareLabyrinth(g, w, h) {
+      const steps = 7;
+      for (let i = 0; i < steps; i++) {
+        const inset = (Math.min(w, h) * 0.44 * i) / steps;
+        g.appendChild(createSvgEl("rect", {
+          x: inset.toFixed(1),
+          y: inset.toFixed(1),
+          width: (w - inset * 2).toFixed(1),
+          height: (h - inset * 2).toFixed(1),
+          fill: "#ffffff",
+          "stroke-width": i === 0 ? "1.6" : "1.2"
+        }));
+      }
+      g.appendChild(createSvgEl("line", { x1: 0, y1: 0, x2: w, y2: h, "stroke-width": "1.1" }));
+      g.appendChild(createSvgEl("line", { x1: w, y1: 0, x2: 0, y2: h, "stroke-width": "1.1" }));
+    }
+
+    function tileScallopRosette(g, w, h) {
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const rings = [0.46, 0.34, 0.22, 0.1];
+      const base = Math.min(w, h);
+
+      rings.forEach((f, rIdx) => {
+        const r = base * f;
+        const count = 16 - rIdx * 2;
+        for (let i = 0; i < count; i++) {
+          const ang = (360 / count) * i;
+          const rad = (ang * Math.PI) / 180;
+          const px = cx + r * 0.72 * Math.cos(rad);
+          const py = cy + r * 0.72 * Math.sin(rad);
+          g.appendChild(createSvgEl("circle", {
+            cx: px.toFixed(1),
+            cy: py.toFixed(1),
+            r: (r * 0.32).toFixed(1),
+            fill: "#ffffff",
+            "stroke-width": "1.2"
+          }));
+        }
+      });
+      g.appendChild(createSvgEl("circle", { cx, cy, r: (base * 0.08).toFixed(1), fill: "#ffffff", "stroke-width": "1.5" }));
+    }
+
+    const tileRenderers = [
+      tileSeigaiha,
+      tileNestedDiamonds,
+      tileWovenBasket,
+      tileLotusMandala,
+      tileRibbonWaves,
+      tileIsometricCubes,
+      tileSunburst,
+      tileBotanicalVines,
+      tilePointedArcade,
+      tileTipplePebbles,
+      tileSquareLabyrinth,
+      tileScallopRosette
+    ];
+
+    function renderZenGrid() {
+      const current = zenSets[designIndex % zenSets.length];
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      drawFrame(artworkSvg);
+
+      const defs = createSvgEl("defs");
+      artworkSvg.appendChild(defs);
+
+      const cols = 3;
+      const rows = 4;
+      const padX = 52;
+      const padY = 52;
+      const gap = 14;
+      const gridW = 760 - padX * 2;
+      const gridH = 980 - padY * 2;
+      const tileW = (gridW - gap * (cols - 1)) / cols;
+      const tileH = (gridH - gap * (rows - 1)) / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const renderer = tileRenderers[(idx + current.shift) % tileRenderers.length];
+          const tx = padX + c * (tileW + gap);
+          const ty = padY + r * (tileH + gap);
+          const clipId = `zen-tile-clip-${idx}`;
+
+          const clipPath = createSvgEl("clipPath", { id: clipId });
+          clipPath.appendChild(createSvgEl("rect", {
+            x: 0,
+            y: 0,
+            width: tileW.toFixed(1),
+            height: tileH.toFixed(1),
+            rx: 4
+          }));
+          defs.appendChild(clipPath);
+
+          const tileOuter = createSvgEl("g", {
+            transform: `translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`
+          });
+
+          const tileContent = createSvgEl("g", {
+            "clip-path": `url(#${clipId})`,
+            fill: "none",
+            stroke: "#1f2937",
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round"
+          });
+
+          tileContent.appendChild(createSvgEl("rect", {
+            x: 0,
+            y: 0,
+            width: tileW.toFixed(1),
+            height: tileH.toFixed(1),
+            fill: "#ffffff",
+            stroke: "none"
+          }));
+
+          renderer(tileContent, tileW, tileH);
+          tileOuter.appendChild(tileContent);
+
+          tileOuter.appendChild(createSvgEl("rect", {
+            x: 0,
+            y: 0,
+            width: tileW.toFixed(1),
+            height: tileH.toFixed(1),
+            rx: 4,
+            fill: "none",
+            stroke: "#1f2937",
+            "stroke-width": "2.1"
+          }));
+
+          artworkSvg.appendChild(tileOuter);
+        }
+      }
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderZenGrid();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderZenGrid();
+  </script>
+</body>
+</html>

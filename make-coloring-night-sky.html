@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Sky &amp; Constellations Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#night-sky" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Night Sky &amp; Constellations</h1>
+      <span class="sheet-subtitle" id="designLabel">Crescent &amp; Celestial Spheres &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Intricate night sky and constellations coloring page with moons, orbital rings, and stars"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const skySets = [
+      { label: "Crescent & Celestial Spheres • Set 1", mode: "crescent-spheres" },
+      { label: "Star Map & Orbital Rings • Set 2", mode: "star-map" },
+      { label: "Twin Phases & Constellation Web • Set 3", mode: "twin-phases" }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function polarPt(cx, cy, r, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function drawFrame(parent) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+      g.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 720, height: 940, rx: 8, "stroke-width": "2.6" }));
+      g.appendChild(createSvgEl("rect", { x: 34, y: 34, width: 692, height: 912, rx: 5, "stroke-width": "1.3" }));
+      parent.appendChild(g);
+    }
+
+    function drawFourPointStar(parent, cx, cy, outerR, innerR, rotDeg = 0) {
+      const g = createSvgEl("g", {
+        transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rotDeg})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      const pts = [];
+      for (let i = 0; i < 8; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const rad = ((i * 45 - 90) * Math.PI) / 180;
+        pts.push(`${(r * Math.cos(rad)).toFixed(1)},${(r * Math.sin(rad)).toFixed(1)}`);
+      }
+      g.appendChild(createSvgEl("polygon", { points: pts.join(" "), "stroke-width": "1.6" }));
+      g.appendChild(createSvgEl("circle", { cx: 0, cy: 0, r: (innerR * 0.45).toFixed(1), "stroke-width": "1.0" }));
+      parent.appendChild(g);
+    }
+
+    function drawCrescentMoon(parent, cx, cy, r, facingRight = true) {
+      const g = createSvgEl("g", {
+        transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${facingRight ? 1 : -1}, 1)`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const d = `
+        M 0 ${-r}
+        A ${r} ${r} 0 1 0 0 ${r}
+        A ${(r * 0.72).toFixed(1)} ${(r * 0.92).toFixed(1)} 0 1 1 0 ${-r}
+        Z
+      `;
+      g.appendChild(createSvgEl("path", { d, "stroke-width": "2.4" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${(-r * 0.14).toFixed(1)} ${(-r * 0.84).toFixed(1)} A ${(r * 0.78).toFixed(1)} ${(r * 0.78).toFixed(1)} 0 1 0 ${(-r * 0.14).toFixed(1)} ${(r * 0.84).toFixed(1)}`,
+        fill: "none",
+        "stroke-width": "1.1"
+      }));
+
+      for (let i = -3; i <= 3; i++) {
+        const sy = i * (r * 0.22);
+        const xLeft = -Math.sqrt(Math.max(0, r * r - sy * sy)) * 0.86;
+        const xRight = xLeft + r * 0.22;
+        g.appendChild(createSvgEl("line", {
+          x1: xLeft.toFixed(1),
+          y1: sy.toFixed(1),
+          x2: xRight.toFixed(1),
+          y2: sy.toFixed(1),
+          "stroke-width": "0.95"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawOrbitalAstrolabe(parent, cx, cy, outerR, tiltDeg = -16, seed = 1) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("circle", { cx, cy, r: outerR, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("circle", { cx, cy, r: outerR * 0.88, fill: "none", "stroke-width": "1.3" }));
+      g.appendChild(createSvgEl("circle", { cx, cy, r: outerR * 0.56, fill: "none", "stroke-width": "1.2" }));
+
+      for (let deg = 0; deg < 360; deg += 10) {
+        const major = deg % 30 === 0;
+        const p1 = polarPt(cx, cy, outerR * (major ? 0.88 : 0.92), deg);
+        const p2 = polarPt(cx, cy, outerR, deg);
+        g.appendChild(createSvgEl("line", {
+          x1: p1.x.toFixed(1),
+          y1: p1.y.toFixed(1),
+          x2: p2.x.toFixed(1),
+          y2: p2.y.toFixed(1),
+          "stroke-width": major ? "1.4" : "0.9"
+        }));
+      }
+
+      g.appendChild(createSvgEl("ellipse", {
+        cx,
+        cy,
+        rx: outerR * 1.18,
+        ry: outerR * 0.34,
+        transform: `rotate(${tiltDeg + seed * 4} ${cx} ${cy})`,
+        fill: "none",
+        "stroke-width": "1.6"
+      }));
+
+      drawFourPointStar(g, cx, cy, outerR * 0.34, outerR * 0.11, seed * 15);
+      for (let i = 0; i < 6; i++) {
+        const np = polarPt(cx, cy, outerR * 0.72, i * 60 + seed * 12);
+        g.appendChild(createSvgEl("circle", {
+          cx: np.x.toFixed(1),
+          cy: np.y.toFixed(1),
+          r: 5.5,
+          "stroke-width": "1.4"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawConstellationNodes(parent, nodes, edges) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round"
+      });
+
+      edges.forEach(([aIdx, bIdx]) => {
+        const a = nodes[aIdx];
+        const b = nodes[bIdx];
+        g.appendChild(createSvgEl("line", {
+          x1: a.x,
+          y1: a.y,
+          x2: b.x,
+          y2: b.y,
+          "stroke-width": "1.25",
+          "stroke-dasharray": "5,4"
+        }));
+      });
+
+      nodes.forEach((n, idx) => {
+        const r = n.r || 6;
+        g.appendChild(createSvgEl("circle", { cx: n.x, cy: n.y, r, "stroke-width": "1.6" }));
+        if (idx % 2 === 0) {
+          drawFourPointStar(g, n.x, n.y, r * 2.2, r * 0.75, idx * 22);
+        }
+      });
+
+      parent.appendChild(g);
+    }
+
+    function renderNightSky() {
+      const current = skySets[designIndex % skySets.length];
+      const seed = designIndex + 1;
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      drawFrame(artworkSvg);
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 865 Q 380 810 726 865",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.8"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 888 Q 380 835 726 888",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.1",
+        "stroke-dasharray": "6,5"
+      }));
+
+      if (current.mode === "crescent-spheres") {
+        drawCrescentMoon(artworkSvg, 185, 225, 92, true);
+        drawOrbitalAstrolabe(artworkSvg, 475, 425, 165, -18, seed);
+        drawOrbitalAstrolabe(artworkSvg, 235, 655, 118, 22, seed + 1);
+        drawFourPointStar(artworkSvg, 585, 185, 42, 14, 12);
+        drawFourPointStar(artworkSvg, 125, 435, 28, 10, 25);
+        drawFourPointStar(artworkSvg, 595, 715, 34, 11, 8);
+
+        const nodes = [
+          { x: 105, y: 120, r: 5 },
+          { x: 325, y: 115, r: 6 },
+          { x: 435, y: 175, r: 5 },
+          { x: 645, y: 310, r: 6 },
+          { x: 115, y: 785, r: 6 },
+          { x: 425, y: 755, r: 5 },
+          { x: 655, y: 795, r: 6 }
+        ];
+        drawConstellationNodes(artworkSvg, nodes, [[0, 1], [1, 2], [2, 3], [4, 5], [5, 6]]);
+      } else if (current.mode === "star-map") {
+        drawOrbitalAstrolabe(artworkSvg, 380, 445, 215, -14, seed);
+        drawCrescentMoon(artworkSvg, 145, 165, 68, true);
+        drawCrescentMoon(artworkSvg, 615, 165, 68, false);
+        drawFourPointStar(artworkSvg, 380, 130, 38, 13, 0);
+        drawFourPointStar(artworkSvg, 135, 745, 32, 11, 18);
+        drawFourPointStar(artworkSvg, 625, 745, 32, 11, -18);
+
+        const nodes = [
+          { x: 95, y: 335, r: 5 },
+          { x: 155, y: 485, r: 6 },
+          { x: 105, y: 615, r: 5 },
+          { x: 665, y: 335, r: 5 },
+          { x: 605, y: 485, r: 6 },
+          { x: 655, y: 615, r: 5 },
+          { x: 380, y: 775, r: 6 }
+        ];
+        drawConstellationNodes(artworkSvg, nodes, [[0, 1], [1, 2], [3, 4], [4, 5], [1, 6], [4, 6]]);
+      } else {
+        drawCrescentMoon(artworkSvg, 215, 255, 88, true);
+        drawCrescentMoon(artworkSvg, 545, 255, 88, false);
+        drawOrbitalAstrolabe(artworkSvg, 380, 525, 175, 15, seed + 2);
+        drawFourPointStar(artworkSvg, 380, 185, 44, 15, 22.5);
+        drawFourPointStar(artworkSvg, 145, 685, 30, 10, 10);
+        drawFourPointStar(artworkSvg, 615, 685, 30, 10, -10);
+
+        const nodes = [
+          { x: 95, y: 135, r: 5 },
+          { x: 380, y: 95, r: 6 },
+          { x: 665, y: 135, r: 5 },
+          { x: 115, y: 465, r: 6 },
+          { x: 645, y: 465, r: 6 },
+          { x: 265, y: 775, r: 5 },
+          { x: 495, y: 775, r: 5 }
+        ];
+        drawConstellationNodes(artworkSvg, nodes, [[0, 1], [1, 2], [0, 3], [2, 4], [3, 5], [4, 6], [5, 6]]);
+      }
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderNightSky();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderNightSky();
+  </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Lighthouse Coloring Page | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coloring-stage svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+      }
+
+      .coloring-stage svg {
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        max-height: none;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-3.html#cozy-lighthouse" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Cozy Lighthouse</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cozy lighthouse on rocky shore coloring page">
+        <circle cx="104" cy="112" r="36" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
+        <line x1="104" y1="54" x2="104" y2="66" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="104" y1="158" x2="104" y2="170" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="50" y1="112" x2="62" y2="112" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="154" y1="112" x2="166" y2="112" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+
+        <path d="M448 106 C432 106 422 116 424 130 C412 133 406 142 408 154 C410 166 420 172 434 172 L548 172 C562 172 572 162 572 150 C572 138 562 128 550 127 C546 112 532 102 514 106 C504 92 484 90 470 100 C462 104 454 106 448 106 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
+
+        <line x1="254" y1="168" x2="176" y2="128" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="254" y1="184" x2="172" y2="184" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="386" y1="168" x2="464" y2="128" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="386" y1="184" x2="468" y2="184" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+
+        <path d="M276 146 C276 112 364 112 364 146 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="5" stroke-linejoin="round" />
+        <line x1="320" y1="96" x2="320" y2="122" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+        <rect x="268" y="146" width="104" height="10" rx="3"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+
+        <rect x="278" y="156" width="84" height="62"
+              fill="#ffffff" stroke="#1f2937" stroke-width="5" />
+        <line x1="306" y1="156" x2="306" y2="218" stroke="#1f2937" stroke-width="4.5" />
+        <line x1="334" y1="156" x2="334" y2="218" stroke="#1f2937" stroke-width="4.5" />
+        <rect x="264" y="218" width="112" height="12" rx="4"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+
+        <polygon points="274,230 366,230 398,554 242,554"
+                 fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
+
+        <path d="M268 300 Q320 310 372 300" fill="none" stroke="#1f2937" stroke-width="5" />
+        <path d="M262 374 Q320 384 378 374" fill="none" stroke="#1f2937" stroke-width="5" />
+        <path d="M254 448 Q320 458 386 448" fill="none" stroke="#1f2937" stroke-width="5" />
+
+        <circle cx="320" cy="266" r="14" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <circle cx="320" cy="410" r="14" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <path d="M298 554 L298 498 C298 482 342 482 342 498 L342 554 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
+
+        <path d="M144 584
+                 C144 554 186 544 236 544
+                 L404 544
+                 C454 544 496 554 496 584
+                 L496 604
+                 L144 604 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="5" stroke-linejoin="round" />
+        <path d="M188 574 L224 574 M412 574 L452 574"
+              stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
+
+        <path d="M28 624
+                 C68 600 112 600 152 624
+                 C192 648 236 648 276 624
+                 C316 600 360 600 400 624
+                 C440 648 484 648 524 624
+                 C560 602 590 604 612 620"
+              fill="none" stroke="#1f2937" stroke-width="5.5" stroke-linecap="round" />
+
+        <path d="M56 676
+                 C102 652 152 652 198 676
+                 C244 700 294 700 340 676
+                 C386 652 436 652 482 676
+                 C518 694 554 692 584 676"
+              fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Kids Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+  </script>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coral Reef &amp; Ocean Life Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#coral-reef" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Coral Reef &amp; Ocean Life</h1>
+      <span class="sheet-subtitle" id="designLabel">Reef Sanctuary &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Detailed coral reef and ocean life coloring page"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const reefVariants = [
+      { label: "Reef Sanctuary • Set 1", turtleX: 385, turtleY: 315, turtleDir: 1, archSide: "both" },
+      { label: "Drift Current • Set 2", turtleX: 365, turtleY: 295, turtleDir: -1, archSide: "left" },
+      { label: "Kelp & Coral Grotto • Set 3", turtleX: 400, turtleY: 325, turtleDir: 1, archSide: "right" }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawOrnamentalFrame(parent) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      g.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 720, height: 940, rx: 8, "stroke-width": "2.6" }));
+      g.appendChild(createSvgEl("rect", { x: 32, y: 32, width: 696, height: 916, rx: 5, "stroke-width": "1.3" }));
+
+      const corners = [
+        [52, 52],
+        [708, 52],
+        [52, 928],
+        [708, 928]
+      ];
+      corners.forEach(([cx, cy]) => {
+        g.appendChild(createSvgEl("circle", { cx, cy, r: 12, fill: "#ffffff", "stroke-width": "1.6" }));
+        g.appendChild(createSvgEl("circle", { cx, cy, r: 5, fill: "#ffffff", "stroke-width": "1.2" }));
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawKelpRibbon(parent, baseX, baseY, height, sway, seed = 1) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const topY = baseY - height;
+      const ctrl1X = baseX + sway;
+      const ctrl1Y = baseY - height * 0.35;
+      const ctrl2X = baseX - sway * 0.85;
+      const ctrl2Y = baseY - height * 0.7;
+      const tipX = baseX + sway * 0.45;
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${baseX - 4} ${baseY} C ${ctrl1X - 4} ${ctrl1Y}, ${ctrl2X - 3} ${ctrl2Y}, ${tipX - 2} ${topY} L ${tipX + 2} ${topY} C ${ctrl2X + 3} ${ctrl2Y}, ${ctrl1X + 4} ${ctrl1Y}, ${baseX + 4} ${baseY} Z`,
+        "stroke-width": "1.6"
+      }));
+
+      const steps = 9;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / (steps + 1);
+        const inv = 1 - t;
+        const px =
+          inv * inv * inv * baseX +
+          3 * inv * inv * t * ctrl1X +
+          3 * inv * t * t * ctrl2X +
+          t * t * t * tipX;
+        const py = baseY - height * t;
+        const side = (i + seed) % 2 === 0 ? 1 : -1;
+        const bladeW = (1 - t * 0.42) * 34;
+        const bladeH = 14 + ((i * 5 + seed) % 7);
+
+        g.appendChild(createSvgEl("ellipse", {
+          cx: px + side * 4,
+          cy: py,
+          rx: 5,
+          ry: 3.5,
+          "stroke-width": "1.2"
+        }));
+
+        g.appendChild(createSvgEl("path", {
+          d: `
+            M ${px + side * 7} ${py - 2}
+            C ${px + side * (bladeW * 0.65)} ${py - bladeH * 0.9}, ${px + side * (bladeW * 1.15)} ${py - bladeH * 0.2}, ${px + side * bladeW} ${py + bladeH * 0.35}
+            C ${px + side * (bladeW * 0.72)} ${py + bladeH * 0.75}, ${px + side * (bladeW * 0.3)} ${py + bladeH * 0.45}, ${px + side * 7} ${py + 3}
+            Z
+          `,
+          "stroke-width": "1.5"
+        }));
+
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px + side * 8} ${py} Q ${px + side * (bladeW * 0.55)} ${py - bladeH * 0.1}, ${px + side * (bladeW * 0.85)} ${py + bladeH * 0.25}`,
+          fill: "none",
+          "stroke-width": "1"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawStaghornCoral(parent, x, baseY, scale = 1, flip = false) {
+      const sx = flip ? -scale : scale;
+      const g = createSvgEl("g", {
+        transform: `translate(${x}, ${baseY}) scale(${sx}, ${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const antlers = [
+        "M -14 0 C -18 -36, -34 -56, -56 -76 C -62 -82, -52 -90, -45 -82 C -28 -64, -18 -50, -14 -38 C -16 -62, -26 -88, -22 -116 C -20 -124, -10 -122, -10 -112 C -12 -88, -6 -66, -4 -48 C 2 -74, 14 -98, 34 -118 C 40 -124, 48 -116, 42 -108 C 26 -90, 16 -68, 12 -44 C 26 -62, 46 -74, 68 -80 C 76 -82, 78 -70, 68 -66 C 48 -60, 28 -46, 16 -24 C 14 -12, 14 -4, 14 0 Z"
+      ];
+
+      g.appendChild(createSvgEl("path", { d: antlers[0], "stroke-width": "2.2" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -4 -4 C -6 -38, -2 -74, 8 -104",
+        fill: "none",
+        "stroke-width": "1.2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -10 -26 C -24 -44, -38 -58, -50 -74",
+        fill: "none",
+        "stroke-width": "1.1"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 6 -28 C 22 -46, 40 -60, 62 -70",
+        fill: "none",
+        "stroke-width": "1.1"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function drawTablePlateCoral(parent, x, baseY, width, height) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const halfW = width / 2;
+      const topY = baseY - height;
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${x - 16} ${baseY} Q ${x - 12} ${topY + 24}, ${x - 28} ${topY + 10} L ${x + 28} ${topY + 10} Q ${x + 12} ${topY + 24}, ${x + 16} ${baseY} Z`,
+        "stroke-width": "2"
+      }));
+
+      let d = `M ${x - halfW} ${topY + 6}`;
+      const scallops = 9;
+      for (let i = 0; i < scallops; i++) {
+        const x1 = x - halfW + (width * i) / scallops;
+        const x2 = x - halfW + (width * (i + 1)) / scallops;
+        const mid = (x1 + x2) / 2;
+        d += ` Q ${mid} ${topY - 6}, ${x2} ${topY + 4}`;
+      }
+      d += ` L ${x + halfW - 12} ${topY + 16} Q ${x} ${topY + 22}, ${x - halfW + 12} ${topY + 16} Z`;
+
+      g.appendChild(createSvgEl("path", { d, "stroke-width": "2.2" }));
+
+      for (let r = -3; r <= 3; r++) {
+        g.appendChild(createSvgEl("line", {
+          x1: x + r * 6,
+          y1: topY + 15,
+          x2: x + r * (halfW * 0.26),
+          y2: topY + 5,
+          "stroke-width": "1.1"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawGiantScallop(parent, cx, baseY, rx, ry) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${cx - rx * 0.88} ${baseY - 6} Q ${cx} ${baseY + 10}, ${cx + rx * 0.88} ${baseY - 6} L ${cx + rx * 0.72} ${baseY - 18} Q ${cx} ${baseY - 8}, ${cx - rx * 0.72} ${baseY - 18} Z`,
+        "stroke-width": "2"
+      }));
+
+      const topY = baseY - ry;
+      let d = `M ${cx - 18} ${baseY - 14} L ${cx - rx} ${topY + ry * 0.35}`;
+      const ribs = 8;
+      for (let i = 0; i < ribs; i++) {
+        const t1 = i / ribs;
+        const t2 = (i + 1) / ribs;
+        const ang1 = Math.PI * (1 - t1 * 0.82);
+        const ang2 = Math.PI * (1 - t2 * 0.82);
+        const angMid = (ang1 + ang2) / 2;
+        const x2 = cx + rx * Math.cos(ang2);
+        const y2 = baseY - 14 - (ry - 14) * Math.sin(ang2);
+        const ctrlX = cx + (rx + 9) * Math.cos(angMid);
+        const ctrlY = baseY - 14 - (ry - 5) * Math.sin(angMid);
+        d += ` Q ${ctrlX} ${ctrlY}, ${x2} ${y2}`;
+      }
+      d += ` L ${cx + 18} ${baseY - 14} Z`;
+
+      g.appendChild(createSvgEl("path", { d, "stroke-width": "2.3" }));
+
+      for (let i = 1; i < ribs; i++) {
+        const ang = Math.PI * (1 - (i / ribs) * 0.82);
+        const endX = cx + (rx - 4) * Math.cos(ang);
+        const endY = baseY - 14 - (ry - 18) * Math.sin(ang);
+        g.appendChild(createSvgEl("line", {
+          x1: cx + (i - ribs / 2) * 3.5,
+          y1: baseY - 15,
+          x2: endX,
+          y2: endY,
+          "stroke-width": "1.25"
+        }));
+      }
+
+      [0.42, 0.72].forEach((frac) => {
+        const arcRx = rx * frac;
+        const arcRy = (ry - 14) * frac;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${cx - arcRx} ${baseY - 14} A ${arcRx} ${arcRy} 0 0 1 ${cx + arcRx} ${baseY - 14}`,
+          fill: "none",
+          "stroke-width": "1.1"
+        }));
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawAngelfish(parent, x, y, scale = 1, facingRight = true) {
+      const dir = facingRight ? 1 : -1;
+      const g = createSvgEl("g", {
+        transform: `translate(${x}, ${y}) scale(${scale * dir}, ${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -6 -16 C -10 -38, -22 -44, -30 -36 C -22 -30, -18 -20, -16 -12 Z",
+        "stroke-width": "1.7"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -6 16 C -10 36, -20 42, -28 34 C -20 28, -17 18, -15 12 Z",
+        "stroke-width": "1.7"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -24 0 L -42 -14 C -37 -4, -37 4, -42 14 Z",
+        "stroke-width": "1.8"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -24 0 C -14 -24, 14 -22, 32 0 C 14 22, -14 24, -24 0 Z",
+        "stroke-width": "2.1"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -8 -18 Q 2 0, -8 18",
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 7 -17 Q 16 0, 7 17",
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 6 3 L -6 11 L 2 14 Z",
+        "stroke-width": "1.4"
+      }));
+      g.appendChild(createSvgEl("circle", { cx: 21, cy: -3, r: 3.3, "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("circle", { cx: 22, cy: -3.5, r: 1.2, fill: "#1f2937" }));
+      g.appendChild(createSvgEl("path", { d: "M 29 2 Q 25 4, 23 3", fill: "none", "stroke-width": "1.3" }));
+
+      parent.appendChild(g);
+    }
+
+    function drawDetailedTurtle(parent, cx, cy, scale = 1, facingRight = true) {
+      const dir = facingRight ? 1 : -1;
+      const g = createSvgEl("g", {
+        transform: `translate(${cx}, ${cy}) scale(${scale * dir}, ${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -66 14 L -84 22 L -68 24 Z",
+        "stroke-width": "1.8"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -54 20 C -84 18, -102 38, -88 52 C -74 58, -52 40, -42 28 Z",
+        "stroke-width": "2.1"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 34 -18 C 68 -64, 114 -58, 106 -26 C 98 2, 62 12, 40 8 Z",
+        "stroke-width": "2.3"
+      }));
+      g.appendChild(createSvgEl("path", { d: "M 54 -22 Q 72 -34, 88 -38", fill: "none", "stroke-width": "1.2" }));
+      g.appendChild(createSvgEl("path", { d: "M 48 -10 Q 68 -18, 86 -22", fill: "none", "stroke-width": "1.2" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 18 26 C 42 62, 74 68, 76 46 C 78 26, 48 16, 30 16 Z",
+        "stroke-width": "2"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 62 -8 C 86 -18, 114 -14, 118 2 C 120 16, 98 24, 66 18 Z",
+        "stroke-width": "2.3"
+      }));
+      g.appendChild(createSvgEl("circle", { cx: 98, cy: -2, r: 4.5, "stroke-width": "1.6" }));
+      g.appendChild(createSvgEl("circle", { cx: 99.5, cy: -2.5, r: 1.7, fill: "#1f2937" }));
+      g.appendChild(createSvgEl("path", { d: "M 86 9 Q 100 12, 114 8", fill: "none", "stroke-width": "1.5" }));
+      g.appendChild(createSvgEl("path", { d: "M 70 -2 Q 78 6, 72 14", fill: "none", "stroke-width": "1.3" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -70 12 C -70 -46, 48 -50, 70 -2 C 74 20, 42 32, -8 32 C -50 32, -70 24, -70 12 Z",
+        "stroke-width": "2.7"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -65 12 C -65 -40, 44 -44, 65 -2",
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      const scutePolys = [
+        "-34,-24 -4,-26 4,-10 -26,-8",
+        "-4,-26 28,-22 36,-6 4,-10",
+        "-26,-8 4,-10 12,10 -20,12",
+        "4,-10 36,-6 44,12 12,10",
+        "-56,-4 -34,-24 -26,-8 -48,10"
+      ];
+      scutePolys.forEach((pts) => {
+        g.appendChild(createSvgEl("polygon", {
+          points: pts,
+          fill: "none",
+          "stroke-width": "1.5"
+        }));
+      });
+
+      parent.appendChild(g);
+    }
+
+    function renderReefScene() {
+      const current = reefVariants[designIndex % reefVariants.length];
+      const seed = designIndex + 1;
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      drawOrnamentalFrame(artworkSvg);
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 78 Q 118 62 202 78 T 370 78 T 538 78 T 726 78",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "2"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 34 96 Q 128 82 222 96 T 410 96 T 598 96 T 726 96",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.2",
+        "stroke-dasharray": "7,5"
+      }));
+
+      [170, 310, 460, 595].forEach((bx) => {
+        artworkSvg.appendChild(createSvgEl("polygon", {
+          points: `${bx},102 ${bx + 26},102 ${bx - 16},255 ${bx - 42},255`,
+          fill: "none",
+          stroke: "#1f2937",
+          "stroke-width": "0.9",
+          "stroke-dasharray": "5,6"
+        }));
+      });
+
+      const bubbleTrails = [
+        [235, 220, 8], [248, 192, 6], [228, 168, 4.5], [242, 144, 3.5],
+        [525, 235, 9], [538, 204, 6.5], [518, 176, 5], [532, 150, 3.5]
+      ];
+      bubbleTrails.forEach(([bx, by, br]) => {
+        artworkSvg.appendChild(createSvgEl("circle", {
+          cx: bx,
+          cy: by,
+          r: br,
+          fill: "#ffffff",
+          stroke: "#1f2937",
+          "stroke-width": "1.4"
+        }));
+      });
+
+      drawDetailedTurtle(artworkSvg, current.turtleX, current.turtleY, 1.32, current.turtleDir === 1);
+
+      drawAngelfish(artworkSvg, 145, 210, 0.95, true);
+      drawAngelfish(artworkSvg, 195, 255, 0.72, true);
+      drawAngelfish(artworkSvg, 615, 225, 1.0, false);
+      drawAngelfish(artworkSvg, 565, 275, 0.74, false);
+      drawAngelfish(artworkSvg, 130, 470, 0.88, true);
+      drawAngelfish(artworkSvg, 630, 460, 0.88, false);
+
+      if (current.archSide === "both" || current.archSide === "left") {
+        drawStaghornCoral(artworkSvg, 118, 760, 1.15, false);
+        drawKelpRibbon(artworkSvg, 68, 775, 290, 26, seed);
+        drawKelpRibbon(artworkSvg, 195, 780, 220, -22, seed + 2);
+      } else {
+        drawKelpRibbon(artworkSvg, 78, 775, 250, 22, seed + 1);
+        drawTablePlateCoral(artworkSvg, 145, 765, 145, 68);
+      }
+
+      if (current.archSide === "both" || current.archSide === "right") {
+        drawStaghornCoral(artworkSvg, 642, 760, 1.15, true);
+        drawKelpRibbon(artworkSvg, 692, 775, 290, -26, seed + 3);
+        drawKelpRibbon(artworkSvg, 565, 780, 220, 22, seed + 5);
+      } else {
+        drawKelpRibbon(artworkSvg, 682, 775, 250, -22, seed + 4);
+        drawTablePlateCoral(artworkSvg, 615, 765, 145, 68);
+      }
+
+      drawTablePlateCoral(artworkSvg, 255, 785, 138, 62);
+      drawTablePlateCoral(artworkSvg, 505, 785, 138, 62);
+      drawStaghornCoral(artworkSvg, 380, 775, 0.82, seed % 2 === 0);
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 32 765 Q 195 735 380 762 T 728 748 L 728 948 L 32 948 Z",
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2.3"
+      }));
+
+      drawGiantScallop(artworkSvg, 380, 888, 112, 82);
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 42 825 Q 140 808 235 826",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.5"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 525 825 Q 620 808 718 826",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.5"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 45 908 Q 160 892 265 912",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.4"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 495 908 Q 600 892 715 912",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.4"
+      }));
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderReefScene();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderReefScene();
+  </script>
+</body>
+</html>

@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading &amp; Project Tracker Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 110px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .summary-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+
+    .summary-card {
+      border: 1px solid var(--ink);
+      padding: 6px 10px;
+      background: #fafafa;
+    }
+
+    .summary-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-line {
+      border-bottom: 1px solid var(--line);
+      height: 10px;
+    }
+
+    .tracker-scroll {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tracker-table {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .tracker-table th {
+      background: var(--soft);
+      border: 1px solid var(--ink);
+      padding: 5px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+    }
+
+    .tracker-table th.col-num {
+      width: 34px;
+      text-align: center;
+    }
+
+    .tracker-table th.col-sub {
+      width: 24%;
+    }
+
+    .tracker-table th.col-date {
+      width: 82px;
+      text-align: center;
+    }
+
+    .tracker-table th.col-status {
+      width: 96px;
+      text-align: center;
+    }
+
+    .tracker-table td {
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      vertical-align: middle;
+    }
+
+    .tracker-table td.cell-num {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #fafafa;
+    }
+
+    .tracker-table td.cell-status {
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .notes-box {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid var(--ink);
+      padding: 8px 10px;
+      flex: 0 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .notes-lines {
+      display: grid;
+      gap: 16px;
+      padding-top: 2px;
+    }
+
+    .notes-lines span {
+      display: block;
+      border-bottom: 1px solid var(--line);
+      height: 1px;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .summary-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .tracker-scroll {
+        flex: 0 0 auto;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tracker-table {
+        min-width: 540px;
+        flex: 0 0 auto;
+      }
+
+      .tracker-table td {
+        height: 24px;
+      }
+
+      .notes-box {
+        margin-top: 8px;
+        padding: 6px 8px;
+      }
+
+      .notes-lines {
+        gap: 14px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .tracker-scroll {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+
+      .tracker-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 100% !important;
+      }
+
+      .tracker-table th,
+      .tracker-table td.cell-num,
+      .summary-card {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .summary-strip {
+        gap: 8px !important;
+        margin-bottom: 8px !important;
+      }
+      body.print-portrait .summary-card {
+        padding: 5px 8px !important;
+      }
+      body.print-portrait .tracker-table th {
+        padding: 4px 6px !important;
+        font-size: 9.5px !important;
+      }
+      body.print-portrait .notes-box {
+        margin-top: 8px !important;
+        padding: 6px 8px !important;
+      }
+      body.print-portrait .notes-lines {
+        gap: 13px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .summary-strip {
+        gap: 8px !important;
+        margin-bottom: 6px !important;
+      }
+      body.print-landscape .summary-card {
+        padding: 4px 8px !important;
+      }
+      body.print-landscape .summary-label {
+        margin-bottom: 4px !important;
+      }
+      body.print-landscape .tracker-table th {
+        padding: 3px 6px !important;
+        font-size: 9px !important;
+      }
+      body.print-landscape .tracker-table td {
+        padding: 2px 6px !important;
+      }
+      body.print-landscape .notes-box {
+        margin-top: 6px !important;
+        padding: 5px 8px !important;
+      }
+      body.print-landscape .notes-lines {
+        gap: 11px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="printdeck.html#reading-project-tracker" class="back-link">&larr; Back</a>
+      <label>
+        Tracker Type
+        <select id="modeSelect">
+          <option value="reading" selected>Reading Tracker</option>
+          <option value="project">Project Tracker</option>
+        </select>
+      </label>
+      <label>
+        Rows
+        <select id="rowsSelect">
+          <option value="14">14 Entries</option>
+          <option value="18" selected>18 Entries</option>
+          <option value="22">22 Entries</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title" id="sheetTitle">Reading Tracker</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span id="meta1Label">Year / Term:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span id="meta2Label">Target:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <section class="summary-strip" aria-label="Progress summary">
+      <div class="summary-card">
+        <div class="summary-label" id="stat1Label">Books Planned</div>
+        <div class="summary-line"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label" id="stat2Label">Books Finished</div>
+        <div class="summary-line"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label" id="stat3Label">Pages / Hours Logged</div>
+        <div class="summary-line"></div>
+      </div>
+    </section>
+
+    <div class="tracker-scroll">
+      <table class="tracker-table" aria-label="Reading and project log">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th id="colMain">Book / Course Title</th>
+            <th class="col-sub" id="colSub">Author / Platform</th>
+            <th class="col-date" id="colStart">Started</th>
+            <th class="col-date" id="colEnd">Finished</th>
+            <th class="col-status" id="colStatus">Rating / %</th>
+          </tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+
+    <section class="notes-box" aria-label="Key takeaways and notes">
+      <div class="section-label" id="notesLabel">Key Takeaways &amp; Up Next</div>
+      <div class="notes-lines">
+        <span></span>
+        <span></span>
+      </div>
+    </section>
+
+    <div class="sheet-footer" id="sheetFooter">PrintDeck &bull; Free Printable Reading Tracker</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const modeSelect = document.getElementById("modeSelect");
+    const rowsSelect = document.getElementById("rowsSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const sheet = document.getElementById("sheet");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const meta1Label = document.getElementById("meta1Label");
+    const meta2Label = document.getElementById("meta2Label");
+    const stat1Label = document.getElementById("stat1Label");
+    const stat2Label = document.getElementById("stat2Label");
+    const stat3Label = document.getElementById("stat3Label");
+    const colMain = document.getElementById("colMain");
+    const colSub = document.getElementById("colSub");
+    const colStart = document.getElementById("colStart");
+    const colEnd = document.getElementById("colEnd");
+    const colStatus = document.getElementById("colStatus");
+    const notesLabel = document.getElementById("notesLabel");
+    const sheetFooter = document.getElementById("sheetFooter");
+    const trackerBody = document.getElementById("trackerBody");
+    const printBtn = document.getElementById("printBtn");
+
+    function renderTracker() {
+      const isProject = modeSelect.value === "project";
+      const count = parseInt(rowsSelect.value, 10);
+
+      sheetTitle.textContent = isProject ? "Project Tracker" : "Reading Tracker";
+      document.title = `${sheetTitle.textContent} Sheet | PrintDeck`;
+      meta1Label.textContent = isProject ? "Project / Quarter:" : "Year / Term:";
+      meta2Label.textContent = isProject ? "Lead / Owner:" : "Target:";
+      stat1Label.textContent = isProject ? "Total Tasks" : "Books Planned";
+      stat2Label.textContent = isProject ? "Completed" : "Books Finished";
+      stat3Label.textContent = isProject ? "In Progress" : "Pages / Hours Logged";
+      colMain.textContent = isProject ? "Project / Milestone" : "Book / Course Title";
+      colSub.textContent = isProject ? "Category / Deliverable" : "Author / Platform";
+      colStart.textContent = isProject ? "Start" : "Started";
+      colEnd.textContent = isProject ? "Due" : "Finished";
+      colStatus.textContent = isProject ? "Status" : "Rating / %";
+      notesLabel.textContent = isProject ? "Blockers & Next Milestones" : "Key Takeaways & Up Next";
+      sheetFooter.innerHTML = `PrintDeck &bull; Free Printable ${sheetTitle.textContent}`;
+
+      trackerBody.innerHTML = "";
+      for (let i = 1; i <= count; i++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="cell-num">${i}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td></td>
+          <td class="cell-status">${isProject ? "[ &nbsp; ] Done" : "/ 5 ★"}</td>
+        `;
+        trackerBody.appendChild(tr);
+      }
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    modeSelect.addEventListener("change", renderTracker);
+    rowsSelect.addEventListener("change", renderTracker);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    renderTracker();
+    updatePaper();
+  </script>
+</body>
+</html>

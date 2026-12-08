@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes &amp; Lined Paper Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .page-frame {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 1px solid var(--ink);
+      display: flex;
+      position: relative;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .margin-col {
+      width: 44px;
+      border-right: 1px solid var(--ink);
+      background: #fafafa;
+      flex: 0 0 auto;
+      display: none;
+    }
+
+    .page-frame.has-margin .margin-col {
+      display: block;
+    }
+
+    .ruled-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 12px;
+    }
+
+    .ruled-row {
+      flex: 1 1 0;
+      min-height: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ruled-row:last-child {
+      border-bottom: none;
+    }
+
+    .grid-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(to right, var(--line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .page-frame.style-grid .ruled-area {
+      display: none;
+    }
+
+    .page-frame.style-grid .margin-col {
+      display: none;
+    }
+
+    .page-frame.style-grid .grid-area {
+      display: block;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .page-frame {
+        flex: 0 0 auto;
+        height: 460px;
+      }
+
+      .margin-col {
+        width: 30px;
+      }
+
+      .ruled-row {
+        min-height: 0;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .page-frame {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+      }
+
+      .margin-col {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="printdeck.html#notes-lined-paper" class="back-link">&larr; Back</a>
+      <label>
+        Line Style
+        <select id="styleSelect">
+          <option value="wide" selected>Wide Ruled</option>
+          <option value="college">College Ruled</option>
+          <option value="grid">Graph Grid</option>
+        </select>
+      </label>
+      <label>
+        Left Margin
+        <select id="marginSelect">
+          <option value="on" selected>Margin Line</option>
+          <option value="off">Full Width</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Notes</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Topic:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <section class="page-frame has-margin" id="pageFrame" aria-label="Note writing sheet">
+      <div class="margin-col" aria-hidden="true"></div>
+      <div class="ruled-area" id="ruledArea"></div>
+      <div class="grid-area" aria-hidden="true"></div>
+    </section>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Notes Sheet</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const styleSelect = document.getElementById("styleSelect");
+    const marginSelect = document.getElementById("marginSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const sheet = document.getElementById("sheet");
+    const pageFrame = document.getElementById("pageFrame");
+    const ruledArea = document.getElementById("ruledArea");
+    const printBtn = document.getElementById("printBtn");
+
+    function renderLines() {
+      const mode = styleSelect.value;
+      const isLandscape = layoutSelect.value === "landscape";
+      pageFrame.classList.remove("style-grid");
+
+      if (mode === "grid") {
+        pageFrame.classList.add("style-grid");
+        ruledArea.innerHTML = "";
+        return;
+      }
+
+      const rowCount = mode === "college"
+        ? (isLandscape ? 20 : 30)
+        : (isLandscape ? 15 : 22);
+
+      ruledArea.innerHTML = "";
+      for (let i = 0; i < rowCount; i++) {
+        const div = document.createElement("div");
+        div.className = "ruled-row";
+        ruledArea.appendChild(div);
+      }
+    }
+
+    function updateMargin() {
+      if (marginSelect.value === "on") {
+        pageFrame.classList.add("has-margin");
+      } else {
+        pageFrame.classList.remove("has-margin");
+      }
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    styleSelect.addEventListener("change", renderLines);
+    marginSelect.addEventListener("change", updateMargin);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", () => {
+      applySettings();
+      renderLines();
+    });
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      renderLines();
+      window.print();
+    });
+
+    renderLines();
+    updateMargin();
+    applySettings();
+  </script>
+</body>
+</html>

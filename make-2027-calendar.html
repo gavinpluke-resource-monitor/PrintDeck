@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 One-Page Calendar | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--soft); }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      min-height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      min-height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      min-height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+
+    .sheet-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sheet-header span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .year-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      gap: 10px 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .month-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .month-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 3px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    td {
+      text-align: center;
+      padding: 4px 0;
+      border-radius: 3px;
+    }
+
+    td.wknd {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .notes-box {
+      width: 100%;
+      margin-top: 10px;
+      border: 1.5px solid #9ca3af;
+      border-radius: 6px;
+      padding: 6px 10px;
+      height: 48px;
+      flex: 0 0 auto;
+    }
+
+    .notes-box span {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer p { margin: 0; }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover { color: var(--ink); }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body { padding: 14px 10px 32px; }
+
+      .toolbar { padding: 12px; }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 12px;
+      }
+
+      .year-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .year-grid {
+        width: 100% !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .month-card {
+        border-radius: 4px !important;
+        justify-content: space-between !important;
+        min-height: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      table {
+        height: 100% !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header        { margin-bottom: 5px !important; padding-bottom: 4px !important; }
+      body.print-portrait .sheet-header h1     { font-size: 20px !important; }
+      body.print-portrait .sheet-header span   { font-size: 10.5px !important; }
+      body.print-portrait .year-grid           { gap: 5px 7px !important; }
+      body.print-portrait .month-card          { padding: 4px 6px !important; }
+      body.print-portrait .month-title         { font-size: 12px !important; margin-bottom: 2px !important; }
+      body.print-portrait table                { font-size: 11px !important; line-height: 1.15 !important; }
+      body.print-portrait th                   { font-size: 9.5px !important; padding-bottom: 1px !important; }
+      body.print-portrait td                   { padding: 1px 0 !important; }
+      body.print-portrait .notes-box           { height: 34px !important; margin-top: 5px !important; padding: 4px 8px !important; }
+      body.print-portrait .notes-box span      { font-size: 9px !important; }
+      body.print-portrait .sheet-footer        { margin-top: 3px !important; font-size: 8.5px !important; }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header       { margin-bottom: 4px !important; padding-bottom: 3px !important; }
+      body.print-landscape .sheet-header h1    { font-size: 17px !important; }
+      body.print-landscape .sheet-header span  { font-size: 9.5px !important; }
+      body.print-landscape .year-grid          { gap: 4px 6px !important; }
+      body.print-landscape .month-card         { padding: 3px 5px !important; }
+      body.print-landscape .month-title        { font-size: 10.5px !important; margin-bottom: 1px !important; }
+      body.print-landscape table               { font-size: 9.5px !important; line-height: 1.1 !important; }
+      body.print-landscape th                  { font-size: 8.5px !important; padding-bottom: 1px !important; }
+      body.print-landscape td                  { padding: 0.5px 0 !important; }
+      body.print-landscape .notes-box          { height: 26px !important; margin-top: 4px !important; padding: 3px 7px !important; }
+      body.print-landscape .notes-box span     { font-size: 8px !important; }
+      body.print-landscape .sheet-footer       { margin-top: 2px !important; font-size: 8px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="printdeck.html#calendars" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <div class="sheet-header">
+      <h1>2027 Calendar</h1>
+      <span>YEAR AT A GLANCE</span>
+    </div>
+
+    <div class="year-grid" id="calendarGrid"></div>
+
+    <div class="notes-box">
+      <span>Key Dates &amp; Notes</span>
+    </div>
+
+    <div class="sheet-footer">
+      <span>PrintDeck &bull; Free Printable 2027 Calendar</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect  = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const printBtn     = document.getElementById("printBtn");
+    const sheet        = document.getElementById("sheet");
+
+    const months = [
+      "January","February","March","April","May","June",
+      "July","August","September","October","November","December"
+    ];
+    const days = ["S","M","T","W","T","F","S"];
+    const grid = document.getElementById("calendarGrid");
+
+    months.forEach((name, m) => {
+      const firstDay  = new Date(2027, m, 1).getDay();
+      const totalDays = new Date(2027, m + 1, 0).getDate();
+
+      let html = `<div class="month-card"><div class="month-title">${name}</div><table><thead><tr>`;
+      days.forEach(d => html += `<th>${d}</th>`);
+      html += `</tr></thead><tbody><tr>`;
+
+      for (let i = 0; i < firstDay; i++) html += `<td></td>`;
+
+      for (let day = 1; day <= totalDays; day++) {
+        const dow = (firstDay + day - 1) % 7;
+        const cls = (dow === 0 || dow === 6) ? ` class="wknd"` : "";
+        html += `<td${cls}>${day}</td>`;
+        if (dow === 6 && day < totalDays) html += `</tr><tr>`;
+      }
+
+      const endDow = (firstDay + totalDays - 1) % 7;
+      for (let i = endDow + 1; i < 7; i++) html += `<td></td>`;
+
+      html += `</tr></tbody></table></div>`;
+      grid.innerHTML += html;
+    });
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper  = paperSelect.value;   // "paper-a4" | "paper-letter"
+      const layout = layoutSelect.value;  // "portrait" | "landscape"
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+  </script>
+</body>
+</html>

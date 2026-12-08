@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futoshiki Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      width: 100%;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sheet.paper-a4 {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-letter {
+      width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .futoshiki-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .futoshiki-board {
+      width: min(100%, 70vh);
+      height: min(100%, 70vh);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr;
+      grid-template-rows: 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr 0.34fr 1fr;
+      padding: 10px;
+      border: 3px solid var(--ink);
+      background: var(--surface);
+      margin: auto;
+    }
+
+    .f-cell {
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      user-select: none;
+    }
+
+    .f-cell.given {
+      background: var(--soft);
+    }
+
+    .f-sign {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(13px, 1.7vw, 20px);
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+      line-height: 1;
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .site-footer {
+  max-width: 960px;
+  margin: 2rem auto 0;
+  text-align: center;
+  padding: 1.5rem 1rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a,
+.site-footer a:visited {
+  color: #4b5563;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--ink);
+} {
+      margin-top: 6px;
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 640px) {
+  body {
+    padding: 14px 10px 32px;
+  }
+
+  .toolbar {
+    padding: 12px;
+  }
+
+  .sheet.paper-a4,
+  .sheet.paper-letter {
+    max-width: 100%;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .sheet-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sheet-title {
+    font-size: 22px;
+  }
+
+  .sheet-footer {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+
+@media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100%;
+        height: 100%;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        height: 100% !important;
+      }
+
+      .f-cell.given {
+        background: var(--soft) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      @page {
+        size: auto;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#futoshiki-grid" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Futoshiki</h1>
+      <span class="sheet-subtitle" id="gridLabel">6x6 Inequality Grid &bull; Set 1</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <div class="futoshiki-wrap">
+        <div class="futoshiki-board" id="futoshikiBoard" role="grid" aria-label="6 by 6 Futoshiki inequality puzzle grid"></div>
+      </div>
+
+      <div class="rules-strip">
+        <span><strong>Digits 1–6:</strong> Every row and column contains each digit from 1 to 6 once.</span>
+        <span><strong>Inequalities:</strong> Signs (&lt;, &gt;, &#9650;, &#9660;) show which cell is smaller or larger.</span>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">PrintDeck &bull; Created by Gavin Pluke &bull; Free Printable Adult Puzzles</footer>
+  </main>
+
+  <script>
+    const futoshikiSets = [
+      {
+        label: "6x6 Inequality Grid • Set 1",
+        givens: [
+          [0, 0, 0, 0, 0, 6],
+          [0, 0, 0, 0, 0, 0],
+          [0, 3, 0, 0, 0, 0],
+          [0, 0, 0, 0, 2, 0],
+          [0, 0, 0, 0, 0, 0],
+          [1, 0, 0, 0, 0, 0]
+        ],
+        hSigns: [
+          ["<", "", ">", "", ""],
+          ["", ">", "", "<", ""],
+          ["", "", ">", "", "<"],
+          ["<", "", "", ">", ""],
+          ["", "<", "", "", ">"],
+          ["", "", "<", ">", ""]
+        ],
+        vSigns: [
+          ["", "v", "", "^", "", ""],
+          ["^", "", "v", "", "^", ""],
+          ["", "", "^", "v", "", "v"],
+          ["v", "^", "", "", "^", ""],
+          ["", "", "v", "^", "", ""]
+        ]
+      },
+      {
+        label: "6x6 Inequality Grid • Set 2",
+        givens: [
+          [0, 0, 4, 0, 0, 0],
+          [0, 0, 0, 0, 1, 0],
+          [0, 0, 0, 0, 0, 5],
+          [2, 0, 0, 0, 0, 0],
+          [0, 6, 0, 0, 0, 0],
+          [0, 0, 0, 3, 0, 0]
+        ],
+        hSigns: [
+          ["", ">", "", "<", ""],
+          ["<", "", ">", "", ""],
+          ["", "<", "", ">", ""],
+          ["", "", "<", "", ">"],
+          [">", "", "", "<", ""],
+          ["", ">", "<", "", ""]
+        ],
+        vSigns: [
+          ["^", "", "", "v", "", "^"],
+          ["", "v", "^", "", "v", ""],
+          ["v", "", "", "^", "", ""],
+          ["", "^", "v", "", "", "^"],
+          ["", "", "", "v", "^", ""]
+        ]
+      },
+      {
+        label: "6x6 Inequality Grid • Set 3",
+        givens: [
+          [5, 0, 0, 0, 0, 0],
+          [0, 0, 0, 2, 0, 0],
+          [0, 0, 6, 0, 0, 0],
+          [0, 0, 0, 0, 4, 0],
+          [0, 1, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 3]
+        ],
+        hSigns: [
+          ["", "<", "", ">", ""],
+          [">", "", "<", "", ""],
+          ["", ">", "", "<", ""],
+          ["<", "", "", ">", ""],
+          ["", "", ">", "", "<"],
+          ["", "<", "", ">", ""]
+        ],
+        vSigns: [
+          ["", "", "v", "", "^", ""],
+          ["^", "v", "", "", "v", "^"],
+          ["", "", "^", "v", "", ""],
+          ["v", "", "", "^", "v", ""],
+          ["", "^", "v", "", "", "^"]
+        ]
+      }
+    ];
+
+    const size = 6;
+    const paperSelect = document.getElementById("paperSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const board = document.getElementById("futoshikiBoard");
+    const gridLabel = document.getElementById("gridLabel");
+
+    let setIndex = 0;
+
+    function formatVSign(code) {
+      if (code === "^") return "▲";
+      if (code === "v") return "▼";
+      return "";
+    }
+
+    function renderFutoshiki() {
+      const current = futoshikiSets[setIndex % futoshikiSets.length];
+      gridLabel.textContent = current.label;
+      board.innerHTML = "";
+
+      const totalTracks = size * 2 - 1;
+
+      for (let gr = 0; gr < totalTracks; gr++) {
+        for (let gc = 0; gc < totalTracks; gc++) {
+          const isEvenRow = gr % 2 === 0;
+          const isEvenCol = gc % 2 === 0;
+
+          if (isEvenRow && isEvenCol) {
+            const r = gr / 2;
+            const c = gc / 2;
+            const val = current.givens[r][c];
+            const cell = document.createElement("div");
+            cell.className = val ? "f-cell given" : "f-cell";
+            cell.textContent = val ? String(val) : "";
+            board.appendChild(cell);
+          } else if (isEvenRow && !isEvenCol) {
+            const r = gr / 2;
+            const gapC = (gc - 1) / 2;
+            const sign = document.createElement("div");
+            sign.className = "f-sign";
+            sign.textContent = current.hSigns[r][gapC] || "";
+            board.appendChild(sign);
+          } else if (!isEvenRow && isEvenCol) {
+            const gapR = (gr - 1) / 2;
+            const c = gc / 2;
+            const sign = document.createElement("div");
+            sign.className = "f-sign";
+            sign.textContent = formatVSign(current.vSigns[gapR][c]);
+            board.appendChild(sign);
+          } else {
+            const spacer = document.createElement("div");
+            board.appendChild(spacer);
+          }
+        }
+      }
+    }
+
+    function updatePaper() {
+      sheet.classList.remove("paper-a4", "paper-letter");
+      sheet.classList.add(paperSelect.value);
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      setIndex += 1;
+      renderFutoshiki();
+    });
+    paperSelect.addEventListener("change", updatePaper);
+    printBtn.addEventListener("click", () => window.print());
+
+    updatePaper();
+    renderFutoshiki();
+  </script>
+<footer class="site-footer">
+  <p>Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+</footer>
+</body>
+</html>

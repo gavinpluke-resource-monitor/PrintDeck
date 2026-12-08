@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tough Word Search Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .wordsearch-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .wordsearch-board {
+      width: min(100%, 72vh);
+      height: min(100%, 72vh);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      grid-template-rows: repeat(18, 1fr);
+      border: 3px solid var(--ink);
+      background: var(--surface);
+      margin: auto;
+    }
+
+    .cell {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(11px, 1.35vw, 17px);
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .cell:nth-child(18n) {
+      border-right: none;
+    }
+
+    .bank-panel {
+      border: 2px solid var(--ink);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .bank-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      flex: 0 0 auto;
+    }
+
+    .bank-header h2 {
+      margin: 0;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .bank-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .word-bank {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 1fr;
+      gap: 4px 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .word-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      padding: 2px 0;
+      border-bottom: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .word-box {
+      width: 10px;
+      height: 10px;
+      border: 1.25px solid var(--ink);
+      flex: 0 0 auto;
+      display: inline-block;
+    }
+
+    .word-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .direction-note {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .direction-note strong {
+      color: var(--ink);
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .puzzle-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        gap: 10px;
+      }
+
+      .wordsearch-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .wordsearch-board {
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+      }
+
+      .cell {
+        font-size: 10px;
+      }
+
+      .bank-panel {
+        height: auto;
+      }
+
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding-top: 6px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .puzzle-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#puzzle-tough-word-search" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Tough Word Search</h1>
+      <span class="sheet-subtitle" id="gridLabel">18x18 Matrix &bull; Set 1</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <div class="wordsearch-layout">
+        <div class="grid-panel">
+          <div class="wordsearch-board" id="wordsearchBoard" role="grid" aria-label="18 by 18 word search grid"></div>
+        </div>
+
+        <aside class="bank-panel">
+          <div style="display:flex; flex-direction:column; flex:1 1 auto; min-height:0;">
+            <div class="bank-header">
+              <h2>Target Words</h2>
+              <span class="bank-count" id="wordCount">36 Words</span>
+            </div>
+            <ul class="word-bank" id="wordBank"></ul>
+          </div>
+
+          <div class="direction-note">
+            <strong>Directions:</strong> Words run horizontally, vertically, and diagonally—forwards or backwards.
+          </div>
+        </aside>
+      </div>
+
+      <div class="rules-strip">
+        <span><strong>Circle Each Find:</strong> Trace every letter from first to last without skipping.</span>
+        <span><strong>Shared Letters:</strong> Words may cross each other in the grid.</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const wordSets = [
+      {
+        label: "18x18 Matrix • Set 1 (Maritime & Navigation)",
+        words: [
+          "ANCHORAGE", "ASTROLABE", "BAROMETER", "BATHYMETRY", "BEACON", "BINNACLE",
+          "BOWSPRIT", "BREAKWATER", "CAPSTAN", "CHRONOMETER", "COMPASS", "DOLDRUMS",
+          "ESTUARY", "FATHOM", "FJORDLAND", "GALLEON", "GUNWALE", "HEADLAND",
+          "HYDROGRAPHY", "KNOTLESS", "LEEWARD", "MARITIME", "MERIDIAN", "NAVIGATION",
+          "QUARTERDECK", "RIGGING", "SCHOONER", "SEXTANT", "SHOALWATER", "SOUNDINGS",
+          "STARBOARD", "STERNPOST", "TIDAL", "TRANSPOND", "VOYAGE", "WINDWARD"
+        ]
+      },
+      {
+        label: "18x18 Matrix • Set 2 (Architecture & Craft)",
+        words: [
+          "ABUTMENT", "ARCHITRAVE", "BALUSTRADE", "BUTTRESS", "CANTILEVER", "CAPITAL",
+          "CLERESTORY", "CORNICE", "CUPOLA", "DOVETAIL", "ELEVATION", "FILIGREE",
+          "FRIEZE", "KEYSTONE", "LINTEL", "MASONRY", "MORTISE", "MULLION",
+          "PARAPET", "PEDIMENT", "PILASTER", "PLINTH", "PORTECOCHERE", "RAFTER",
+          "RETAINING", "SCAFFOLD", "SOFFIT", "SPANDREL", "TENON", "TRANSOM",
+          "TRUSSWORK", "TYMPANUM", "VAULTING", "WAINSCOT", "WELTING", "ZIGGURAT"
+        ]
+      },
+      {
+        label: "18x18 Matrix • Set 3 (Geology & Terrain)",
+        words: [
+          "ALLUVIAL", "ANTICLINE", "AQUIFER", "BASALTIC", "CALDERA", "CONGLOMERATE",
+          "DOLOMITE", "DRUMLIN", "ESCARPMENT", "FAULTLINE", "FUMAROLE", "GLACIATION",
+          "GNEISS", "GRANITE", "KARST", "LACCOLITH", "LITHOSPHERE", "METAMORPHIC",
+          "MORAINE", "OBSIDIAN", "PERMAFROST", "PLATEAU", "PUMICE", "PYROCLASTIC",
+          "SCREE", "SEDIMENT", "SHALE", "STRATUM", "SUBDUCTION", "SYNCLINE",
+          "TALUS", "TECTONIC", "TOPOGRAPHY", "TUFF", "UNCONFORMITY", "VOLCANIC"
+        ]
+      }
+    ];
+
+    const directions = [
+      [0, 1],
+      [1, 0],
+      [1, 1],
+      [-1, 1],
+      [0, -1],
+      [-1, 0],
+      [-1, -1],
+      [1, -1]
+    ];
+
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const board = document.getElementById("wordsearchBoard");
+    const wordBank = document.getElementById("wordBank");
+    const wordCount = document.getElementById("wordCount");
+    const gridLabel = document.getElementById("gridLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    let setIndex = 0;
+    let attemptSalt = 0;
+
+    function seededRandom(seed) {
+      let state = (seed * 1664525 + 1013904223) >>> 0;
+      return () => {
+        state = (state * 1664525 + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function buildWordSearch(words, seed) {
+      const size = 18;
+      const grid = Array.from({ length: size }, () => Array(size).fill(""));
+      const rand = seededRandom(seed);
+      const cleanWords = words
+        .map((w) => w.replace(/[^A-Za-z]/g, "").toUpperCase())
+        .filter((w) => w.length >= 4 && w.length <= size)
+        .sort((a, b) => b.length - a.length);
+
+      for (const word of cleanWords) {
+        let placed = false;
+
+        for (let tries = 0; tries < 400 && !placed; tries++) {
+          const [dr, dc] = directions[Math.floor(rand() * directions.length)];
+          const startR = Math.floor(rand() * size);
+          const startC = Math.floor(rand() * size);
+          const endR = startR + dr * (word.length - 1);
+          const endC = startC + dc * (word.length - 1);
+
+          if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+
+          let fits = true;
+          for (let i = 0; i < word.length; i++) {
+            const r = startR + dr * i;
+            const c = startC + dc * i;
+            const existing = grid[r][c];
+            if (existing !== "" && existing !== word[i]) {
+              fits = false;
+              break;
+            }
+          }
+
+          if (fits) {
+            for (let i = 0; i < word.length; i++) {
+              const r = startR + dr * i;
+              const c = startC + dc * i;
+              grid[r][c] = word[i];
+            }
+            placed = true;
+          }
+        }
+      }
+
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (grid[r][c] === "") {
+            grid[r][c] = alphabet[Math.floor(rand() * alphabet.length)];
+          }
+        }
+      }
+
+      return { grid, placedWords: cleanWords };
+    }
+
+    function renderPuzzle() {
+      const currentSet = wordSets[setIndex % wordSets.length];
+      const seed = (setIndex + 1) * 977 + (attemptSalt + 1) * 131;
+      const { grid, placedWords } = buildWordSearch(currentSet.words, seed);
+
+      gridLabel.textContent = currentSet.label;
+      board.innerHTML = "";
+
+      for (let r = 0; r < 18; r++) {
+        for (let c = 0; c < 18; c++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.textContent = grid[r][c];
+          board.appendChild(cell);
+        }
+      }
+
+      const sortedWords = [...placedWords].sort((a, b) => a.localeCompare(b));
+      wordCount.textContent = `${sortedWords.length} Words`;
+      wordBank.innerHTML = "";
+
+      sortedWords.forEach((word) => {
+        const li = document.createElement("li");
+        li.className = "word-item";
+
+        const box = document.createElement("span");
+        box.className = "word-box";
+        box.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.className = "word-label";
+        label.textContent = word;
+
+        li.appendChild(box);
+        li.appendChild(label);
+        wordBank.appendChild(li);
+      });
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      attemptSalt += 1;
+      if (attemptSalt % 3 === 0) {
+        setIndex += 1;
+      }
+      renderPuzzle();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderPuzzle();
+  </script>
+</body>
+</html>

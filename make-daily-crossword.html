@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Crossword Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .crossword-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .grid-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .crossword-board {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(13, 1fr);
+      grid-template-rows: repeat(13, 1fr);
+      border: 3px solid var(--ink);
+      background: var(--surface);
+      margin: auto;
+    }
+
+    .cell {
+      position: relative;
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell.block {
+      background: var(--ink);
+    }
+
+    .cell-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-size: clamp(7.5px, 0.85vw, 10.5px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .clues-panel {
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      background: var(--surface);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .clue-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .clue-group + .clue-group {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+    }
+
+    .clue-group h2 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex: 0 0 auto;
+    }
+
+    .clue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1 1 auto;
+      gap: 2px;
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .puzzle-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        gap: 10px;
+      }
+
+      .crossword-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .crossword-board {
+        width: 100%;
+        max-width: 340px;
+        max-height: none;
+      }
+
+      .clues-panel {
+        grid-template-rows: auto auto;
+      }
+
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding-top: 6px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .cell.block {
+        background: var(--ink) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .puzzle-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#daily-crossword" class="back-link">&larr; Back</a>
+      <label>
+        Edition
+        <select id="daySelect" aria-label="Select daily crossword day 1 to 31"></select>
+      </label>
+
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Daily Crossword</h1>
+      <span class="sheet-subtitle" id="gridLabel">13x13 Word Grid &bull; Day 1 of 31</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <div class="crossword-layout">
+        <div class="grid-panel">
+          <div class="crossword-board" id="crosswordBoard" role="grid" aria-label="13 by 13 crossword puzzle grid"></div>
+        </div>
+
+        <aside class="clues-panel">
+          <div class="clue-group">
+            <h2>Across</h2>
+            <ul class="clue-list" id="acrossList"></ul>
+          </div>
+
+          <div class="clue-group">
+            <h2>Down</h2>
+            <ul class="clue-list" id="downList"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="rules-strip">
+        <span><strong>Intersections:</strong> Crossing letters match across and down answers.</span>
+        <span><strong>Black Squares:</strong> Separate word entries without letters.</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const gridPatterns = [
+      [
+        ["1:.", ".", ".", ".", ".", "#", "2:.", ".", "#", "3:.", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["4:.", ".", ".", ".", ".", ".", ".", "#", "5:.", ".", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["6:.", ".", ".", ".", "#", "7:.", ".", ".", ".", ".", "#", "#", "#"],
+        ["#", "#", ".", "#", "#", ".", "#", ".", "#", ".", "#", "8:.", "."],
+        ["9:.", ".", ".", ".", ".", ".", "#", "10:.", ".", ".", ".", ".", "."],
+        ["11:.", ".", "#", ".", "#", ".", "#", ".", "#", "#", ".", "#", "#"],
+        ["#", "#", "#", "12:.", ".", ".", ".", ".", "#", "13:.", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["14:.", ".", ".", ".", ".", "#", "15:.", ".", ".", ".", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["16:.", ".", ".", ".", "#", "17:.", ".", ".", "#", "18:.", ".", ".", "."]
+      ],
+      [
+        ["1:.", ".", ".", ".", "#", "2:.", ".", ".", ".", "#", "3:.", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["4:.", ".", ".", ".", ".", ".", "#", "5:.", ".", ".", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["6:.", ".", ".", "#", "7:.", ".", ".", ".", ".", "#", "8:.", ".", "."],
+        ["#", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "#"],
+        ["9:.", ".", ".", ".", ".", "#", "10:.", ".", "#", "11:.", ".", ".", "."],
+        ["#", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "#"],
+        ["12:.", ".", ".", "#", "13:.", ".", ".", ".", ".", "#", "14:.", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["15:.", ".", ".", ".", ".", ".", "#", "16:.", ".", ".", ".", ".", "."],
+        [".", "#", ".", "#", ".", "#", ".", "#", ".", "#", ".", "#", "."],
+        ["17:.", ".", ".", "#", "18:.", ".", ".", ".", "#", "19:.", ".", ".", "."]
+      ]
+    ];
+
+    const clueSets = [
+      {
+        across: [
+          "1. Harbor or shipping hub (5)",
+          "2. Sharp edge or blade point (2)",
+          "3. Dry riverbed or gully (4)",
+          "4. Compass heading or course (7)",
+          "5. High mountain ridge (5)",
+          "6. Metric unit of mass (4)",
+          "7. Signal light or lantern (5)",
+          "8. Short sleep or doze (2)",
+          "9. Layered rock formation (6)",
+          "10. Large sea inlet or cove (6)",
+          "12. Steady pace or rhythm (5)",
+          "13. Heavy timber or spar (4)",
+          "14. Quiet valley or hollow (5)",
+          "15. Metal fastener or bolt (7)",
+          "16. Open grassland plain (4)",
+          "17. Outer border or rim (3)",
+          "18. Narrow sea passage (4)"
+        ],
+        down: [
+          "1. Column or vertical support (6)",
+          "2. Clock hand or dial marker (6)",
+          "3. Wire loop or eyelet (4)",
+          "4. Measure of depth or tone (6)",
+          "5. Branch or subdivision (6)",
+          "6. Rough edge or notch (4)",
+          "7. Strong cord or twine (4)",
+          "8. Short route or shortcut (4)",
+          "9. Surface coat or finish (5)",
+          "10. Stone arch or span (5)",
+          "11. Swift stream or brook (4)",
+          "12. Iron alloy or tool metal (5)",
+          "13. Small island or reef (4)",
+          "14. Cold front or squall (4)",
+          "15. Ship deck or plank (4)"
+        ]
+      },
+      {
+        across: [
+          "1. Tall grain or stalk (4)",
+          "2. Mountain ridge or crest (4)",
+          "3. Flat tableland or shelf (3)",
+          "4. Narrow sea passage (6)",
+          "5. Iron alloy or tool metal (6)",
+          "6. Ship deck or plank (3)",
+          "7. Small island or reef (5)",
+          "8. Clear sky or fair spell (3)",
+          "9. Stone arch or span (5)",
+          "10. Swift stream or brook (2)",
+          "11. Outer border or rim (4)",
+          "12. Hook or clasp (3)",
+          "13. Deep canyon or chasm (5)",
+          "14. High peak or summit (3)",
+          "15. Wheel rim or tire tread (6)",
+          "16. Salt flat or marsh (6)",
+          "17. Wooden peg or pin (3)",
+          "18. Anchor chain link (4)",
+          "19. Cold front or squall (4)"
+        ],
+        down: [
+          "1. Deep canyon or chasm (5)",
+          "2. High peak or summit (5)",
+          "3. Wheel rim or tire tread (5)",
+          "4. Salt flat or marsh (5)",
+          "5. Wooden peg or pin (5)",
+          "6. Anchor chain link (4)",
+          "7. Cold front or squall (5)",
+          "8. Dry grass or straw (5)",
+          "9. Boat oar or paddle (5)",
+          "10. Signal flag or pennant (4)",
+          "11. Mason's measuring line (5)",
+          "12. Copper or tin blend (5)",
+          "13. Brick kiln or furnace (5)",
+          "14. Slate roof tile (5)",
+          "15. Hinge pin or rivet (3)",
+          "16. Quarry cut or slab (3)",
+          "17. Lime mortar mix (3)",
+          "18. Wood plane shaving (3)",
+          "19. Lead weight or bob (3)"
+        ]
+      },
+      {
+        across: [
+          "1. Mason's measuring line (5)",
+          "2. Copper or tin blend (2)",
+          "3. Brick kiln or furnace (4)",
+          "4. Slate roof tile (7)",
+          "5. Hinge pin or rivet (5)",
+          "6. Quarry cut or slab (4)",
+          "7. Lime mortar mix (5)",
+          "8. Wood plane shaving (2)",
+          "9. Lead weight or bob (6)",
+          "10. Timber frame joint (6)",
+          "12. Stone coping edge (5)",
+          "13. Iron brace or strap (4)",
+          "14. Foundation trench (5)",
+          "15. Scaffolding pole (7)",
+          "16. Chisel cutting edge (4)",
+          "17. Clay drying shed (3)",
+          "18. Chalk marking cord (4)"
+        ],
+        down: [
+          "1. Foundation trench (6)",
+          "2. Scaffolding pole (6)",
+          "3. Chisel cutting edge (4)",
+          "4. Clay drying shed (6)",
+          "5. Chalk marking cord (6)",
+          "6. Masonry arch key (4)",
+          "7. Pulley wheel groove (4)",
+          "8. Shingle overlap (4)",
+          "9. Hand drill bit (5)",
+          "10. Trowel blade edge (5)",
+          "11. Weather vane arrow (4)",
+          "12. Barometric drop sign (5)",
+          "13. Coastal fog bank (4)",
+          "14. Gust of wind (4)",
+          "15. Rain gauge tube (4)"
+        ]
+      },
+      {
+        across: [
+          "1. Weather vane arrow (5)",
+          "2. Barometric drop sign (2)",
+          "3. Coastal fog bank (4)",
+          "4. Gust of wind (7)",
+          "5. Rain gauge tube (5)",
+          "6. Cumulus cloud base (4)",
+          "7. Frost line mark (5)",
+          "8. Dew point reading (2)",
+          "9. Gale force warning (6)",
+          "10. High pressure zone (6)",
+          "12. Morning mist veil (5)",
+          "13. Sunbeam shaft (4)",
+          "14. Storm surge swell (5)",
+          "15. Wind sock taper (7)",
+          "16. Hailstone core (4)",
+          "17. Monsoon shift (3)",
+          "18. Anemometer cup (4)"
+        ],
+        down: [
+          "1. Storm surge swell (6)",
+          "2. Wind sock taper (6)",
+          "3. Hailstone core (4)",
+          "4. Monsoon shift (6)",
+          "5. Anemometer cup (6)",
+          "6. Jet stream band (4)",
+          "7. Cloudburst sheet (4)",
+          "8. Calm spell (4)",
+          "9. Trough dip (5)",
+          "10. Rainbow arc (5)",
+          "11. Cartographer's grid (4)",
+          "12. Latitude parallel (5)",
+          "13. Prime meridian line (4)",
+          "14. Scale bar tick (4)",
+          "15. Contour elevation (4)"
+        ]
+      },
+      {
+        across: [
+          "1. Cartographer's grid (5)",
+          "2. Latitude parallel (2)",
+          "3. Prime meridian line (4)",
+          "4. Scale bar tick (7)",
+          "5. Contour elevation (5)",
+          "6. Compass rose point (4)",
+          "7. Inset detail box (5)",
+          "8. Map legend key (2)",
+          "9. Border neatline (6)",
+          "10. Topographic shade (6)",
+          "12. Survey benchmark (5)",
+          "13. Index gazetteer (4)",
+          "14. Drainage basin (5)",
+          "15. Watershed divide (7)",
+          "16. Alluvial fan (4)",
+          "17. Delta channel (3)",
+          "18. Peninsula neck (4)"
+        ],
+        down: [
+          "1. Drainage basin (6)",
+          "2. Watershed divide (6)",
+          "3. Alluvial fan (4)",
+          "4. Delta channel (6)",
+          "5. Peninsula neck (6)",
+          "6. Sounding depth (4)",
+          "7. Shoal sandbar (4)",
+          "8. Cape point (4)",
+          "9. Strait neck (5)",
+          "10. Fjord wall (5)",
+          "11. Harbor or shipping hub (4)",
+          "12. Sharp edge or blade point (5)",
+          "13. Dry riverbed or gully (4)",
+          "14. Compass heading or course (4)",
+          "15. High mountain ridge (4)"
+        ]
+      }
+    ];
+
+    const puzzles = Array.from({ length: 31 }, (_, idx) => {
+      const dayNumber = idx + 1;
+      const cluePack = clueSets[idx % clueSets.length];
+      return {
+        label: `13x13 Word Grid • Day ${dayNumber} of 31`,
+        gridRows: gridPatterns[idx % gridPatterns.length],
+        across: cluePack.across,
+        down: cluePack.down
+      };
+    });
+
+    const daySelect = document.getElementById("daySelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const board = document.getElementById("crosswordBoard");
+    const acrossList = document.getElementById("acrossList");
+    const downList = document.getElementById("downList");
+    const gridLabel = document.getElementById("gridLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    let puzzleIndex = 0;
+
+    puzzles.forEach((_, idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(idx);
+      opt.textContent = `Day ${idx + 1}`;
+      daySelect.appendChild(opt);
+    });
+
+    function renderPuzzle() {
+      const normalizedIdx = ((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length;
+      const current = puzzles[normalizedIdx];
+
+      daySelect.value = String(normalizedIdx);
+      gridLabel.textContent = current.label;
+      board.innerHTML = "";
+
+      for (let r = 0; r < 13; r++) {
+        for (let c = 0; c < 13; c++) {
+          const token = current.gridRows[r][c];
+          const cell = document.createElement("div");
+
+          if (token === "#") {
+            cell.className = "cell block";
+          } else {
+            cell.className = "cell";
+            if (token.includes(":")) {
+              const numText = token.split(":")[0];
+              const numEl = document.createElement("span");
+              numEl.className = "cell-num";
+              numEl.textContent = numText;
+              cell.appendChild(numEl);
+            }
+          }
+
+          board.appendChild(cell);
+        }
+      }
+
+      acrossList.innerHTML = "";
+      current.across.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        acrossList.appendChild(li);
+      });
+
+      downList.innerHTML = "";
+      current.down.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        downList.appendChild(li);
+      });
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    daySelect.addEventListener("change", () => {
+      puzzleIndex = Number(daySelect.value);
+      renderPuzzle();
+    });
+    shuffleBtn.addEventListener("click", () => {
+      puzzleIndex += 1;
+      renderPuzzle();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderPuzzle();
+  </script>
+</body>
+</html>

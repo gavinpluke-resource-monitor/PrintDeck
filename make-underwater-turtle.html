@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Underwater Turtle Coloring Page | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .coloring-stage svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+      }
+
+      .coloring-stage svg {
+        width: 100%;
+        max-width: 340px;
+        height: auto;
+        max-height: none;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-3.html#coloring-underwater-turtle" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Underwater Turtle</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Underwater turtle coloring page">
+        <!-- Water Ripples Top -->
+        <path d="M54 88 Q92 70 130 88 T206 88" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M418 78 Q458 60 498 78 T578 78" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Bubbles -->
+        <circle cx="462" cy="154" r="14" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle cx="494" cy="126" r="9" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+        <circle cx="480" cy="184" r="7" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+
+        <!-- Small Fish Left -->
+        <path d="M84 226 C106 204 142 206 160 226 C142 246 106 248 84 226 Z" fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+        <path d="M84 226 L56 206 L64 226 L56 246 Z" fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+        <circle cx="138" cy="222" r="4" fill="#18181b" />
+
+        <!-- Back Flippers -->
+        <path d="M214 446 C172 468 158 504 176 524 C194 540 226 516 248 482 Z" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+        <path d="M396 456 C428 486 442 522 424 538 C406 550 378 522 362 486 Z" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+
+        <!-- Front Flippers -->
+        <path d="M216 322 C142 308 86 346 92 384 C98 418 156 414 218 386 Z" fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
+        <path d="M412 324 C484 312 544 352 536 390 C528 422 470 416 410 388 Z" fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
+
+        <!-- Turtle Head -->
+        <path d="M272 246
+                 C272 198 298 172 328 172
+                 C358 172 384 198 384 246
+                 C384 274 366 292 328 292
+                 C290 292 272 274 272 246 Z"
+              fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
+
+        <!-- Friendly Eyes & Smile -->
+        <circle cx="308" cy="222" r="7" fill="#18181b" />
+        <circle cx="306" cy="220" r="2.5" fill="#ffffff" />
+        <circle cx="348" cy="222" r="7" fill="#18181b" />
+        <circle cx="346" cy="220" r="2.5" fill="#ffffff" />
+        <path d="M308 250 Q328 266 348 250" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Turtle Shell -->
+        <ellipse cx="328" cy="388" rx="116" ry="112" fill="#ffffff" stroke="#18181b" stroke-width="5.5" />
+
+        <!-- Shell Scute Pattern -->
+        <polygon points="328,328 368,354 354,404 302,404 288,354"
+                 fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
+        <line x1="328" y1="276" x2="328" y2="328" stroke="#18181b" stroke-width="4.5" />
+        <line x1="288" y1="354" x2="224" y2="336" stroke="#18181b" stroke-width="4.5" />
+        <line x1="368" y1="354" x2="432" y2="336" stroke="#18181b" stroke-width="4.5" />
+        <line x1="302" y1="404" x2="246" y2="462" stroke="#18181b" stroke-width="4.5" />
+        <line x1="354" y1="404" x2="410" y2="462" stroke="#18181b" stroke-width="4.5" />
+        <line x1="328" y1="404" x2="328" y2="500" stroke="#18181b" stroke-width="4.5" />
+
+        <!-- Seaweed Left & Right -->
+        <path d="M92 678 C74 644 110 616 88 576 C74 552 94 528 88 506"
+              fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
+        <path d="M118 678 C136 648 104 620 124 588"
+              fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M542 678 C524 642 560 612 538 572"
+              fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
+
+        <!-- Ocean Floor & Pebbles -->
+        <path d="M28 678 Q176 662 320 678 T612 678"
+              fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="226" cy="706" rx="28" ry="11" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <ellipse cx="418" cy="712" rx="34" ry="12" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+      </svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Kids Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+  </script>
+</body>
+</html>

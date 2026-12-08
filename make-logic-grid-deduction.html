@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Grid Deduction Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .deduction-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .matrix-panel {
+      border: 2px solid var(--ink);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      min-width: 0;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid #9ca3af;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 11px;
+      color: var(--ink);
+      padding: 4px 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .matrix-table th.cat-head {
+      background: var(--soft);
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      padding: 5px 4px;
+    }
+
+    .matrix-table th.item-head {
+      font-weight: 700;
+      background: var(--surface);
+    }
+
+    .matrix-table td.tick-cell {
+      background: var(--surface);
+      height: 30px;
+    }
+
+    .matrix-table .thick-top {
+      border-top: 2.5px solid var(--ink) !important;
+    }
+
+    .matrix-table .thick-left {
+      border-left: 2.5px solid var(--ink) !important;
+    }
+
+    .matrix-table .thick-bottom {
+      border-bottom: 2.5px solid var(--ink) !important;
+    }
+
+    .matrix-table .thick-right {
+      border-right: 2.5px solid var(--ink) !important;
+    }
+
+    .clues-panel {
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      min-width: 0;
+    }
+
+    .clues-panel h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 5px;
+    }
+
+    .clue-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .clue-list li {
+      margin-bottom: 7px;
+      overflow-wrap: break-word;
+    }
+
+    .answer-key-box {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+    }
+
+    .answer-key-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .answer-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .answer-line {
+      border-bottom: 1px solid var(--ink);
+      height: 20px;
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .puzzle-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        gap: 10px;
+      }
+
+      .deduction-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .matrix-table td.tick-cell {
+        height: 24px;
+      }
+
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding-top: 6px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .puzzle-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#logic-grid-deduction" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Logic Grid Deduction</h1>
+      <span class="sheet-subtitle" id="puzzleLabel">Deduction Matrix &bull; Case 1</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <div class="deduction-layout">
+        <div class="matrix-panel">
+          <table class="matrix-table" id="matrixTable" aria-label="Logic deduction matrix"></table>
+        </div>
+
+        <aside class="clues-panel">
+          <div>
+            <h2>Clues</h2>
+            <ol class="clue-list" id="clueList"></ol>
+          </div>
+
+          <div class="answer-key-box">
+            <div class="answer-key-title">Final Matches</div>
+            <div class="answer-lines" id="answerLines"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="rules-strip">
+        <span><strong>One-to-One:</strong> Each item matches one attribute per category.</span>
+        <span><strong>Marking:</strong> Use X for false pairs and O or checkmarks for matches.</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const cases = [
+      {
+        label: "Deduction Matrix • Case 1",
+        people: ["Nora", "Tariq", "Mina", "Owen"],
+        catAName: "Drink",
+        catA: ["Tea", "Coffee", "Juice", "Water"],
+        catBName: "Role",
+        catB: ["Lead", "Editor", "Pilot", "Design"],
+        clues: [
+          "Nora drinks Tea and is not in Design.",
+          "Tariq is the Lead and does not drink Water.",
+          "The Editor drinks Coffee.",
+          "Owen is not the Pilot and does not drink Water."
+        ]
+      },
+      {
+        label: "Deduction Matrix • Case 2",
+        people: ["Liam", "Sora", "Devon", "Priya"],
+        catAName: "City",
+        catA: ["Oslo", "Lima", "Kyoto", "Cairo"],
+        catBName: "Craft",
+        catB: ["Clay", "Loom", "Forge", "Oven"],
+        clues: [
+          "Liam works with Clay and did not visit Cairo.",
+          "Sora visited Oslo and does not work at the Oven.",
+          "The Loom craft belongs to Lima.",
+          "Priya is not at the Forge and did not visit Cairo."
+        ]
+      }
+    ];
+
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const matrixTable = document.getElementById("matrixTable");
+    const clueList = document.getElementById("clueList");
+    const answerLines = document.getElementById("answerLines");
+    const puzzleLabel = document.getElementById("puzzleLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    let caseIndex = 0;
+
+    function renderCase() {
+      const current = cases[caseIndex % cases.length];
+      puzzleLabel.textContent = current.label;
+      matrixTable.innerHTML = "";
+
+      const colgroup = document.createElement("colgroup");
+      const nameCol = document.createElement("col");
+      nameCol.style.width = "16%";
+      colgroup.appendChild(nameCol);
+
+      for (let i = 0; i < 8; i++) {
+        const col = document.createElement("col");
+        col.style.width = "10.5%";
+        colgroup.appendChild(col);
+      }
+      matrixTable.appendChild(colgroup);
+
+      const thead = document.createElement("thead");
+      const topRow = document.createElement("tr");
+
+      const cornerBlank = document.createElement("th");
+      cornerBlank.className = "cat-head thick-top thick-left";
+      cornerBlank.textContent = "Grid";
+      topRow.appendChild(cornerBlank);
+
+      const headA = document.createElement("th");
+      headA.colSpan = 4;
+      headA.className = "cat-head thick-top thick-left";
+      headA.textContent = current.catAName;
+      topRow.appendChild(headA);
+
+      const headB = document.createElement("th");
+      headB.colSpan = 4;
+      headB.className = "cat-head thick-top thick-left thick-right";
+      headB.textContent = current.catBName;
+      topRow.appendChild(headB);
+
+      thead.appendChild(topRow);
+
+      const subRow = document.createElement("tr");
+      const emptyLabel = document.createElement("th");
+      emptyLabel.className = "item-head thick-left thick-bottom";
+      emptyLabel.textContent = "Person";
+      subRow.appendChild(emptyLabel);
+
+      current.catA.forEach((label, idx) => {
+        const th = document.createElement("th");
+        th.className = "item-head thick-bottom" + (idx === 0 ? " thick-left" : "");
+        th.textContent = label;
+        subRow.appendChild(th);
+      });
+
+      current.catB.forEach((label, idx) => {
+        const th = document.createElement("th");
+        th.className = "item-head thick-bottom" + (idx === 0 ? " thick-left" : "") + (idx === 3 ? " thick-right" : "");
+        th.textContent = label;
+        subRow.appendChild(th);
+      });
+
+      thead.appendChild(subRow);
+      matrixTable.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      current.people.forEach((person, rIdx) => {
+        const tr = document.createElement("tr");
+        const isLast = rIdx === current.people.length - 1;
+
+        const nameCell = document.createElement("th");
+        nameCell.className = "item-head thick-left" + (isLast ? " thick-bottom" : "");
+        nameCell.textContent = person;
+        tr.appendChild(nameCell);
+
+        for (let i = 0; i < 4; i++) {
+          const td = document.createElement("td");
+          td.className = "tick-cell" + (i === 0 ? " thick-left" : "") + (isLast ? " thick-bottom" : "");
+          tr.appendChild(td);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const td = document.createElement("td");
+          td.className = "tick-cell" + (i === 0 ? " thick-left" : "") + (i === 3 ? " thick-right" : "") + (isLast ? " thick-bottom" : "");
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      });
+
+      const midSepRow = document.createElement("tr");
+      const midCatLeft = document.createElement("th");
+      midCatLeft.className = "cat-head thick-top thick-left";
+      midCatLeft.textContent = current.catBName;
+      midSepRow.appendChild(midCatLeft);
+
+      const midCatRight = document.createElement("th");
+      midCatRight.colSpan = 4;
+      midCatRight.className = "cat-head thick-top thick-left";
+      midCatRight.textContent = current.catAName;
+      midSepRow.appendChild(midCatRight);
+
+      const midBlankRight = document.createElement("th");
+      midBlankRight.colSpan = 4;
+      midBlankRight.className = "item-head thick-top thick-left thick-right";
+      midBlankRight.textContent = "";
+      midSepRow.appendChild(midBlankRight);
+
+      tbody.appendChild(midSepRow);
+
+      current.catB.forEach((roleItem, rIdx) => {
+        const tr = document.createElement("tr");
+        const isLast = rIdx === current.catB.length - 1;
+
+        const rCell = document.createElement("th");
+        rCell.className = "item-head thick-left" + (isLast ? " thick-bottom" : "");
+        rCell.textContent = roleItem;
+        tr.appendChild(rCell);
+
+        for (let i = 0; i < 4; i++) {
+          const td = document.createElement("td");
+          td.className = "tick-cell" + (i === 0 ? " thick-left" : "") + (isLast ? " thick-bottom" : "");
+          tr.appendChild(td);
+        }
+
+        for (let i = 0; i < 4; i++) {
+          const td = document.createElement("td");
+          td.className = "tick-cell" + (i === 0 ? " thick-left" : "") + (i === 3 ? " thick-right" : "") + (isLast ? " thick-bottom" : "");
+          tr.appendChild(td);
+        }
+
+        tbody.appendChild(tr);
+      });
+
+      matrixTable.appendChild(tbody);
+
+      clueList.innerHTML = "";
+      current.clues.forEach((clueText) => {
+        const li = document.createElement("li");
+        li.textContent = clueText;
+        clueList.appendChild(li);
+      });
+
+      answerLines.innerHTML = "";
+      current.people.forEach(() => {
+        const line = document.createElement("div");
+        line.className = "answer-line";
+        answerLines.appendChild(line);
+      });
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      caseIndex += 1;
+      renderCase();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderCase();
+  </script>
+</body>
+</html>

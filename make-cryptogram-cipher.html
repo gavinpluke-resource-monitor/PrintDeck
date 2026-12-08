@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptogram Cipher Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .cipher-box {
+      border: 2px solid var(--ink);
+      padding: 14px 16px;
+      background: var(--surface);
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cipher-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 6px;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .cipher-meta h2 {
+      margin: 0;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .cipher-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cipher-lines {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .cipher-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 14px 18px;
+    }
+
+    .cipher-word {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .letter-slot {
+      width: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .solve-line {
+      width: 100%;
+      height: 22px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .cipher-char {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .punct-slot {
+      width: 12px;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 2px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .key-panel {
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
+      background: var(--surface);
+      flex: 0 0 auto;
+    }
+
+    .key-panel h2 {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 5px;
+    }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(13, 1fr);
+      gap: 6px;
+    }
+
+    .key-cell {
+      border: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .key-cipher {
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 0;
+      background: var(--soft);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .key-plain {
+      width: 100%;
+      height: 24px;
+      background: var(--surface);
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .puzzle-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        gap: 10px;
+      }
+
+      .alphabet-grid {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+
+      .letter-slot {
+        width: 18px;
+      }
+
+      .solve-line {
+        height: 18px;
+      }
+
+      .cipher-char {
+        font-size: 11px;
+      }
+
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding-top: 6px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .key-cipher {
+        background: var(--soft) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .puzzle-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#cryptogram-cipher" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Cryptogram Cipher</h1>
+      <span class="sheet-subtitle" id="cipherLabel">Substitution Quote &bull; Set 1</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <section class="cipher-box" aria-label="Encoded cryptogram message">
+        <div class="cipher-meta">
+          <h2>Encoded Passage</h2>
+          <span class="cipher-hint" id="cipherHint">Clue: —</span>
+        </div>
+        <div class="cipher-lines" id="cipherLines"></div>
+      </section>
+
+      <section class="key-panel" aria-label="Cipher alphabet tracker">
+        <h2>Cipher Key Tracker (A–Z)</h2>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+      </section>
+
+      <div class="rules-strip">
+        <span><strong>Substitution Rule:</strong> Each cipher letter consistently represents one real letter.</span>
+        <span><strong>No Self-Mapping:</strong> A letter never decodes to itself in these ciphers.</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const cipherBank = [
+      {
+        label: "Substitution Quote • Set 1",
+        hint: "Clue: Precision & Craft",
+        plaintext: "SMALL DETAILS REVEAL WHETHER A SYSTEM WAS BUILT WITH CARE OR HASTE."
+      },
+      {
+        label: "Substitution Quote • Set 2",
+        hint: "Clue: Investigation & Evidence",
+        plaintext: "THE QUIETEST LOGS OFTEN HOLD THE CLEAREST RECORD OF WHAT HAPPENED."
+      },
+      {
+        label: "Substitution Quote • Set 3",
+        hint: "Clue: Strategy & Patience",
+        plaintext: "GOOD JUDGMENT COMES FROM EXPERIENCE AND EXPERIENCE FROM POOR DECISIONS."
+      },
+      {
+        label: "Substitution Quote • Set 4",
+        hint: "Clue: Sea & Navigation",
+        plaintext: "A STEADY HAND ON THE HELM MATTERS MOST WHEN THE HORIZON DISAPPEARS."
+      }
+    ];
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const cipherLabel = document.getElementById("cipherLabel");
+    const cipherHint = document.getElementById("cipherHint");
+    const cipherLines = document.getElementById("cipherLines");
+    const alphabetGrid = document.getElementById("alphabetGrid");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    let puzzleIndex = 0;
+
+    function buildDerangedMap(seed) {
+      let state = (seed * 1103515245 + 12345) >>> 0;
+      const rand = () => {
+        state = (state * 1103515245 + 12345) >>> 0;
+        return state / 4294967296;
+      };
+
+      const targets = [...alphabet];
+      for (let i = targets.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [targets[i], targets[j]] = [targets[j], targets[i]];
+      }
+
+      for (let i = 0; i < alphabet.length; i++) {
+        if (targets[i] === alphabet[i]) {
+          const swapIdx = (i + 1) % alphabet.length;
+          [targets[i], targets[swapIdx]] = [targets[swapIdx], targets[i]];
+        }
+      }
+
+      const plainToCipher = {};
+      alphabet.forEach((ch, idx) => {
+        plainToCipher[ch] = targets[idx];
+      });
+      return plainToCipher;
+    }
+
+    function splitIntoBalancedLines(words, maxCharsPerLine = 34) {
+      const lines = [];
+      let currentLine = [];
+      let currentLen = 0;
+
+      for (const word of words) {
+        const addedLen = currentLine.length === 0 ? word.length : currentLen + 1 + word.length;
+        if (addedLen > maxCharsPerLine && currentLine.length > 0) {
+          lines.push(currentLine);
+          currentLine = [word];
+          currentLen = word.length;
+        } else {
+          currentLine.push(word);
+          currentLen = addedLen;
+        }
+      }
+      if (currentLine.length > 0) {
+        lines.push(currentLine);
+      }
+      return lines;
+    }
+
+    function renderCryptogram() {
+      const current = cipherBank[puzzleIndex % cipherBank.length];
+      const map = buildDerangedMap((puzzleIndex + 1) * 7919);
+
+      cipherLabel.textContent = current.label;
+      cipherHint.textContent = current.hint;
+      cipherLines.innerHTML = "";
+
+      const words = current.plaintext.toUpperCase().split(/\s+/).filter(Boolean);
+      const lines = splitIntoBalancedLines(words, 34);
+
+      lines.forEach((lineWords) => {
+        const lineEl = document.createElement("div");
+        lineEl.className = "cipher-line";
+
+        lineWords.forEach((token) => {
+          const wordEl = document.createElement("div");
+          wordEl.className = "cipher-word";
+
+          for (const ch of token) {
+            if (/[A-Z]/.test(ch)) {
+              const slot = document.createElement("div");
+              slot.className = "letter-slot";
+
+              const line = document.createElement("div");
+              line.className = "solve-line";
+
+              const cChar = document.createElement("span");
+              cChar.className = "cipher-char";
+              cChar.textContent = map[ch];
+
+              slot.appendChild(line);
+              slot.appendChild(cChar);
+              wordEl.appendChild(slot);
+            } else {
+              const punct = document.createElement("span");
+              punct.className = "punct-slot";
+              punct.textContent = ch;
+              wordEl.appendChild(punct);
+            }
+          }
+
+          lineEl.appendChild(wordEl);
+        });
+
+        cipherLines.appendChild(lineEl);
+      });
+
+      alphabetGrid.innerHTML = "";
+      alphabet.forEach((letter) => {
+        const cell = document.createElement("div");
+        cell.className = "key-cell";
+
+        const top = document.createElement("div");
+        top.className = "key-cipher";
+        top.textContent = letter;
+
+        const bottom = document.createElement("div");
+        bottom.className = "key-plain";
+
+        cell.appendChild(top);
+        cell.appendChild(bottom);
+        alphabetGrid.appendChild(cell);
+      });
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      puzzleIndex += 1;
+      renderCryptogram();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderCryptogram();
+  </script>
+</body>
+</html>

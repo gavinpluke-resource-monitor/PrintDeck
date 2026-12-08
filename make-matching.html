@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matching Pairs Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .prompt-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+
+    .match-board {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 110px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .match-card {
+      flex: 1 1 auto;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      width: 20px;
+    }
+
+    .card-graphic {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .card-graphic svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .card-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .anchor-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      flex: 0 0 auto;
+    }
+
+    .bridge-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .key-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--ink);
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .prompt-bar {
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .match-board {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .bridge-col {
+        display: none;
+      }
+
+      .match-col {
+        gap: 8px;
+      }
+
+      .match-card {
+        padding: 6px 10px;
+      }
+
+      .card-graphic {
+        width: 36px;
+        height: 36px;
+      }
+
+      .card-graphic svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .card-label {
+        font-size: 13px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .match-board {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .match-card {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .prompt-bar {
+        margin-bottom: 8px !important;
+        font-size: 11px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .prompt-bar {
+        margin-bottom: 6px !important;
+        font-size: 11px !important;
+      }
+      body.print-landscape .match-col {
+        gap: 6px !important;
+      }
+      body.print-landscape .match-card {
+        padding: 5px 10px !important;
+      }
+      body.print-landscape .card-graphic {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      body.print-landscape .card-graphic svg {
+        width: 26px !important;
+        height: 26px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#matching" class="back-link">&larr; Back</a>
+      <label>
+        Mode
+        <select id="modeSelect">
+          <option value="identical" selected>Match Identical Pairs</option>
+          <option value="group">Match Category Pairs</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="keyToggle">
+        Show Match Key
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="newBtn">New Sheet</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Matching Pairs</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="prompt-bar" id="promptBar">Draw a line from each item on the left (1–5) to its matching pair on the right (A–E).</div>
+
+    <div class="match-board" aria-label="Matching columns">
+      <div class="match-col" id="leftCol"></div>
+      <div class="bridge-col" aria-hidden="true">
+        <span>Draw</span>
+        <span>Line</span>
+        <span>To</span>
+        <span>Match</span>
+      </div>
+      <div class="match-col" id="rightCol"></div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Matching Pairs</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const modeSelect = document.getElementById("modeSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const keyToggle = document.getElementById("keyToggle");
+    const newBtn = document.getElementById("newBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const promptBar = document.getElementById("promptBar");
+    const leftCol = document.getElementById("leftCol");
+    const rightCol = document.getElementById("rightCol");
+
+    const letters = ["A", "B", "C", "D", "E"];
+
+    const identicalPool = [
+      { id: "sun", label: "Sun", svg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="9" fill="#fde047" stroke="#18181b" stroke-width="2.2"/><line x1="18" y1="3" x2="18" y2="7" stroke="#18181b" stroke-width="2"/><line x1="18" y1="29" x2="18" y2="33" stroke="#18181b" stroke-width="2"/><line x1="3" y1="18" x2="7" y2="18" stroke="#18181b" stroke-width="2"/><line x1="29" y1="18" x2="33" y2="18" stroke="#18181b" stroke-width="2"/></svg>` },
+      { id: "heart", label: "Heart", svg: `<svg viewBox="0 0 36 36"><path d="M18 30 C8 22 4 15 9 10 C13 6 17 8 18 12 C19 8 23 6 27 10 C32 15 28 22 18 30 Z" fill="#fda4af" stroke="#18181b" stroke-width="2.2"/></svg>` },
+      { id: "bolt", label: "Bolt", svg: `<svg viewBox="0 0 36 36"><polygon points="21,4 9,20 17,20 15,32 27,16 19,16" fill="#93c5fd" stroke="#18181b" stroke-width="2.2"/></svg>` },
+      { id: "leaf", label: "Leaf", svg: `<svg viewBox="0 0 36 36"><path d="M8 28 C8 12 20 6 30 6 C30 16 24 28 8 28 Z" fill="#86efac" stroke="#18181b" stroke-width="2.2"/><line x1="10" y1="26" x2="26" y2="10" stroke="#18181b" stroke-width="1.8"/></svg>` },
+      { id: "gem", label: "Diamond", svg: `<svg viewBox="0 0 36 36"><polygon points="18,5 30,18 18,31 6,18" fill="#fdba74" stroke="#18181b" stroke-width="2.2"/></svg>` },
+      { id: "moon", label: "Crescent", svg: `<svg viewBox="0 0 36 36"><path d="M23 7 A12 12 0 1 0 29 25 A10 10 0 1 1 23 7 Z" fill="#fef08a" stroke="#18181b" stroke-width="2.2"/></svg>` }
+    ];
+
+    const categoryPairs = [
+      {
+        pairId: "sky",
+        left: { label: "Sun", svg: identicalPool[0].svg },
+        right: { label: "Crescent", svg: identicalPool[5].svg }
+      },
+      {
+        pairId: "nature",
+        left: { label: "Leaf", svg: identicalPool[3].svg },
+        right: { label: "Flower", svg: `<svg viewBox="0 0 36 36"><circle cx="18" cy="10" r="5" fill="#fbcfe8" stroke="#18181b" stroke-width="1.8"/><circle cx="18" cy="26" r="5" fill="#fbcfe8" stroke="#18181b" stroke-width="1.8"/><circle cx="10" cy="18" r="5" fill="#fbcfe8" stroke="#18181b" stroke-width="1.8"/><circle cx="26" cy="18" r="5" fill="#fbcfe8" stroke="#18181b" stroke-width="1.8"/><circle cx="18" cy="18" r="5" fill="#fde047" stroke="#18181b" stroke-width="1.8"/></svg>` }
+      },
+      {
+        pairId: "shapes",
+        left: { label: "Diamond", svg: identicalPool[4].svg },
+        right: { label: "Square", svg: `<svg viewBox="0 0 36 36"><rect x="8" y="8" width="20" height="20" rx="3" fill="#bae6fd" stroke="#18181b" stroke-width="2.2"/></svg>` }
+      },
+      {
+        pairId: "feelings",
+        left: { label: "Heart", svg: identicalPool[1].svg },
+        right: { label: "Star", svg: `<svg viewBox="0 0 36 36"><polygon points="18,5 21.5,13 30,14 23.8,20 25.5,28.5 18,24 10.5,28.5 12.2,20 6,14 14.5,13" fill="#fde68a" stroke="#18181b" stroke-width="2"/></svg>` }
+      },
+      {
+        pairId: "energy",
+        left: { label: "Bolt", svg: identicalPool[2].svg },
+        right: { label: "Flame", svg: `<svg viewBox="0 0 36 36"><path d="M18 5 C24 12 27 17 27 22 A9 9 0 1 1 9 22 C9 16 14 11 18 5 Z" fill="#fed7aa" stroke="#18181b" stroke-width="2.2"/></svg>` }
+      }
+    ];
+
+    let currentMatch = null;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildMatchSet() {
+      const mode = modeSelect.value;
+
+      if (mode === "group") {
+        promptBar.textContent = "Draw a line from each item on the left (1–5) to its matching pair on the right (A–E).";
+        const selected = shuffle(categoryPairs).slice(0, 5);
+        const leftItems = selected.map((p, idx) => ({
+          num: idx + 1,
+          pairId: p.pairId,
+          label: p.left.label,
+          svg: p.left.svg
+        }));
+
+        const shuffledRight = shuffle(selected);
+        const rightItems = shuffledRight.map((p, idx) => ({
+          letter: letters[idx],
+          pairId: p.pairId,
+          label: p.right.label,
+          svg: p.right.svg
+        }));
+
+        const answerMap = {};
+        leftItems.forEach((l) => {
+          const match = rightItems.find((r) => r.pairId === l.pairId);
+          answerMap[l.num] = match ? match.letter : "";
+        });
+
+        currentMatch = { leftItems, rightItems, answerMap };
+      } else {
+        promptBar.textContent = "Draw a line from each picture on the left (1–5) to the matching picture on the right (A–E).";
+        const picked = shuffle(identicalPool).slice(0, 5);
+        const leftItems = picked.map((item, idx) => ({
+          num: idx + 1,
+          pairId: item.id,
+          label: item.label,
+          svg: item.svg
+        }));
+
+        const shuffledRight = shuffle(picked);
+        const rightItems = shuffledRight.map((item, idx) => ({
+          letter: letters[idx],
+          pairId: item.id,
+          label: item.label,
+          svg: item.svg
+        }));
+
+        const answerMap = {};
+        leftItems.forEach((l) => {
+          const match = rightItems.find((r) => r.pairId === l.pairId);
+          answerMap[l.num] = match ? match.letter : "";
+        });
+
+        currentMatch = { leftItems, rightItems, answerMap };
+      }
+
+      renderMatch();
+    }
+
+    function renderMatch() {
+      if (!currentMatch) return;
+      const showKey = keyToggle.checked;
+
+      leftCol.innerHTML = "";
+      currentMatch.leftItems.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "match-card";
+        const keyHtml = showKey ? `<span class="key-tag">&rarr; ${currentMatch.answerMap[item.num]}</span>` : "";
+        card.innerHTML = `
+          <div class="card-left">
+            <span class="card-badge">${item.num}.</span>
+            <span class="card-graphic">${item.svg}</span>
+            <span class="card-label">${item.label}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${keyHtml}
+            <span class="anchor-dot"></span>
+          </div>
+        `;
+        leftCol.appendChild(card);
+      });
+
+      rightCol.innerHTML = "";
+      currentMatch.rightItems.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "match-card";
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="anchor-dot"></span>
+          </div>
+          <div class="card-left">
+            <span class="card-badge">${item.letter}.</span>
+            <span class="card-graphic">${item.svg}</span>
+            <span class="card-label">${item.label}</span>
+          </div>
+        `;
+        rightCol.appendChild(card);
+      });
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    modeSelect.addEventListener("change", buildMatchSet);
+    newBtn.addEventListener("click", buildMatchSet);
+    keyToggle.addEventListener("change", renderMatch);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    buildMatchSet();
+    applySettings();
+  </script>
+</body>
+</html>

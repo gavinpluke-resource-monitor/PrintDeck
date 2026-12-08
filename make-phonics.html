@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phonics &amp; Beginning Sounds Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .prompt-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+
+    .phonics-grid {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .phonics-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+
+    .word-icon-box {
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .word-icon-box svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    .word-info {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .word-clue {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      flex: 0 0 auto;
+    }
+
+    .choice-btn {
+      height: 36px;
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .choice-btn.correct-ans {
+      background: #e4e4e7;
+      box-shadow: inset 0 0 0 2px var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .prompt-bar {
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .phonics-grid {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 10px;
+      }
+
+      .phonics-card {
+        padding: 8px 10px;
+      }
+
+      .word-icon-box {
+        width: 52px;
+        height: 52px;
+      }
+
+      .word-icon-box svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .word-clue {
+        font-size: 18px;
+      }
+
+      .choice-btn {
+        height: 32px;
+        font-size: 15px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .phonics-grid {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .phonics-card {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .prompt-bar {
+        margin-bottom: 8px !important;
+        font-size: 11px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .prompt-bar {
+        margin-bottom: 6px !important;
+        font-size: 11px !important;
+      }
+      body.print-landscape .phonics-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+        gap: 8px !important;
+      }
+      body.print-landscape .phonics-card {
+        padding: 8px 10px !important;
+      }
+      body.print-landscape .word-icon-box {
+        width: 52px !important;
+        height: 52px !important;
+      }
+      body.print-landscape .word-icon-box svg {
+        width: 34px !important;
+        height: 34px !important;
+      }
+      body.print-landscape .word-clue {
+        font-size: 18px !important;
+      }
+      body.print-landscape .choice-btn {
+        height: 32px !important;
+        font-size: 15px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#phonics" class="back-link">&larr; Back</a>
+      <label>
+        Set
+        <select id="setSelect">
+          <option value="beginning" selected>Beginning Sounds</option>
+          <option value="ending">Ending Sounds</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="answerToggle">
+        Show Answers
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="newBtn">New Sheet</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Phonics &amp; Sounds</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="prompt-bar" id="promptBar">Look at the picture and word clue, then circle the correct beginning letter.</div>
+
+    <div class="phonics-grid" id="phonicsGrid" aria-label="Six phonics sound items"></div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Phonics &amp; Sounds</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const setSelect = document.getElementById("setSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const answerToggle = document.getElementById("answerToggle");
+    const newBtn = document.getElementById("newBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const promptBar = document.getElementById("promptBar");
+    const phonicsGrid = document.getElementById("phonicsGrid");
+
+    const beginningBank = [
+      {
+        word: "APPLE",
+        clue: "_ pple",
+        answer: "A",
+        options: ["A", "E", "O"],
+        svg: `<svg viewBox="0 0 44 44"><circle cx="22" cy="25" r="13" fill="#fca5a5" stroke="#18181b" stroke-width="2.2"/><path d="M22 12 C22 6 26 5 29 5" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round"/></svg>`
+      },
+      {
+        word: "BALL",
+        clue: "_ all",
+        answer: "B",
+        options: ["B", "D", "P"],
+        svg: `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="#93c5fd" stroke="#18181b" stroke-width="2.2"/><path d="M9 17 Q22 25 35 17" fill="none" stroke="#18181b" stroke-width="1.8"/></svg>`
+      },
+      {
+        word: "CAT",
+        clue: "_ at",
+        answer: "C",
+        options: ["C", "K", "S"],
+        svg: `<svg viewBox="0 0 44 44"><polygon points="10,18 14,8 21,15" fill="#fed7aa" stroke="#18181b" stroke-width="2"/><polygon points="34,18 30,8 23,15" fill="#fed7aa" stroke="#18181b" stroke-width="2"/><circle cx="22" cy="24" r="12" fill="#fed7aa" stroke="#18181b" stroke-width="2"/><circle cx="18" cy="22" r="1.6" fill="#18181b"/><circle cx="26" cy="22" r="1.6" fill="#18181b"/></svg>`
+      },
+      {
+        word: "SUN",
+        clue: "_ un",
+        answer: "S",
+        options: ["S", "Z", "M"],
+        svg: `<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="10" fill="#fde047" stroke="#18181b" stroke-width="2.2"/><line x1="22" y1="4" x2="22" y2="9" stroke="#18181b" stroke-width="2.2"/><line x1="22" y1="35" x2="22" y2="40" stroke="#18181b" stroke-width="2.2"/><line x1="4" y1="22" x2="9" y2="22" stroke="#18181b" stroke-width="2.2"/><line x1="35" y1="22" x2="40" y2="22" stroke="#18181b" stroke-width="2.2"/></svg>`
+      },
+      {
+        word: "TREE",
+        clue: "_ ree",
+        answer: "T",
+        options: ["T", "D", "F"],
+        svg: `<svg viewBox="0 0 44 44"><rect x="19" y="25" width="6" height="13" fill="#a16207" stroke="#18181b" stroke-width="2"/><circle cx="22" cy="18" r="11" fill="#86efac" stroke="#18181b" stroke-width="2.2"/></svg>`
+      },
+      {
+        word: "FISH",
+        clue: "_ ish",
+        answer: "F",
+        options: ["F", "V", "W"],
+        svg: `<svg viewBox="0 0 44 44"><ellipse cx="20" cy="22" rx="12" ry="8" fill="#bae6fd" stroke="#18181b" stroke-width="2.2"/><polygon points="32,22 40,15 40,29" fill="#bae6fd" stroke="#18181b" stroke-width="2"/><circle cx="15" cy="20" r="1.7" fill="#18181b"/></svg>`
+      }
+    ];
+
+    const endingBank = [
+      {
+        word: "BAT",
+        clue: "ba _",
+        answer: "T",
+        options: ["T", "D", "P"],
+        svg: `<svg viewBox="0 0 44 44"><line x1="11" y1="33" x2="33" y2="11" stroke="#18181b" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="13" r="6" fill="#fed7aa" stroke="#18181b" stroke-width="2"/></svg>`
+      },
+      {
+        word: "DOG",
+        clue: "do _",
+        answer: "G",
+        options: ["G", "B", "N"],
+        svg: `<svg viewBox="0 0 44 44"><rect x="12" y="15" width="20" height="16" rx="5" fill="#fde68a" stroke="#18181b" stroke-width="2"/><ellipse cx="11" cy="22" rx="3.5" ry="7" fill="#d97706" stroke="#18181b" stroke-width="1.8"/><ellipse cx="33" cy="22" rx="3.5" ry="7" fill="#d97706" stroke="#18181b" stroke-width="1.8"/></svg>`
+      },
+      {
+        word: "SUN",
+        clue: "su _",
+        answer: "N",
+        options: ["N", "M", "R"],
+        svg: beginningBank[3].svg
+      },
+      {
+        word: "MAP",
+        clue: "ma _",
+        answer: "P",
+        options: ["P", "B", "T"],
+        svg: `<svg viewBox="0 0 44 44"><polygon points="8,11 18,14 26,10 36,13 36,33 26,30 18,34 8,31" fill="#fef3c7" stroke="#18181b" stroke-width="2"/><line x1="18" y1="14" x2="18" y2="34" stroke="#18181b" stroke-width="1.6"/><line x1="26" y1="10" x2="26" y2="30" stroke="#18181b" stroke-width="1.6"/></svg>`
+      },
+      {
+        word: "BED",
+        clue: "be _",
+        answer: "D",
+        options: ["D", "B", "T"],
+        svg: `<svg viewBox="0 0 44 44"><rect x="7" y="21" width="30" height="10" rx="2" fill="#e0f2fe" stroke="#18181b" stroke-width="2"/><rect x="9" y="17" width="9" height="4" rx="1.5" fill="#ffffff" stroke="#18181b" stroke-width="1.6"/><line x1="9" y1="31" x2="9" y2="36" stroke="#18181b" stroke-width="2.2"/><line x1="35" y1="31" x2="35" y2="36" stroke="#18181b" stroke-width="2.2"/></svg>`
+      },
+      {
+        word: "FOX",
+        clue: "fo _",
+        answer: "X",
+        options: ["X", "S", "Z"],
+        svg: `<svg viewBox="0 0 44 44"><polygon points="10,20 14,9 21,16" fill="#fdba74" stroke="#18181b" stroke-width="2"/><polygon points="34,20 30,9 23,16" fill="#fdba74" stroke="#18181b" stroke-width="2"/><polygon points="10,20 34,20 22,36" fill="#fdba74" stroke="#18181b" stroke-width="2"/></svg>`
+      }
+    ];
+
+    let itemsList = [];
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generatePhonics() {
+      const isEnding = setSelect.value === "ending";
+      promptBar.textContent = isEnding
+        ? "Look at the picture and word clue, then circle the correct ending letter."
+        : "Look at the picture and word clue, then circle the correct beginning letter.";
+
+      const source = isEnding ? endingBank : beginningBank;
+      itemsList = shuffle(source).map((entry) => ({
+        ...entry,
+        shuffledOptions: shuffle(entry.options)
+      }));
+
+      renderPhonics();
+    }
+
+    function renderPhonics() {
+      const showAnswers = answerToggle.checked;
+      phonicsGrid.innerHTML = "";
+
+      itemsList.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "phonics-card";
+
+        const choicesHtml = item.shuffledOptions
+          .map((opt) => {
+            const isCorrect = showAnswers && opt === item.answer;
+            return `<div class="choice-btn ${isCorrect ? "correct-ans" : ""}">${opt}</div>`;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="word-icon-box">${item.svg}</div>
+            <div class="word-info">
+              <div class="item-tag">Word #${idx + 1}</div>
+              <div class="word-clue">${item.clue}</div>
+            </div>
+          </div>
+          <div class="choice-row">${choicesHtml}</div>
+        `;
+
+        phonicsGrid.appendChild(card);
+      });
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    setSelect.addEventListener("change", generatePhonics);
+    newBtn.addEventListener("click", generatePhonics);
+    answerToggle.addEventListener("change", renderPhonics);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    generatePhonics();
+    applySettings();
+  </script>
+</body>
+</html>

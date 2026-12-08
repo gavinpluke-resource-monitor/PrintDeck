@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kakuro Cross Sums Puzzle | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .puzzle-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kakuro-board {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: calc(100% - 44px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      border: 3.5px solid var(--ink);
+      background: var(--surface);
+      margin: 0 auto;
+    }
+
+    .cell {
+      position: relative;
+      border: 1px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .cell.block {
+      background: var(--ink);
+    }
+
+    .cell.clue {
+      background: var(--surface);
+    }
+
+    .cell.clue svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .clue-down {
+      position: absolute;
+      bottom: 4px;
+      left: 5px;
+      font-size: clamp(10px, 1.35vw, 14px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .clue-across {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      font-size: clamp(10px, 1.35vw, 14px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .cell.open {
+      background: var(--surface);
+      font-size: clamp(18px, 2.8vw, 30px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .rules-strip {
+      width: 100%;
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 0 0 auto;
+    }
+
+    .rules-strip strong {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .puzzle-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        gap: 10px;
+      }
+
+      .kakuro-board {
+        width: 100%;
+        max-width: 340px;
+        max-height: none;
+      }
+
+      .clue-down,
+      .clue-across {
+        font-size: 9px;
+      }
+
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding-top: 6px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .puzzle-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .kakuro-board {
+        max-height: calc(100% - 40px) !important;
+      }
+
+      .cell.block {
+        background: var(--ink) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .puzzle-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-4.html#kakuro-cross-sums" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Kakuro Cross Sums</h1>
+      <span class="sheet-subtitle" id="gridLabel">8x8 Number Grid &bull; Set 1</span>
+    </header>
+
+    <div class="puzzle-stage" id="puzzleStage">
+      <div class="kakuro-board" id="kakuroBoard" role="grid" aria-label="8 by 8 Kakuro cross sums puzzle grid"></div>
+
+      <div class="rules-strip">
+        <span><strong>Digits 1–9:</strong> Fill white cells without repeating digits in any run.</span>
+        <span><strong>Sums:</strong> Clues match the total across or down.</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const layouts = [
+      {
+        label: "8x8 Number Grid • Set 1",
+        cells: [
+          ["B", "C(0,16)", "C(0,11)", "B", "B", "C(0,17)", "C(0,10)", "B"],
+          ["C(13,0)", "O", "O", "C(0,12)", "C(15,13)", "O", "O", "C(8,0)"],
+          ["C(7,0)", "O", "O", "O", "O", "O", "O", "O"],
+          ["B", "C(9,14)", "O", "O", "B", "C(11,9)", "O", "O"],
+          ["C(10,0)", "O", "O", "B", "C(12,15)", "O", "O", "B"],
+          ["C(14,0)", "O", "O", "C(10,16)", "O", "O", "O", "C(9,0)"],
+          ["B", "B", "C(0,13)", "O", "O", "O", "C(11,0)", "O"],
+          ["B", "B", "C(0,9)", "O", "O", "B", "O", "O"]
+        ]
+      },
+      {
+        label: "8x8 Number Grid • Set 2",
+        cells: [
+          ["B", "B", "C(0,14)", "C(0,17)", "B", "C(0,12)", "C(0,15)", "B"],
+          ["B", "C(16,11)", "O", "O", "C(12,0)", "O", "O", "C(10,0)"],
+          ["C(13,0)", "O", "O", "O", "O", "C(14,13)", "O", "O"],
+          ["C(8,0)", "O", "O", "B", "C(9,16)", "O", "O", "B"],
+          ["B", "C(15,10)", "O", "O", "B", "C(12,11)", "O", "O"],
+          ["C(11,0)", "O", "O", "C(14,9)", "O", "O", "O", "C(13,0)"],
+          ["C(17,0)", "O", "O", "O", "O", "B", "C(10,0)", "O"],
+          ["B", "B", "C(0,11)", "O", "O", "B", "O", "O"]
+        ]
+      },
+      {
+        label: "8x8 Number Grid • Set 3",
+        cells: [
+          ["B", "C(0,15)", "C(0,12)", "B", "B", "C(0,16)", "C(0,11)", "B"],
+          ["C(14,0)", "O", "O", "C(13,10)", "O", "O", "O", "C(9,0)"],
+          ["C(11,0)", "O", "O", "O", "B", "C(12,14)", "O", "O"],
+          ["B", "C(16,9)", "O", "O", "C(15,11)", "O", "O", "B"],
+          ["C(10,0)", "O", "O", "B", "C(13,12)", "O", "O", "C(14,0)"],
+          ["C(15,0)", "O", "O", "C(11,16)", "O", "O", "O", "O"],
+          ["B", "B", "C(0,14)", "O", "O", "B", "C(10,0)", "O"],
+          ["B", "B", "C(0,10)", "O", "O", "B", "O", "O"]
+        ]
+      }
+    ];
+
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const board = document.getElementById("kakuroBoard");
+    const gridLabel = document.getElementById("gridLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    let layoutIndex = 0;
+
+    function parseClue(token) {
+      const inner = token.slice(2, -1);
+      const parts = inner.split(",");
+      return {
+        down: Number(parts[0]),
+        across: Number(parts[1])
+      };
+    }
+
+    function renderBoard() {
+      const current = layouts[layoutIndex % layouts.length];
+      board.innerHTML = "";
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const token = current.cells[r][c];
+          const cell = document.createElement("div");
+
+          if (token === "B") {
+            cell.className = "cell block";
+          } else if (token === "O") {
+            cell.className = "cell open";
+          } else {
+            cell.className = "cell clue";
+            const { down, across } = parseClue(token);
+
+            const svgNS = "http://www.w3.org/2000/svg";
+            const diag = document.createElementNS(svgNS, "svg");
+            diag.setAttribute("viewBox", "0 0 100 100");
+            const line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", "0");
+            line.setAttribute("y1", "0");
+            line.setAttribute("x2", "100");
+            line.setAttribute("y2", "100");
+            line.setAttribute("stroke", "#1f2937");
+            line.setAttribute("stroke-width", "3");
+            diag.appendChild(line);
+            cell.appendChild(diag);
+
+            if (down > 0) {
+              const dSpan = document.createElement("span");
+              dSpan.className = "clue-down";
+              dSpan.textContent = String(down);
+              cell.appendChild(dSpan);
+            }
+
+            if (across > 0) {
+              const aSpan = document.createElement("span");
+              aSpan.className = "clue-across";
+              aSpan.textContent = String(across);
+              cell.appendChild(aSpan);
+            }
+          }
+
+          board.appendChild(cell);
+        }
+      }
+
+      gridLabel.textContent = current.label;
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      layoutIndex += 1;
+      renderBoard();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderBoard();
+  </script>
+</body>
+</html>

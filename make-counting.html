@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counting &amp; Number Bonds Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .prompt-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+    }
+
+    .count-grid {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .count-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: var(--soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .count-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .items-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      margin: 8px 0;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+      gap: 8px 12px;
+    }
+
+    .items-stage svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .answer-label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .answer-box {
+      width: 68px;
+      height: 32px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .answer-box.answer-shown {
+      background: var(--line);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .prompt-bar {
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .count-grid {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 10px;
+      }
+
+      .count-card {
+        padding: 8px 10px;
+      }
+
+      .items-stage {
+        flex: 0 0 auto;
+        min-height: 76px;
+        margin: 6px 0;
+        padding: 8px;
+        gap: 6px 10px;
+      }
+
+      .items-stage svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .answer-box {
+        width: 58px;
+        height: 28px;
+        font-size: 15px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .count-grid {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .count-card {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .prompt-bar {
+        margin-bottom: 8px !important;
+        font-size: 11px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .prompt-bar {
+        margin-bottom: 6px !important;
+        font-size: 11px !important;
+      }
+      body.print-landscape .count-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+        gap: 8px !important;
+      }
+      body.print-landscape .count-card {
+        padding: 8px 10px !important;
+      }
+      body.print-landscape .items-stage {
+        margin: 6px 0 !important;
+        padding: 6px 8px !important;
+        gap: 6px 8px !important;
+      }
+      body.print-landscape .items-stage svg {
+        width: 22px !important;
+        height: 22px !important;
+      }
+      body.print-landscape .answer-box {
+        width: 58px !important;
+        height: 28px !important;
+        font-size: 15px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#counting" class="back-link">&larr; Back</a>
+      <label>
+        Range
+        <select id="rangeSelect">
+          <option value="10" selected>Count up to 10</option>
+          <option value="20">Count up to 20</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="answerToggle">
+        Show Answers
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="newBtn">New Sheet</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Counting &amp; Quantity</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="prompt-bar">Count the objects in each box and write the total number in the answer box.</div>
+
+    <div class="count-grid" id="countGrid" aria-label="Six counting boxes"></div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Counting &amp; Quantity</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const rangeSelect = document.getElementById("rangeSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const answerToggle = document.getElementById("answerToggle");
+    const newBtn = document.getElementById("newBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const countGrid = document.getElementById("countGrid");
+
+    const icons = [
+      { name: "Apple", svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="10" fill="#fca5a5" stroke="#1f2937" stroke-width="2"/><path d="M16 8 C16 4 19 3 21 3" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></svg>` },
+      { name: "Star", svg: `<svg viewBox="0 0 32 32"><polygon points="16,4 19.5,11.5 27.5,12.5 21.7,18 23.2,26 16,22 8.8,26 10.3,18 4.5,12.5 12.5,11.5" fill="#fde047" stroke="#1f2937" stroke-width="1.8"/></svg>` },
+      { name: "Ball", svg: `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#93c5fd" stroke="#1f2937" stroke-width="2"/><path d="M6 12 Q16 18 26 12" fill="none" stroke="#1f2937" stroke-width="1.6"/></svg>` },
+      { name: "Leaf", svg: `<svg viewBox="0 0 32 32"><path d="M7 25 C7 11 17 6 26 6 C26 15 21 25 7 25 Z" fill="#86efac" stroke="#1f2937" stroke-width="2"/></svg>` },
+      { name: "Heart", svg: `<svg viewBox="0 0 32 32"><path d="M16 27 C7 20 4 14 8 9 C11.5 6 15 8 16 11 C17 8 20.5 6 24 9 C28 14 25 20 16 27 Z" fill="#fbcfe8" stroke="#1f2937" stroke-width="2"/></svg>` },
+      { name: "Block", svg: `<svg viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="3" fill="#fed7aa" stroke="#1f2937" stroke-width="2"/></svg>` }
+    ];
+
+    let boxesData = [];
+
+    function generateBoxes() {
+      const maxVal = parseInt(rangeSelect.value, 10);
+      const usedCounts = new Set();
+      boxesData = [];
+
+      for (let i = 0; i < 6; i++) {
+        let count = Math.floor(Math.random() * maxVal) + 1;
+        let guard = 0;
+        while (usedCounts.has(count) && guard < 30) {
+          count = Math.floor(Math.random() * maxVal) + 1;
+          guard++;
+        }
+        usedCounts.add(count);
+        const icon = icons[i % icons.length];
+        boxesData.push({ count, icon });
+      }
+
+      renderBoxes();
+    }
+
+    function renderBoxes() {
+      const showAnswers = answerToggle.checked;
+      countGrid.innerHTML = "";
+
+      boxesData.forEach((box, idx) => {
+        const card = document.createElement("div");
+        card.className = "count-card";
+
+        const svgsHtml = Array.from({ length: box.count }, () => box.icon.svg).join("");
+        const ansClass = showAnswers ? "answer-box answer-shown" : "answer-box";
+        const ansText = showAnswers ? String(box.count) : "";
+
+        card.innerHTML = `
+          <div class="count-top">
+            <span>Box #${idx + 1}</span>
+            <span>${box.icon.name}s</span>
+          </div>
+          <div class="items-stage" aria-label="${box.count} ${box.icon.name} icons">${svgsHtml}</div>
+          <div class="answer-row">
+            <span class="answer-label">Total:</span>
+            <div class="${ansClass}">${ansText}</div>
+          </div>
+        `;
+
+        countGrid.appendChild(card);
+      });
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    rangeSelect.addEventListener("change", generateBoxes);
+    newBtn.addEventListener("click", generateBoxes);
+    answerToggle.addEventListener("change", renderBoxes);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    generateBoxes();
+    applySettings();
+  </script>
+</body>
+</html>

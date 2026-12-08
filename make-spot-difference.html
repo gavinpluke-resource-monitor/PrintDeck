@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spot the Difference Worksheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    /* ── Screen preview sheet ── */
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-fields {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .meta-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px solid var(--ink);
+      height: 14px;
+    }
+
+    .prompt-bar {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .diff-stage {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .scene-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .scene-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      flex: 0 0 auto;
+    }
+
+    .scene-svg-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+
+    .checklist-bar {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .check-boxes {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink);
+    }
+
+    .sq {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      display: inline-block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .meta-fields {
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .meta-line {
+        width: 90px;
+      }
+
+      .prompt-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+
+      .diff-stage {
+        flex: 0 0 auto;
+        grid-template-rows: none;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .scene-svg-wrap {
+        flex: 0 0 auto;
+        height: 115px;
+      }
+
+      .checklist-bar {
+        padding: 8px 10px;
+        gap: 8px;
+        font-size: 11px;
+      }
+
+      .check-boxes {
+        gap: 10px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Print base ── */
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .diff-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+
+      .scene-card,
+      .checklist-bar {
+        background: #ffffff !important;
+      }
+    }
+
+    /* Portrait print styles */
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .prompt-bar {
+        margin-bottom: 7px !important;
+        font-size: 11px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    /* Landscape print styles */
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .meta-fields {
+        font-size: 11px !important;
+      }
+      body.print-landscape .prompt-bar {
+        margin-bottom: 6px !important;
+        font-size: 11px !important;
+      }
+      body.print-landscape .diff-stage {
+        grid-template-rows: 1fr !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+      }
+      body.print-landscape .checklist-bar {
+        margin-top: 6px !important;
+        padding: 6px 10px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-2.html#spot-the-difference" class="back-link">&larr; Back</a>
+      <label>
+        Scene
+        <select id="sceneSelect">
+          <option value="garden" selected>Garden Path</option>
+          <option value="camp">Campground</option>
+        </select>
+      </label>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>
+        <input type="checkbox" id="hintToggle">
+        Highlight Differences
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Spot the Difference</h1>
+      <div class="meta-fields">
+        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+      </div>
+    </header>
+
+    <div class="prompt-bar">
+      <span>Compare Picture B to Picture A and circle the <strong>5 differences</strong>.</span>
+      <span id="diffCountLabel">5 Differences</span>
+    </div>
+
+    <div class="diff-stage">
+      <section class="scene-card" aria-label="Picture A">
+        <div class="scene-label">Picture A (Original)</div>
+        <div class="scene-svg-wrap" id="picA"></div>
+      </section>
+
+      <section class="scene-card" aria-label="Picture B">
+        <div class="scene-label">Picture B (Find 5 Differences)</div>
+        <div class="scene-svg-wrap" id="picB"></div>
+      </section>
+    </div>
+
+    <div class="checklist-bar" aria-label="Found differences tracker">
+      <span>Found Tracker:</span>
+      <div class="check-boxes">
+        <span class="check-pill"><span class="sq"></span> #1</span>
+        <span class="check-pill"><span class="sq"></span> #2</span>
+        <span class="check-pill"><span class="sq"></span> #3</span>
+        <span class="check-pill"><span class="sq"></span> #4</span>
+        <span class="check-pill"><span class="sq"></span> #5</span>
+      </div>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Spot the Difference</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const sceneSelect = document.getElementById("sceneSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const hintToggle = document.getElementById("hintToggle");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const picA = document.getElementById("picA");
+    const picB = document.getElementById("picB");
+
+    function buildGardenSvg(variant, showHints) {
+      const isB = variant === "B";
+      const sunColor = isB ? "#38bdf8" : "#facc15";
+      const roofColor = isB ? "#2563eb" : "#dc2626";
+      const hasFlag = !isB;
+      const flowerCount = isB ? 2 : 3;
+      const birdX = isB ? 560 : 470;
+
+      const highlights = showHints
+        ? `
+          <circle cx="95" cy="48" r="24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="235" cy="24" r="18" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <rect x="182" y="42" width="106" height="44" rx="4" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="485" cy="44" r="20" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="385" cy="112" r="22" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+        `
+        : "";
+
+      return `
+        <svg viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garden path scene ${variant}">
+          <rect x="0" y="0" width="720" height="102" fill="#f8fafc" />
+          <rect x="0" y="102" width="720" height="38" fill="#dcfce7" />
+          <path d="M120 140 Q150 112 210 102 L265 102 Q215 118 205 140 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+
+          <!-- Sun -->
+          <circle cx="95" cy="48" r="18" fill="${sunColor}" stroke="#18181b" stroke-width="2" />
+
+          <!-- House -->
+          <rect x="195" y="64" width="80" height="42" fill="#fef3c7" stroke="#18181b" stroke-width="2" />
+          <polygon points="188,64 235,34 282,64" fill="${roofColor}" stroke="#18181b" stroke-width="2" />
+          <rect x="225" y="78" width="20" height="28" fill="#cbd5e1" stroke="#18181b" stroke-width="1.8" />
+          <rect x="203" y="74" width="14" height="14" fill="#e0f2fe" stroke="#18181b" stroke-width="1.5" />
+          <rect x="253" y="74" width="14" height="14" fill="#e0f2fe" stroke="#18181b" stroke-width="1.5" />
+
+          ${
+            hasFlag
+              ? `<line x1="235" y1="34" x2="235" y2="12" stroke="#18181b" stroke-width="2" />
+                 <polygon points="235,12 256,18 235,24" fill="#f97316" stroke="#18181b" stroke-width="1.5" />`
+              : ""
+          }
+
+          <!-- Tree -->
+          <rect x="615" y="66" width="16" height="40" fill="#a16207" stroke="#18181b" stroke-width="2" />
+          <circle cx="623" cy="50" r="28" fill="#86efac" stroke="#18181b" stroke-width="2" />
+
+          <!-- Bird -->
+          <path d="M${birdX - 10} 44 Q${birdX - 5} 37 ${birdX} 44 Q${birdX + 5} 37 ${birdX + 10} 44" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Flowers -->
+          <circle cx="315" cy="112" r="7" fill="#fda4af" stroke="#18181b" stroke-width="1.5" />
+          <circle cx="350" cy="112" r="7" fill="#fda4af" stroke="#18181b" stroke-width="1.5" />
+          ${
+            flowerCount >= 3
+              ? `<circle cx="385" cy="112" r="7" fill="#fda4af" stroke="#18181b" stroke-width="1.5" />`
+              : ""
+          }
+
+          ${highlights}
+        </svg>
+      `;
+    }
+
+    function buildCampSvg(variant, showHints) {
+      const isB = variant === "B";
+      const tentColor = isB ? "#fde68a" : "#fed7aa";
+      const flameColor = isB ? "#38bdf8" : "#fb923c";
+      const moonCount = isB ? 1 : 2;
+      const hasBackpack = !isB;
+      const logAngle = isB ? "rotate(-8 430 112)" : "rotate(8 430 112)";
+
+      const highlights = showHints
+        ? `
+          <polygon points="150,36 215,104 85,104" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="290" cy="36" r="22" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="430" cy="96" r="22" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <rect x="520" y="72" width="38" height="36" rx="4" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+          <rect x="405" y="102" width="50" height="22" rx="4" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+        `
+        : "";
+
+      return `
+        <svg viewBox="0 0 720 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campground scene ${variant}">
+          <rect x="0" y="0" width="720" height="102" fill="#f1f5f9" />
+          <rect x="0" y="102" width="720" height="38" fill="#e2e8f0" />
+
+          <!-- Tent -->
+          <polygon points="150,40 205,104 95,104" fill="${tentColor}" stroke="#18181b" stroke-width="2" />
+          <polygon points="150,68 166,104 134,104" fill="#cbd5e1" stroke="#18181b" stroke-width="1.6" />
+
+          <!-- Stars / Moon -->
+          <circle cx="290" cy="36" r="12" fill="#fef08a" stroke="#18181b" stroke-width="1.8" />
+          ${
+            moonCount >= 2
+              ? `<circle cx="590" cy="32" r="9" fill="#fef08a" stroke="#18181b" stroke-width="1.8" />`
+              : ""
+          }
+
+          <!-- Campfire -->
+          <polygon points="430,78 442,102 418,102" fill="${flameColor}" stroke="#18181b" stroke-width="1.8" />
+          <rect x="408" y="107" width="44" height="9" rx="3" fill="#a16207" stroke="#18181b" stroke-width="1.6" transform="${logAngle}" />
+
+          <!-- Backpack -->
+          ${
+            hasBackpack
+              ? `<rect x="525" y="76" width="28" height="28" rx="5" fill="#93c5fd" stroke="#18181b" stroke-width="1.8" />
+                 <rect x="532" y="82" width="14" height="8" fill="#ffffff" stroke="#18181b" stroke-width="1.4" />`
+              : ""
+          }
+
+          <!-- Pine Tree -->
+          <rect x="652" y="78" width="12" height="26" fill="#78350f" stroke="#18181b" stroke-width="1.8" />
+          <polygon points="658,28 684,56 632,56" fill="#86efac" stroke="#18181b" stroke-width="1.8" />
+          <polygon points="658,48 688,78 628,78" fill="#86efac" stroke="#18181b" stroke-width="1.8" />
+
+          ${highlights}
+        </svg>
+      `;
+    }
+
+    function renderScenes() {
+      const scene = sceneSelect.value;
+      const showHints = hintToggle.checked;
+
+      if (scene === "camp") {
+        picA.innerHTML = buildCampSvg("A", false);
+        picB.innerHTML = buildCampSvg("B", showHints);
+      } else {
+        picA.innerHTML = buildGardenSvg("A", false);
+        picB.innerHTML = buildGardenSvg("B", showHints);
+      }
+    }
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    sceneSelect.addEventListener("change", renderScenes);
+    hintToggle.addEventListener("change", renderScenes);
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    renderScenes();
+    applySettings();
+  </script>
+</body>
+</html>

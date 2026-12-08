@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tropical Leaves &amp; Palms Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#tropical-foilage" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Tropical Leaves &amp; Palms</h1>
+      <span class="sheet-subtitle" id="designLabel">Curved Palm Grove &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Composed tropical rainforest scene with curved palms, overlapping foliage, and stream"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const tropicalScenes = [
+      { label: "Curved Palm Grove • Set 1", mode: "grove" },
+      { label: "Jungle Brook & Broadleaves • Set 2", mode: "brook" },
+      { label: "Sheltered Palm Hollow • Set 3", mode: "hollow" }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawFrame(parent) {
+      const g = createSvgEl("g", {
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+      g.appendChild(createSvgEl("rect", { x: 20, y: 20, width: 720, height: 940, rx: 8, "stroke-width": "2.6" }));
+      g.appendChild(createSvgEl("rect", { x: 34, y: 34, width: 692, height: 912, rx: 5, "stroke-width": "1.3" }));
+      parent.appendChild(g);
+    }
+
+    function drawArchingFrond(parent, x, y, angleDeg, len, leaflets = 10, flip = false) {
+      const sy = flip ? -1 : 1;
+      const g = createSvgEl("g", {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg}) scale(1, ${sy})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const ctrlX = len * 0.52;
+      const ctrlY = -len * 0.2;
+      const tipX = len;
+      const tipY = len * 0.06;
+
+      for (let i = 1; i <= leaflets; i++) {
+        const t = i / (leaflets + 1);
+        const inv = 1 - t;
+        const px = inv * inv * 0 + 2 * inv * t * ctrlX + t * t * tipX;
+        const py = inv * inv * 0 + 2 * inv * t * ctrlY + t * t * tipY;
+
+        const env = Math.sin(t * Math.PI);
+        const lLen = 14 + env * 34;
+        const lWid = 4 + env * 6;
+
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px.toFixed(1)} ${py.toFixed(1)} C ${(px + lLen * 0.35).toFixed(1)} ${(py - lLen * 0.6).toFixed(1)}, ${(px + lLen * 0.85).toFixed(1)} ${(py - lLen * 0.68).toFixed(1)}, ${(px + lLen).toFixed(1)} ${(py - lLen * 0.38).toFixed(1)} C ${(px + lLen * 0.65).toFixed(1)} ${(py - lWid * 0.4).toFixed(1)}, ${(px + lLen * 0.25).toFixed(1)} ${(py - 2).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)} Z`,
+          "stroke-width": "1.4"
+        }));
+
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px.toFixed(1)} ${py.toFixed(1)} C ${(px + lLen * 0.32).toFixed(1)} ${(py + lLen * 0.55).toFixed(1)}, ${(px + lLen * 0.8).toFixed(1)} ${(py + lLen * 0.62).toFixed(1)}, ${(px + lLen * 0.94).toFixed(1)} ${(py + lLen * 0.35).toFixed(1)} C ${(px + lLen * 0.6).toFixed(1)} ${(py + lWid * 0.35).toFixed(1)}, ${(px + lLen * 0.22).toFixed(1)} ${(py + 2).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)} Z`,
+          "stroke-width": "1.4"
+        }));
+      }
+
+      g.appendChild(createSvgEl("path", {
+        d: `M 0 0 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)}, ${tipX.toFixed(1)} ${tipY.toFixed(1)}`,
+        fill: "none",
+        "stroke-width": "2"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function drawPalmTree(parent, baseX, baseY, bendX, topX, topY, baseW, topW, frondLen = 112, seed = 1) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const midY = (baseY + topY) * 0.52;
+
+      const leftEdge = `M ${(baseX - baseW * 0.5).toFixed(1)} ${baseY.toFixed(1)} Q ${(bendX - (baseW + topW) * 0.26).toFixed(1)} ${midY.toFixed(1)}, ${(topX - topW * 0.5).toFixed(1)} ${topY.toFixed(1)}`;
+      const rightEdge = `L ${(topX + topW * 0.5).toFixed(1)} ${topY.toFixed(1)} Q ${(bendX + (baseW + topW) * 0.26).toFixed(1)} ${midY.toFixed(1)}, ${(baseX + baseW * 0.5).toFixed(1)} ${baseY.toFixed(1)} Z`;
+
+      g.appendChild(createSvgEl("path", { d: `${leftEdge} ${rightEdge}`, "stroke-width": "2.2" }));
+
+      const segs = 11;
+      for (let i = 1; i < segs; i++) {
+        const t = i / segs;
+        const inv = 1 - t;
+        const cx = inv * inv * baseX + 2 * inv * t * bendX + t * t * topX;
+        const cy = baseY + (topY - baseY) * t;
+        const hw = (baseW * inv + topW * t) * 0.5;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${(cx - hw).toFixed(1)} ${cy.toFixed(1)} Q ${cx.toFixed(1)} ${(cy + 4).toFixed(1)}, ${(cx + hw).toFixed(1)} ${cy.toFixed(1)}`,
+          fill: "none",
+          "stroke-width": "1.1"
+        }));
+      }
+
+      const crownFronds = [
+        { ang: -160, len: frondLen * 0.88, flip: false },
+        { ang: -132, len: frondLen * 0.96, flip: false },
+        { ang: -102, len: frondLen * 1.0, flip: false },
+        { ang: -74, len: frondLen * 0.98, flip: true },
+        { ang: -44, len: frondLen * 0.92, flip: true },
+        { ang: -18, len: frondLen * 0.84, flip: true }
+      ];
+
+      crownFronds.forEach((f, idx) => {
+        const adjustedLen = f.len * (0.95 + ((idx + seed) % 3) * 0.03);
+        drawArchingFrond(g, topX, topY, f.ang, adjustedLen, 10, f.flip);
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawSmoothBananaLeaf(parent, x, y, angleDeg, len, width, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const tipX = len;
+      const tipY = -len * 0.06;
+      const midCtrlX = len * 0.52;
+      const midCtrlY = -len * 0.12;
+
+      const bladeD = `
+        M 0 0
+        C ${len * 0.24} ${-width * 0.52}, ${len * 0.72} ${-width * 0.48}, ${tipX} ${tipY - 3}
+        C ${len * 0.74} ${width * 0.4}, ${len * 0.26} ${width * 0.5}, 0 0
+        Z
+      `;
+      g.appendChild(createSvgEl("path", { d: bladeD, "stroke-width": "2.0" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: `M 0 0 Q ${midCtrlX.toFixed(1)} ${midCtrlY.toFixed(1)}, ${(tipX - 5).toFixed(1)} ${(tipY - 2).toFixed(1)}`,
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      for (let i = 1; i <= 8; i++) {
+        const t = i / 9;
+        const bx = len * t;
+        const by = midCtrlY * 4 * t * (1 - t) + tipY * t;
+        const span = width * 0.38 * Math.sin(t * Math.PI);
+        g.appendChild(createSvgEl("path", {
+          d: `M ${bx.toFixed(1)} ${by.toFixed(1)} Q ${(bx + 10).toFixed(1)} ${(by - span * 0.52).toFixed(1)}, ${(bx + 18).toFixed(1)} ${(by - span * 0.9).toFixed(1)}`,
+          fill: "none",
+          "stroke-width": "0.95"
+        }));
+        g.appendChild(createSvgEl("path", {
+          d: `M ${bx.toFixed(1)} ${by.toFixed(1)} Q ${(bx + 10).toFixed(1)} ${(by + span * 0.48).toFixed(1)}, ${(bx + 18).toFixed(1)} ${(by + span * 0.85).toFixed(1)}`,
+          fill: "none",
+          "stroke-width": "0.95"
+        }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawSplitMonstera(parent, x, y, angleDeg, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 0 56 C -3 38, 1 26, 0 18",
+        fill: "none",
+        "stroke-width": "1.9"
+      }));
+
+      const d = `
+        M 0 20
+        C -38 24, -66 2, -64 -30
+        C -62 -58, -32 -72, 0 -70
+        C 32 -72, 62 -58, 64 -30
+        C 66 2, 38 24, 0 20
+        Z
+      `;
+      g.appendChild(createSvgEl("path", { d, "stroke-width": "2.0" }));
+      g.appendChild(createSvgEl("path", { d: "M 0 18 Q -2 -24, 0 -64", fill: "none", "stroke-width": "1.4" }));
+
+      const slits = [
+        { y: -44, w: 42, h: 5.5 },
+        { y: -22, w: 48, h: 5.5 },
+        { y: -2, w: 45, h: 5.5 }
+      ];
+      slits.forEach((s) => {
+        g.appendChild(createSvgEl("path", {
+          d: `M -3 ${s.y} Q ${-s.w * 0.55} ${(s.y - s.h).toFixed(1)}, ${-s.w} ${(s.y - 2).toFixed(1)} Q ${-s.w * 0.55} ${(s.y + s.h * 0.65).toFixed(1)}, -3 ${(s.y + 3).toFixed(1)} Z`,
+          "stroke-width": "1.3"
+        }));
+        g.appendChild(createSvgEl("path", {
+          d: `M 3 ${s.y} Q ${s.w * 0.55} ${(s.y - s.h).toFixed(1)}, ${s.w} ${(s.y - 2).toFixed(1)} Q ${s.w * 0.55} ${(s.y + s.h * 0.65).toFixed(1)}, 3 ${(s.y + 3).toFixed(1)} Z`,
+          "stroke-width": "1.3"
+        }));
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawFernTuft(parent, x, y, angleDeg, len, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angleDeg}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      const pairs = 7;
+      for (let i = 1; i <= pairs; i++) {
+        const t = i / (pairs + 1);
+        const px = len * t;
+        const py = -len * 0.12 * 4 * t * (1 - t);
+        const pLen = (1 - Math.abs(t - 0.45)) * 20 + 6;
+
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px.toFixed(1)} ${py.toFixed(1)} Q ${(px + pLen * 0.5).toFixed(1)} ${(py - pLen * 0.6).toFixed(1)}, ${(px + pLen).toFixed(1)} ${(py - pLen * 0.22).toFixed(1)} Q ${(px + pLen * 0.45).toFixed(1)} ${(py - 1).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)} Z`,
+          "stroke-width": "1.25"
+        }));
+        g.appendChild(createSvgEl("path", {
+          d: `M ${px.toFixed(1)} ${py.toFixed(1)} Q ${(px + pLen * 0.5).toFixed(1)} ${(py + pLen * 0.6).toFixed(1)}, ${(px + pLen).toFixed(1)} ${(py + pLen * 0.22).toFixed(1)} Q ${(px + pLen * 0.45).toFixed(1)} ${(py + 1).toFixed(1)}, ${px.toFixed(1)} ${py.toFixed(1)} Z`,
+          "stroke-width": "1.25"
+        }));
+      }
+
+      g.appendChild(createSvgEl("path", {
+        d: `M 0 0 Q ${(len * 0.5).toFixed(1)} ${(-len * 0.12).toFixed(1)}, ${len.toFixed(1)} 0`,
+        fill: "none",
+        "stroke-width": "1.6"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function drawRiverAndBanks(parent, mode) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round",
+        "stroke-linecap": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 36 680 Q 200 650 380 674 T 724 662 L 724 770 L 36 770 Z",
+        "stroke-width": "1.7"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 36 755 Q 190 730 380 752 T 724 740 L 724 944 L 36 944 Z",
+        "stroke-width": "2.2"
+      }));
+
+      if (mode === "grove" || mode === "brook") {
+        const streamCenterX = mode === "brook" ? 345 : 410;
+        g.appendChild(createSvgEl("path", {
+          d: `M ${streamCenterX - 16} 752 C ${streamCenterX - 50} 800, ${streamCenterX + 28} 845, ${streamCenterX - 38} 898 C ${streamCenterX - 62} 918, ${streamCenterX - 54} 934, ${streamCenterX - 48} 944 L ${streamCenterX + 58} 944 C ${streamCenterX + 38} 916, ${streamCenterX + 20} 884, ${streamCenterX + 52} 844 C ${streamCenterX + 90} 796, ${streamCenterX + 24} 766, ${streamCenterX + 18} 752 Z`,
+          "stroke-width": "1.8"
+        }));
+
+        [780, 816, 852, 888, 918].forEach((ry, idx) => {
+          const rx = streamCenterX + (idx % 2 === 0 ? -6 : 10);
+          g.appendChild(createSvgEl("path", {
+            d: `M ${(rx - 15).toFixed(1)} ${ry} Q ${rx.toFixed(1)} ${(ry - 3).toFixed(1)}, ${(rx + 15).toFixed(1)} ${ry}`,
+            fill: "none",
+            "stroke-width": "1.1"
+          }));
+        });
+      }
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 54 824 Q 145 810 235 828",
+        fill: "none",
+        "stroke-width": "1.2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 525 824 Q 615 810 706 828",
+        fill: "none",
+        "stroke-width": "1.2"
+      }));
+
+      const pebbles = [
+        [108, 868, 14, 7], [142, 884, 10, 5.5], [205, 898, 15, 7.5],
+        [555, 870, 15, 7.5], [618, 888, 12, 6.5], [652, 862, 16, 8]
+      ];
+      pebbles.forEach(([px, py, rx, ry]) => {
+        g.appendChild(createSvgEl("ellipse", { cx: px, cy: py, rx, ry, "stroke-width": "1.4" }));
+      });
+
+      parent.appendChild(g);
+    }
+
+    function renderTropicalForest() {
+      const current = tropicalScenes[designIndex % tropicalScenes.length];
+      const seed = designIndex + 1;
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      const defs = createSvgEl("defs");
+      const clipPath = createSvgEl("clipPath", { id: "innerFrameClip" });
+      clipPath.appendChild(createSvgEl("rect", { x: 34, y: 34, width: 692, height: 912, rx: 5 }));
+      defs.appendChild(clipPath);
+      artworkSvg.appendChild(defs);
+
+      drawFrame(artworkSvg);
+
+      const content = createSvgEl("g", { "clip-path": "url(#innerFrameClip)" });
+
+      drawPalmTree(content, 178, 756, 156, 148, 355, 28, 12, 106, seed);
+      drawPalmTree(content, 582, 756, 604, 612, 348, 28, 12, 108, seed + 1);
+
+      if (current.mode === "grove") {
+        drawPalmTree(content, 365, 754, 376, 384, 295, 32, 14, 114, seed + 2);
+        drawSmoothBananaLeaf(content, 58, 535, -14, 152, 52, 0.92);
+        drawSmoothBananaLeaf(content, 702, 528, -166, 152, 52, 0.92);
+      } else if (current.mode === "brook") {
+        drawSmoothBananaLeaf(content, 56, 488, -12, 160, 56, 0.94);
+        drawSmoothBananaLeaf(content, 704, 488, -168, 160, 56, 0.94);
+        drawSplitMonstera(content, 255, 645, -14, 0.84);
+        drawSplitMonstera(content, 505, 642, 14, 0.84);
+      } else {
+        drawPalmTree(content, 282, 754, 272, 266, 330, 26, 12, 104, seed + 2);
+        drawPalmTree(content, 478, 754, 488, 494, 330, 26, 12, 104, seed + 3);
+        drawSmoothBananaLeaf(content, 60, 545, -16, 145, 50, 0.9);
+        drawSmoothBananaLeaf(content, 700, 545, -164, 145, 50, 0.9);
+      }
+
+      drawRiverAndBanks(content, current.mode);
+
+      drawSplitMonstera(content, 132, 760, -10, 0.84);
+      drawSplitMonstera(content, 628, 760, 10, 0.84);
+      drawFernTuft(content, 58, 785, -22, 104, 0.85);
+      drawFernTuft(content, 702, 785, -158, 104, 0.85);
+      drawFernTuft(content, 186, 778, -34, 84, 0.76);
+      drawFernTuft(content, 574, 778, -146, 84, 0.76);
+
+      artworkSvg.appendChild(content);
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderTropicalForest();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderTropicalForest();
+  </script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Reading Nook &amp; Cottage Scene Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#cozy-reading-nook" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Cozy Reading Nook &amp; Cottage Scene</h1>
+      <span class="sheet-subtitle" id="designLabel">Cottage Study &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cozy reading nook and cottage scene coloring page"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const nookVariants = [
+      { label: "Cottage Study • Set 1", mirror: false },
+      { label: "Sunlit Library • Set 2", mirror: true },
+      { label: "Evening Alcove • Set 3", mirror: false }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function drawLeafPair(parent, x, y, angle, scale = 1) {
+      const g = createSvgEl("g", {
+        transform: `translate(${x}, ${y}) rotate(${angle}) scale(${scale})`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.5",
+        "stroke-linejoin": "round"
+      });
+      g.appendChild(createSvgEl("path", {
+        d: "M 0 0 C 8 -8, 18 -6, 22 0 C 18 6, 8 8, 0 0 Z"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 0 0 C -8 -8, -18 -6, -22 0 C -18 6, -8 8, 0 0 Z"
+      }));
+      parent.appendChild(g);
+    }
+
+    function drawHangingPlant(parent, x, ceilingY, vineLen, seed) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.7",
+        "stroke-linejoin": "round"
+      });
+
+      const potY = ceilingY + 54;
+      g.appendChild(createSvgEl("line", { x1: x - 16, y1: ceilingY, x2: x - 12, y2: potY, "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("line", { x1: x + 16, y1: ceilingY, x2: x + 12, y2: potY, "stroke-width": "1.4" }));
+
+      g.appendChild(createSvgEl("rect", { x: x - 24, y: potY, width: 48, height: 8, rx: 2 }));
+      g.appendChild(createSvgEl("polygon", {
+        points: `${x - 20},${potY + 8} ${x + 20},${potY + 8} ${x + 14},${potY + 34} ${x - 14},${potY + 34}`
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: `M ${x - 26} ${potY} C ${x - 28} ${potY - 18}, ${x - 8} ${potY - 26}, ${x} ${potY - 14} C ${x + 8} ${potY - 26}, ${x + 28} ${potY - 18}, ${x + 26} ${potY} Z`
+      }));
+
+      const vineOffsets = [-16, 0, 16];
+      vineOffsets.forEach((vx, idx) => {
+        const len = vineLen + ((seed + idx * 23) % 36);
+        const startX = x + vx;
+        const startY = potY + 2;
+        const sway = (idx % 2 === 0 ? 1 : -1) * 10;
+        const pathD = `M ${startX} ${startY} Q ${startX + sway} ${startY + len * 0.5}, ${startX - sway * 0.6} ${startY + len}`;
+        g.appendChild(createSvgEl("path", { d: pathD, fill: "none", "stroke-width": "1.5" }));
+
+        for (let step = 18; step <= len - 8; step += 20) {
+          const t = step / len;
+          const lx = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * (startX + sway) + t * t * (startX - sway * 0.6);
+          const ly = startY + step;
+          drawLeafPair(g, lx, ly, ((seed + step + idx * 17) % 50) - 25, 0.68);
+        }
+      });
+
+      parent.appendChild(g);
+    }
+
+    function drawSceneryWindow(parent, x, y, w, h, seed) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      const archR = w / 2;
+      const outerPath = `
+        M ${x} ${y + h}
+        L ${x} ${y + archR}
+        A ${archR} ${archR} 0 0 1 ${x + w} ${y + archR}
+        L ${x + w} ${y + h}
+        Z
+      `;
+      g.appendChild(createSvgEl("path", { d: outerPath, "stroke-width": "2.4" }));
+
+      const innerW = w - 22;
+      const innerR = innerW / 2;
+      const innerX = x + 11;
+      const innerTop = y + 11;
+      const innerBot = y + h - 8;
+      const innerPath = `
+        M ${innerX} ${innerBot}
+        L ${innerX} ${innerTop + innerR}
+        A ${innerR} ${innerR} 0 0 1 ${innerX + innerW} ${innerTop + innerR}
+        L ${innerX + innerW} ${innerBot}
+        Z
+      `;
+
+      const clipId = `winClip-${seed}`;
+      const defs = createSvgEl("defs");
+      const clip = createSvgEl("clipPath", { id: clipId });
+      clip.appendChild(createSvgEl("path", { d: innerPath }));
+      defs.appendChild(clip);
+      g.appendChild(defs);
+
+      const scenery = createSvgEl("g", { "clip-path": `url(#${clipId})` });
+
+      scenery.appendChild(createSvgEl("circle", {
+        cx: x + w * 0.74,
+        cy: y + 66,
+        r: 18,
+        "stroke-width": "1.5"
+      }));
+      scenery.appendChild(createSvgEl("path", {
+        d: `M ${x + 36} ${y + 92} Q ${x + 44} ${y + 72}, ${x + 64} ${y + 76} Q ${x + 80} ${y + 62}, ${x + 98} ${y + 78} Q ${x + 114} ${y + 80}, ${x + 112} ${y + 94} Z`,
+        "stroke-width": "1.4"
+      }));
+
+      scenery.appendChild(createSvgEl("path", {
+        d: `M ${x} ${y + h - 75} Q ${x + w * 0.35} ${y + h - 115}, ${x + w * 0.68} ${y + h - 82} T ${x + w} ${y + h - 88} L ${x + w} ${innerBot} L ${x} ${innerBot} Z`,
+        "stroke-width": "1.5"
+      }));
+
+      scenery.appendChild(createSvgEl("path", {
+        d: `M ${x} ${y + h - 48} Q ${x + w * 0.5} ${y + h - 72}, ${x + w} ${y + h - 44} L ${x + w} ${innerBot} L ${x} ${innerBot} Z`,
+        "stroke-width": "1.6"
+      }));
+
+      const treeX = x + w * 0.25;
+      const treeBaseY = y + h - 54;
+      scenery.appendChild(createSvgEl("rect", { x: treeX - 3, y: treeBaseY - 12, width: 6, height: 12, "stroke-width": "1.4" }));
+      scenery.appendChild(createSvgEl("polygon", {
+        points: `${treeX},${treeBaseY - 56} ${treeX - 20},${treeBaseY - 28} ${treeX + 20},${treeBaseY - 28}`,
+        "stroke-width": "1.5"
+      }));
+      scenery.appendChild(createSvgEl("polygon", {
+        points: `${treeX},${treeBaseY - 40} ${treeX - 24},${treeBaseY - 11} ${treeX + 24},${treeBaseY - 11}`,
+        "stroke-width": "1.5"
+      }));
+
+      const tree2X = x + w * 0.76;
+      scenery.appendChild(createSvgEl("rect", { x: tree2X - 3, y: treeBaseY - 10, width: 6, height: 10, "stroke-width": "1.4" }));
+      scenery.appendChild(createSvgEl("circle", { cx: tree2X, cy: treeBaseY - 26, r: 18, "stroke-width": "1.5" }));
+      scenery.appendChild(createSvgEl("circle", { cx: tree2X - 12, cy: treeBaseY - 20, r: 13, "stroke-width": "1.5" }));
+      scenery.appendChild(createSvgEl("circle", { cx: tree2X + 12, cy: treeBaseY - 20, r: 13, "stroke-width": "1.5" }));
+
+      g.appendChild(scenery);
+
+      g.appendChild(createSvgEl("path", { d: innerPath, fill: "none", "stroke-width": "1.7" }));
+      const midX = x + w / 2;
+      g.appendChild(createSvgEl("line", { x1: midX, y1: innerTop, x2: midX, y2: innerBot, "stroke-width": "2" }));
+      [0.34, 0.62, 0.84].forEach((ratio) => {
+        const wy = y + h * ratio;
+        g.appendChild(createSvgEl("line", { x1: innerX, y1: wy, x2: innerX + innerW, y2: wy, "stroke-width": "1.6" }));
+      });
+
+      g.appendChild(createSvgEl("rect", { x: x - 12, y: y + h, width: w + 24, height: 14, rx: 2, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("polygon", {
+        points: `${x + 18},${y + h + 14} ${x + 34},${y + h + 14} ${x + 22},${y + h + 30}`,
+        "stroke-width": "1.5"
+      }));
+      g.appendChild(createSvgEl("polygon", {
+        points: `${x + w - 18},${y + h + 14} ${x + w - 34},${y + h + 14} ${x + w - 22},${y + h + 30}`,
+        "stroke-width": "1.5"
+      }));
+
+      for (let bx = x + 16; bx <= x + w - 16; bx += 28) {
+        g.appendChild(createSvgEl("circle", { cx: bx, cy: y + h - 5, r: 6, "stroke-width": "1.4" }));
+        g.appendChild(createSvgEl("circle", { cx: bx, cy: y + h - 5, r: 2, "stroke-width": "1.2" }));
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawDetailedBookshelf(parent, x, y, w, h, rows, seed) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      g.appendChild(createSvgEl("rect", { x: x - 8, y: y - 10, width: w + 16, height: 10, rx: 2, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("rect", { x, y, width: w, height: h, "stroke-width": "2.4" }));
+
+      const shelfH = h / rows;
+
+      for (let r = 0; r < rows; r++) {
+        const sy = y + (r + 1) * shelfH;
+        g.appendChild(createSvgEl("line", { x1: x - 4, y1: sy, x2: x + w + 4, y2: sy, "stroke-width": "2.6" }));
+
+        let curX = x + 10;
+        const limitX = x + w - 10;
+        let slot = 0;
+
+        while (curX + 12 < limitX) {
+          const mode = (r * 7 + slot * 11 + seed) % 6;
+
+          if (mode === 0 && curX + 34 < limitX) {
+            const stackW = 32;
+            const b1H = 9;
+            const b2H = 10;
+            const b3H = 8;
+            g.appendChild(createSvgEl("rect", { x: curX, y: sy - b1H, width: stackW, height: b1H, rx: 1, "stroke-width": "1.5" }));
+            g.appendChild(createSvgEl("rect", { x: curX + 2, y: sy - b1H - b2H, width: stackW - 4, height: b2H, rx: 1, "stroke-width": "1.5" }));
+            g.appendChild(createSvgEl("rect", { x: curX + 1, y: sy - b1H - b2H - b3H, width: stackW - 2, height: b3H, rx: 1, "stroke-width": "1.5" }));
+            curX += stackW + 5;
+          } else if (mode === 1 && curX + 26 < limitX) {
+            const jx = curX + 12;
+            g.appendChild(createSvgEl("path", {
+              d: `M ${jx - 8} ${sy} L ${jx - 10} ${sy - 22} Q ${jx} ${sy - 30}, ${jx + 10} ${sy - 22} L ${jx + 8} ${sy} Z`,
+              "stroke-width": "1.5"
+            }));
+            g.appendChild(createSvgEl("circle", { cx: jx, cy: sy - 34, r: 7, "stroke-width": "1.4" }));
+            g.appendChild(createSvgEl("circle", { cx: jx - 7, cy: sy - 30, r: 5, "stroke-width": "1.4" }));
+            g.appendChild(createSvgEl("circle", { cx: jx + 7, cy: sy - 30, r: 5, "stroke-width": "1.4" }));
+            curX += 26;
+          } else {
+            const bw = 11 + ((r * 3 + slot * 5 + seed) % 9);
+            if (curX + bw > limitX) break;
+            const bh = shelfH * (0.56 + ((r + slot * 2 + seed) % 4) * 0.08);
+            const by = sy - bh;
+            g.appendChild(createSvgEl("rect", { x: curX, y: by, width: bw, height: bh, rx: 1, "stroke-width": "1.5" }));
+            g.appendChild(createSvgEl("line", { x1: curX + 2, y1: by + 8, x2: curX + bw - 2, y2: by + 8, "stroke-width": "1.1" }));
+            g.appendChild(createSvgEl("line", { x1: curX + 2, y1: by + bh - 10, x2: curX + bw - 2, y2: by + bh - 10, "stroke-width": "1.1" }));
+            curX += bw + 2;
+          }
+          slot += 1;
+        }
+      }
+
+      parent.appendChild(g);
+    }
+
+    function drawPlushArmchair(parent, cx, floorY, mirror) {
+      const dir = mirror ? -1 : 1;
+      const g = createSvgEl("g", {
+        transform: `translate(${cx}, ${floorY}) scale(${dir}, 1)`,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -62 0 L -56 -22 L -46 -22 L -48 0 Z",
+        "stroke-width": "2"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M 48 0 L 44 -22 L 54 -22 L 62 0 Z",
+        "stroke-width": "2"
+      }));
+
+      g.appendChild(createSvgEl("rect", { x: -68, y: -46, width: 136, height: 24, rx: 7, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("rect", { x: -64, y: -68, width: 132, height: 23, rx: 8, "stroke-width": "2.2" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -70 -68 C -76 -115, -72 -162, -48 -172 C -24 -180, -8 -155, -8 -120 L -8 -68 Z",
+        "stroke-width": "2.4"
+      }));
+      g.appendChild(createSvgEl("path", {
+        d: "M -52 -166 C -38 -145, -36 -105, -42 -68",
+        fill: "none",
+        "stroke-width": "1.5"
+      }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M -46 -72 L -16 -72 L -12 -112 L -42 -116 Z",
+        "stroke-width": "1.8"
+      }));
+      g.appendChild(createSvgEl("line", { x1: -34, y1: -75, x2: -24, y2: -112, "stroke-width": "1.2" }));
+
+      g.appendChild(createSvgEl("rect", { x: -16, y: -96, width: 88, height: 28, rx: 14, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("circle", { cx: 58, cy: -82, r: 8, fill: "none", "stroke-width": "1.5" }));
+
+      g.appendChild(createSvgEl("path", {
+        d: "M 18 -68 C 32 -68, 42 -52, 46 -26 L 64 -26 C 60 -54, 52 -68, 38 -68 Z",
+        "stroke-width": "1.8"
+      }));
+      g.appendChild(createSvgEl("line", { x1: 50, y1: -26, x2: 50, y2: -18, "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("line", { x1: 56, y1: -26, x2: 56, y2: -18, "stroke-width": "1.4" }));
+      g.appendChild(createSvgEl("line", { x1: 62, y1: -26, x2: 62, y2: -18, "stroke-width": "1.4" }));
+
+      parent.appendChild(g);
+    }
+
+    function drawSideTableAndDetails(parent, x, floorY) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      const topY = floorY - 86;
+
+      g.appendChild(createSvgEl("rect", { x: x - 40, y: topY, width: 80, height: 11, rx: 4, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("rect", { x: x - 8, y: topY + 11, width: 16, height: 52, "stroke-width": "2" }));
+      g.appendChild(createSvgEl("circle", { cx: x, cy: topY + 28, r: 9, "stroke-width": "1.7" }));
+      g.appendChild(createSvgEl("path", {
+        d: `M ${x - 8} ${topY + 63} L ${x - 32} ${floorY} L ${x - 22} ${floorY} L ${x - 3} ${topY + 68} L ${x + 3} ${topY + 68} L ${x + 22} ${floorY} L ${x + 32} ${floorY} L ${x + 8} ${topY + 63} Z`,
+        "stroke-width": "2"
+      }));
+
+      const lx = x - 18;
+      g.appendChild(createSvgEl("ellipse", { cx: lx, cy: topY - 4, rx: 11, ry: 4, "stroke-width": "1.8" }));
+      g.appendChild(createSvgEl("line", { x1: lx, y1: topY - 8, x2: lx, y2: topY - 38, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("path", {
+        d: `M ${lx - 22} ${topY - 38} Q ${lx} ${topY - 78}, ${lx + 22} ${topY - 38} Z`,
+        "stroke-width": "2.1"
+      }));
+      [-12, -4, 4, 12].forEach((dx) => {
+        g.appendChild(createSvgEl("line", {
+          x1: lx + dx * 0.4,
+          y1: topY - 64,
+          x2: lx + dx,
+          y2: topY - 38,
+          "stroke-width": "1.2"
+        }));
+      });
+
+      const bx = x + 14;
+      const by = topY - 2;
+      g.appendChild(createSvgEl("path", {
+        d: `M ${bx - 14} ${by} Q ${bx - 6} ${by - 6}, ${bx} ${by - 2} Q ${bx + 6} ${by - 6}, ${bx + 14} ${by} L ${bx + 14} ${by - 12} Q ${bx + 6} ${by - 16}, ${bx} ${by - 12} Q ${bx - 6} ${by - 16}, ${bx - 14} ${by - 12} Z`,
+        "stroke-width": "1.6"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function drawWovenRug(parent, cx, cy, rx, ry) {
+      const g = createSvgEl("g", {
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-linejoin": "round"
+      });
+
+      for (let deg = 0; deg < 360; deg += 6) {
+        const rad = (deg * Math.PI) / 180;
+        const x1 = cx + rx * Math.cos(rad);
+        const y1 = cy + ry * Math.sin(rad);
+        const x2 = cx + (rx + 8) * Math.cos(rad);
+        const y2 = cy + (ry + 5) * Math.sin(rad);
+        g.appendChild(createSvgEl("line", { x1, y1, x2, y2, "stroke-width": "1.2" }));
+      }
+
+      g.appendChild(createSvgEl("ellipse", { cx, cy, rx, ry, "stroke-width": "2.2" }));
+      g.appendChild(createSvgEl("ellipse", { cx, cy, rx: rx * 0.86, ry: ry * 0.82, fill: "none", "stroke-width": "1.6" }));
+      g.appendChild(createSvgEl("ellipse", { cx, cy, rx: rx * 0.72, ry: ry * 0.64, fill: "none", "stroke-width": "1.3", "stroke-dasharray": "8,5" }));
+
+      g.appendChild(createSvgEl("polygon", {
+        points: `${cx},${cy - ry * 0.42} ${cx + rx * 0.24},${cy} ${cx},${cy + ry * 0.42} ${cx - rx * 0.24},${cy}`,
+        "stroke-width": "1.5"
+      }));
+
+      parent.appendChild(g);
+    }
+
+    function renderCozyNook() {
+      const current = nookVariants[designIndex % nookVariants.length];
+      const seed = designIndex + 1;
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 20,
+        y: 20,
+        width: 720,
+        height: 940,
+        rx: 8,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2.5"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 34,
+        y: 34,
+        width: 692,
+        height: 912,
+        rx: 4,
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.2"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 44 195 L 380 62 L 716 195",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "2.8",
+        "stroke-linejoin": "round"
+      }));
+      artworkSvg.appendChild(createSvgEl("path", {
+        d: "M 44 212 L 380 79 L 716 212",
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.5"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("line", { x1: 380, y1: 62, x2: 380, y2: 122, stroke: "#1f2937", "stroke-width": "2" }));
+      artworkSvg.appendChild(createSvgEl("polygon", {
+        points: "354,166 406,166 394,122 366,122",
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2"
+      }));
+      artworkSvg.appendChild(createSvgEl("line", { x1: 348, y1: 166, x2: 412, y2: 166, stroke: "#1f2937", "stroke-width": "2.2" }));
+
+      drawHangingPlant(artworkSvg, 125, 162, 78, seed);
+      drawHangingPlant(artworkSvg, 635, 162, 86, seed + 5);
+
+      const floorY = 842;
+      artworkSvg.appendChild(createSvgEl("line", { x1: 42, y1: floorY, x2: 718, y2: floorY, stroke: "#1f2937", "stroke-width": "2.6" }));
+      artworkSvg.appendChild(createSvgEl("line", { x1: 42, y1: floorY + 8, x2: 718, y2: floorY + 8, stroke: "#1f2937", "stroke-width": "1.5" }));
+
+      for (let fx = 85; fx <= 675; fx += 65) {
+        const shift = (fx - 380) * 0.14;
+        artworkSvg.appendChild(createSvgEl("line", {
+          x1: fx,
+          y1: floorY + 8,
+          x2: fx + shift,
+          y2: 938,
+          stroke: "#1f2937",
+          "stroke-width": "1.3"
+        }));
+      }
+
+      if (!current.mirror) {
+        drawSceneryWindow(artworkSvg, 78, 255, 224, 285, seed);
+        drawDetailedBookshelf(artworkSvg, 342, 245, 340, 380, 4, seed);
+        drawPlushArmchair(artworkSvg, 205, floorY, false);
+        drawSideTableAndDetails(artworkSvg, 455, floorY);
+      } else {
+        drawDetailedBookshelf(artworkSvg, 78, 245, 340, 380, 4, seed);
+        drawSceneryWindow(artworkSvg, 458, 255, 224, 285, seed);
+        drawPlushArmchair(artworkSvg, 555, floorY, true);
+        drawSideTableAndDetails(artworkSvg, 305, floorY);
+      }
+
+      drawWovenRug(artworkSvg, 380, 892, 245, 30);
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderCozyNook();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderCozyNook();
+  </script>
+</body>
+</html>

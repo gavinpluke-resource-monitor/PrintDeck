@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symmetrical Geometric Mandala Coloring Sheet | PrintDeck</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      padding: 24px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: var(--primary);
+    }
+
+    .back-link:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .toolbar label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    select,
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sheet {
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet.paper-a4.layout-portrait {
+      width: 100%;
+      max-width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+    }
+
+    .sheet.paper-a4.layout-landscape {
+      width: 100%;
+      max-width: 297mm;
+      height: 210mm;
+      padding: 8mm 10mm;
+    }
+
+    .sheet.paper-letter.layout-portrait {
+      width: 100%;
+      max-width: 8.5in;
+      height: 11in;
+      padding: 0.4in 0.45in;
+    }
+
+    .sheet.paper-letter.layout-landscape {
+      width: 100%;
+      max-width: 11in;
+      height: 8.5in;
+      padding: 0.3in 0.4in;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      flex: 0 0 auto;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coloring-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--surface);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .artwork-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+      background: var(--surface);
+    }
+
+    .sheet-footer {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    .site-footer {
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px 8px 24px;
+      }
+
+      .toolbar {
+        padding: 10px;
+        margin-bottom: 12px;
+        gap: 8px;
+      }
+
+      .toolbar-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .toolbar label {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      select,
+      button,
+      .back-link {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .sheet.paper-a4.layout-portrait,
+      .sheet.paper-a4.layout-landscape,
+      .sheet.paper-letter.layout-portrait,
+      .sheet.paper-letter.layout-landscape {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 10px;
+      }
+
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-title {
+        font-size: 18px;
+      }
+
+      .sheet-subtitle {
+        font-size: 12px;
+      }
+
+      .coloring-stage {
+        flex: 0 0 auto;
+        padding: 8px;
+        height: 440px;
+      }
+
+      .sheet-footer {
+        margin-top: 6px;
+        font-size: 8.5px;
+      }
+
+      .site-footer {
+        margin-top: 1.25rem;
+        padding: 0.75rem 0.5rem 0;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media print {
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .toolbar,
+      .site-footer {
+        display: none !important;
+      }
+
+      .sheet,
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        min-height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .coloring-stage {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
+    }
+
+    @media print {
+      body.print-portrait .sheet-header {
+        margin-bottom: 7px !important;
+        padding-bottom: 6px !important;
+      }
+      body.print-portrait .sheet-title {
+        font-size: 21px !important;
+      }
+      body.print-portrait .sheet-footer {
+        margin-top: 4px !important;
+        font-size: 8.5px !important;
+      }
+    }
+
+    @media print {
+      body.print-landscape .sheet-header {
+        margin-bottom: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      body.print-landscape .sheet-title {
+        font-size: 18px !important;
+      }
+      body.print-landscape .coloring-stage {
+        padding: 8px !important;
+      }
+      body.print-landscape .sheet-footer {
+        margin-top: 3px !important;
+        font-size: 8px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <a href="page-5.html#geometric-mandala" class="back-link">&larr; Back</a>
+      <label>
+        Paper
+        <select id="paperSelect">
+          <option value="paper-a4" selected>A4</option>
+          <option value="paper-letter">US Letter</option>
+        </select>
+      </label>
+      <label>
+        Layout
+        <select id="layoutSelect">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" class="primary" id="printBtn">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet paper-a4 layout-portrait" id="sheet">
+    <header class="sheet-header">
+      <h1 class="sheet-title">Symmetrical Geometric Mandala</h1>
+      <span class="sheet-subtitle" id="designLabel">12-Fold Symmetry &bull; Set 1</span>
+    </header>
+
+    <div class="coloring-stage" id="coloringStage">
+      <svg class="artwork-svg" id="artworkSvg" viewBox="0 0 760 980" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Symmetrical geometric mandala coloring page"></svg>
+    </div>
+
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Coloring</div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    const paperSelect = document.getElementById("paperSelect");
+    const layoutSelect = document.getElementById("layoutSelect");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const printBtn = document.getElementById("printBtn");
+    const sheet = document.getElementById("sheet");
+    const artworkSvg = document.getElementById("artworkSvg");
+    const designLabel = document.getElementById("designLabel");
+
+    const pageStyle = document.createElement("style");
+    document.head.appendChild(pageStyle);
+
+    const mandalaVariants = [
+      { label: "12-Fold Symmetry • Set 1", folds: 12, outerR: 310 },
+      { label: "16-Fold Symmetry • Set 2", folds: 16, outerR: 310 },
+      { label: "8-Fold Symmetry • Set 3", folds: 8, outerR: 310 }
+    ];
+
+    let designIndex = 0;
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, val] of Object.entries(attrs)) {
+        el.setAttribute(key, String(val));
+      }
+      return el;
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = ((angleDeg - 90) * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function renderMandala() {
+      const current = mandalaVariants[designIndex % mandalaVariants.length];
+      designLabel.textContent = current.label;
+      artworkSvg.innerHTML = "";
+
+      const cx = 380;
+      const cy = 490;
+      const folds = current.folds;
+      const step = 360 / folds;
+      const maxR = current.outerR;
+
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 20,
+        y: 20,
+        width: 720,
+        height: 940,
+        rx: 8,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "2.5"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("rect", {
+        x: 34,
+        y: 34,
+        width: 692,
+        height: 912,
+        rx: 4,
+        fill: "none",
+        stroke: "#1f2937",
+        "stroke-width": "1.2"
+      }));
+
+      const ringRadii = [
+        maxR,
+        maxR * 0.88,
+        maxR * 0.72,
+        maxR * 0.54,
+        maxR * 0.36,
+        maxR * 0.18
+      ];
+
+      ringRadii.forEach((r, idx) => {
+        artworkSvg.appendChild(createSvgEl("circle", {
+          cx,
+          cy,
+          r,
+          fill: "#ffffff",
+          stroke: "#1f2937",
+          "stroke-width": idx === 0 || idx === 2 ? "2.2" : "1.5"
+        }));
+      });
+
+      const symmetryGroup = createSvgEl("g", {
+        stroke: "#1f2937",
+        "stroke-width": "1.6",
+        "stroke-linejoin": "round",
+        fill: "#ffffff"
+      });
+
+      for (let i = 0; i < folds; i++) {
+        const a0 = i * step;
+        const aMid = a0 + step / 2;
+        const a1 = (i + 1) * step;
+
+        const pTip = polarToCartesian(cx, cy, maxR * 0.985, aMid);
+        const pBaseL = polarToCartesian(cx, cy, maxR * 0.88, a0 + step * 0.15);
+        const pBaseR = polarToCartesian(cx, cy, maxR * 0.88, a1 - step * 0.15);
+        const pBaseC = polarToCartesian(cx, cy, maxR * 0.88, aMid);
+
+        symmetryGroup.appendChild(createSvgEl("polygon", {
+          points: `${pBaseL.x},${pBaseL.y} ${pTip.x},${pTip.y} ${pBaseR.x},${pBaseR.y} ${pBaseC.x},${pBaseC.y}`
+        }));
+
+        const pArchL = polarToCartesian(cx, cy, maxR * 0.72, a0);
+        const pArchR = polarToCartesian(cx, cy, maxR * 0.72, a1);
+        const pArchPeak = polarToCartesian(cx, cy, maxR * 0.86, aMid);
+        const pArchCtrlL = polarToCartesian(cx, cy, maxR * 0.82, a0 + step * 0.25);
+        const pArchCtrlR = polarToCartesian(cx, cy, maxR * 0.82, a1 - step * 0.25);
+
+        symmetryGroup.appendChild(createSvgEl("path", {
+          d: `M ${pArchL.x} ${pArchL.y} Q ${pArchCtrlL.x} ${pArchCtrlL.y} ${pArchPeak.x} ${pArchPeak.y} Q ${pArchCtrlR.x} ${pArchCtrlR.y} ${pArchR.x} ${pArchR.y} Z`
+        }));
+
+        const dTop = polarToCartesian(cx, cy, maxR * 0.70, aMid);
+        const dLeft = polarToCartesian(cx, cy, maxR * 0.63, a0 + step * 0.12);
+        const dRight = polarToCartesian(cx, cy, maxR * 0.63, a1 - step * 0.12);
+        const dBot = polarToCartesian(cx, cy, maxR * 0.56, aMid);
+
+        symmetryGroup.appendChild(createSvgEl("polygon", {
+          points: `${dTop.x},${dTop.y} ${dRight.x},${dRight.y} ${dBot.x},${dBot.y} ${dLeft.x},${dLeft.y}`
+        }));
+
+        const sTip = polarToCartesian(cx, cy, maxR * 0.525, aMid);
+        const sL = polarToCartesian(cx, cy, maxR * 0.36, a0);
+        const sR = polarToCartesian(cx, cy, maxR * 0.36, a1);
+        const sInner = polarToCartesian(cx, cy, maxR * 0.38, aMid);
+
+        symmetryGroup.appendChild(createSvgEl("polygon", {
+          points: `${sL.x},${sL.y} ${sTip.x},${sTip.y} ${sR.x},${sR.y} ${sInner.x},${sInner.y}`
+        }));
+
+        const cOuter = polarToCartesian(cx, cy, maxR * 0.36, a0);
+        const cInner = polarToCartesian(cx, cy, maxR * 0.18, a0);
+        symmetryGroup.appendChild(createSvgEl("line", {
+          x1: cInner.x,
+          y1: cInner.y,
+          x2: cOuter.x,
+          y2: cOuter.y,
+          "stroke-width": "1.5"
+        }));
+      }
+
+      artworkSvg.appendChild(symmetryGroup);
+
+      artworkSvg.appendChild(createSvgEl("circle", {
+        cx,
+        cy,
+        r: maxR * 0.09,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.8"
+      }));
+
+      artworkSvg.appendChild(createSvgEl("circle", {
+        cx,
+        cy,
+        r: maxR * 0.035,
+        fill: "#ffffff",
+        stroke: "#1f2937",
+        "stroke-width": "1.6"
+      }));
+    }
+
+    function applySettings() {
+      const paper = paperSelect.value;
+      const layout = layoutSelect.value;
+
+      sheet.classList.remove("paper-a4", "paper-letter", "layout-portrait", "layout-landscape");
+      sheet.classList.add(paper, "layout-" + layout);
+
+      document.body.classList.remove("print-portrait", "print-landscape");
+      document.body.classList.add("print-" + layout);
+
+      const size = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+    }
+
+    shuffleBtn.addEventListener("click", () => {
+      designIndex += 1;
+      renderMandala();
+    });
+    paperSelect.addEventListener("change", applySettings);
+    layoutSelect.addEventListener("change", applySettings);
+    printBtn.addEventListener("click", () => {
+      applySettings();
+      window.print();
+    });
+
+    applySettings();
+    renderMandala();
+  </script>
+</body>
+</html>
