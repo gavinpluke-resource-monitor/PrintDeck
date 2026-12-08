@@ -418,3 +418,5 @@ h2 {
     font-size: 0.86rem;
   }
 }
+/* Hide ad slots until ads are live */
+.ad-slot { display: none; }
