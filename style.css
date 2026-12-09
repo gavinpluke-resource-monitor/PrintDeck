@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #f8f9fa;
   --surface: #ffffff;
   --text: #1f2937;
@@ -418,5 +418,5 @@ h2 {
     font-size: 0.86rem;
   }
 }
-/* Hide ad slots until ads are live */
-.ad-slot { display: none; }
+/* Reserve ad space until ads are live without layout shift */
+.ad-slot { visibility: hidden; }
