@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -108,7 +108,7 @@
       border-color: var(--primary-hover);
     }
 
-    /* ── Screen preview sheet ── */
+    /* â”€â”€ Screen preview sheet â”€â”€ */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -308,7 +308,7 @@
       color: var(--ink);
     }
 
-    /* ── Mobile ── */
+    /* â”€â”€ Mobile â”€â”€ */
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
@@ -409,7 +409,7 @@
       }
     }
 
-    /* ── Print base ── */
+    /* â”€â”€ Print base â”€â”€ */
     @media print {
       html,
       body {
@@ -516,6 +516,7 @@
       }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -525,8 +526,8 @@
       <label>
         Grid Size
         <select id="sizeSelect">
-          <option value="4" selected>4&times;4 (Numbers 1–4)</option>
-          <option value="6">6&times;6 (Numbers 1–6)</option>
+          <option value="4" selected>4&times;4 (Numbers 1â€“4)</option>
+          <option value="6">6&times;6 (Numbers 1â€“6)</option>
         </select>
       </label>
       <label>
@@ -564,7 +565,7 @@
       </div>
     </header>
 
-    <div class="rules-bar" id="rulesBar">Fill every row, column, and bold box with the numbers 1–4 without repeating any number.</div>
+    <div class="rules-bar" id="rulesBar">Fill every row, column, and bold box with the numbers 1â€“4 without repeating any number.</div>
 
     <div class="sudoku-pack" id="sudokuPack" aria-label="Four printable sudoku puzzles"></div>
 
@@ -658,8 +659,8 @@
       const n = parseInt(sizeSelect.value, 10);
       rulesBar.textContent =
         n === 4
-          ? "Fill every row, column, and bold box with the numbers 1–4 without repeating any number."
-          : "Fill every row, column, and bold box with the numbers 1–6 without repeating any number.";
+          ? "Fill every row, column, and bold box with the numbers 1â€“4 without repeating any number."
+          : "Fill every row, column, and bold box with the numbers 1â€“6 without repeating any number.";
 
       generatedPack = [
         buildPuzzleItem(n),

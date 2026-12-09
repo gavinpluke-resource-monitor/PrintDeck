@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -457,6 +457,7 @@
       }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -495,8 +496,8 @@
       <div class="kenken-board" id="kenkenBoard" role="grid" aria-label="6 by 6 KenKen arithmetic cage grid"></div>
 
       <div class="rules-strip">
-        <span><strong>Rows &amp; Columns:</strong> Use digits 1–6 once in every row and column.</span>
-        <span><strong>Cages:</strong> Match the target number using +, −, ×, or ÷.</span>
+        <span><strong>Rows &amp; Columns:</strong> Use digits 1â€“6 once in every row and column.</span>
+        <span><strong>Cages:</strong> Match the target number using +, âˆ’, Ã—, or Ã·.</span>
       </div>
     </div>
 
@@ -510,7 +511,7 @@
   <script>
     const puzzles = [
       {
-        label: "6x6 Cage Grid • Set 1",
+        label: "6x6 Cage Grid â€¢ Set 1",
         cageMap: [
           [0, 0, 1, 1, 2, 3],
           [0, 4, 1, 5, 2, 3],
@@ -521,27 +522,27 @@
         ],
         clues: {
           0: "11+",
-          1: "2÷",
+          1: "2Ã·",
           2: "9+",
           3: "7+",
-          4: "3−",
-          5: "12×",
-          6: "5−",
+          4: "3âˆ’",
+          5: "12Ã—",
+          6: "5âˆ’",
           7: "8+",
-          8: "4−",
-          9: "2÷",
+          8: "4âˆ’",
+          9: "2Ã·",
           10: "11+",
-          11: "2−",
+          11: "2âˆ’",
           12: "6+",
           13: "10+",
-          14: "3−",
+          14: "3âˆ’",
           15: "5+",
           16: "6",
           17: "4"
         }
       },
       {
-        label: "6x6 Cage Grid • Set 2",
+        label: "6x6 Cage Grid â€¢ Set 2",
         cageMap: [
           [0, 1, 1, 2, 2, 3],
           [0, 4, 5, 5, 6, 3],
@@ -552,21 +553,21 @@
         ],
         clues: {
           0: "7+",
-          1: "12×",
-          2: "3−",
+          1: "12Ã—",
+          2: "3âˆ’",
           3: "9+",
-          4: "2÷",
+          4: "2Ã·",
           5: "8+",
           6: "11+",
-          7: "4−",
+          7: "4âˆ’",
           8: "6+",
-          9: "2−",
+          9: "2âˆ’",
           10: "10+",
           11: "5+",
-          12: "3÷",
+          12: "3Ã·",
           13: "8+",
           14: "7+",
-          15: "2−",
+          15: "2âˆ’",
           16: "9+",
           17: "5",
           18: "3"

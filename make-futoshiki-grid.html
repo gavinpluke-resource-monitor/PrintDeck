@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -340,6 +340,7 @@
       }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -373,7 +374,7 @@
       </div>
 
       <div class="rules-strip">
-        <span><strong>Digits 1–6:</strong> Every row and column contains each digit from 1 to 6 once.</span>
+        <span><strong>Digits 1â€“6:</strong> Every row and column contains each digit from 1 to 6 once.</span>
         <span><strong>Inequalities:</strong> Signs (&lt;, &gt;, &#9650;, &#9660;) show which cell is smaller or larger.</span>
       </div>
     </div>
@@ -384,7 +385,7 @@
   <script>
     const futoshikiSets = [
       {
-        label: "6x6 Inequality Grid • Set 1",
+        label: "6x6 Inequality Grid â€¢ Set 1",
         givens: [
           [0, 0, 0, 0, 0, 6],
           [0, 0, 0, 0, 0, 0],
@@ -410,7 +411,7 @@
         ]
       },
       {
-        label: "6x6 Inequality Grid • Set 2",
+        label: "6x6 Inequality Grid â€¢ Set 2",
         givens: [
           [0, 0, 4, 0, 0, 0],
           [0, 0, 0, 0, 1, 0],
@@ -436,7 +437,7 @@
         ]
       },
       {
-        label: "6x6 Inequality Grid • Set 3",
+        label: "6x6 Inequality Grid â€¢ Set 3",
         givens: [
           [5, 0, 0, 0, 0, 0],
           [0, 0, 0, 2, 0, 0],
@@ -474,8 +475,8 @@
     let setIndex = 0;
 
     function formatVSign(code) {
-      if (code === "^") return "▲";
-      if (code === "v") return "▼";
+      if (code === "^") return "â–²";
+      if (code === "v") return "â–¼";
       return "";
     }
 

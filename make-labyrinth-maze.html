@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -458,6 +458,7 @@
       }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -499,7 +500,7 @@
 
       <div class="rules-strip">
         <span><strong>Objective:</strong> Trace a continuous path from <strong>IN</strong> to <strong>OUT</strong>.</span>
-        <span><strong>Dead Ends:</strong> False branches loop back into dead ends—plan ahead before committing.</span>
+        <span><strong>Dead Ends:</strong> False branches loop back into dead endsâ€”plan ahead before committing.</span>
       </div>
     </div>
 
@@ -584,7 +585,7 @@
 
     function renderMaze() {
       const setNum = mazeIndex + 1;
-      mazeLabel.textContent = `29x29 Maze • Set ${setNum}`;
+      mazeLabel.textContent = `29x29 Maze â€¢ Set ${setNum}`;
 
       const { grid, startR, startC, endR, endC } = generateMaze(setNum * 4099);
       mazeBoard.innerHTML = "";

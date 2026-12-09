@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -437,6 +437,7 @@
       }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
 
@@ -484,8 +485,8 @@
       <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="9 by 9 Sudoku puzzle grid"></div>
 
       <div class="rules-strip">
-        <span><strong>Rows &amp; Columns:</strong> Digits 1–9 once per row and column.</span>
-        <span><strong>3x3 Boxes:</strong> Digits 1–9 once per 3x3 block.</span>
+        <span><strong>Rows &amp; Columns:</strong> Digits 1â€“9 once per row and column.</span>
+        <span><strong>3x3 Boxes:</strong> Digits 1â€“9 once per 3x3 block.</span>
       </div>
     </div>
 
@@ -577,7 +578,7 @@
         }
       }
 
-      levelLabel.textContent = `9x9 Logic Grid • ${level === "hard" ? "Hard" : "Medium"}`;
+      levelLabel.textContent = `9x9 Logic Grid â€¢ ${level === "hard" ? "Hard" : "Medium"}`;
     }
 
     function applySettings() {
