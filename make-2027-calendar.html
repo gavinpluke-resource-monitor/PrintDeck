@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -105,7 +105,19 @@
       border-color: var(--primary-hover);
     }
 
-    /* â”€â”€ Screen preview sheet â”€â”€ */
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ── Screen preview sheet ── */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -274,11 +286,17 @@
 
     .site-footer a:hover { color: var(--ink); }
 
-    /* â”€â”€ Mobile â”€â”€ */
+    /* ── Mobile ── */
     @media (max-width: 640px) {
       body { padding: 14px 10px 32px; }
 
-      .toolbar { padding: 12px; }
+      .toolbar { padding: 12px; margin-bottom: 10px; }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
 
       .sheet.paper-a4.layout-portrait,
       .sheet.paper-a4.layout-landscape,
@@ -303,7 +321,7 @@
       }
     }
 
-    /* â”€â”€ Print base â”€â”€ */
+    /* ── Print base ── */
     @media print {
       html, body {
         margin: 0 !important;
@@ -314,6 +332,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -416,6 +435,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this 2027 one-page calendar">
+    <p>View all twelve months of 2027 at a glance on a single sheet with shaded weekends and a Key Dates &amp; Notes box at the bottom. Choose A4 or US Letter in portrait or landscape layout and print.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <div class="sheet-header">
       <h1>2027 Calendar</h1>
@@ -434,7 +457,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>

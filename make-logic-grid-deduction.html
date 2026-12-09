@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -370,7 +382,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -389,6 +401,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -462,6 +480,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -551,6 +570,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this logic grid deduction puzzle">
+    <p>Match four people across two categories using the numbered clues and one-to-one deduction matrix, marking X for false pairs and O or checkmarks for matches before recording Final Matches. Click New Grid to switch between two cases, and choose A4 or US Letter in portrait or landscape layout above before printing.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Logic Grid Deduction</h1>
@@ -586,13 +609,13 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const cases = [
       {
-        label: "Deduction Matrix â€¢ Case 1",
+        label: "Deduction Matrix • Case 1",
         people: ["Nora", "Tariq", "Mina", "Owen"],
         catAName: "Drink",
         catA: ["Tea", "Coffee", "Juice", "Water"],
@@ -606,7 +629,7 @@
         ]
       },
       {
-        label: "Deduction Matrix â€¢ Case 2",
+        label: "Deduction Matrix • Case 2",
         people: ["Liam", "Sora", "Devon", "Priya"],
         catAName: "City",
         catA: ["Oslo", "Lima", "Kyoto", "Cairo"],

@@ -34,7 +34,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -110,7 +110,19 @@
       border-color: var(--primary-hover);
     }
 
-    /* â”€â”€ Screen preview sheet â”€â”€ */
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ── Screen preview sheet ── */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -329,7 +341,7 @@
       color: var(--ink);
     }
 
-    /* â”€â”€ Mobile â”€â”€ */
+    /* ── Mobile ── */
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
@@ -337,7 +349,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -356,6 +368,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -427,7 +445,7 @@
       }
     }
 
-    /* â”€â”€ Print base â”€â”€ */
+    /* ── Print base ── */
     @media print {
       html,
       body {
@@ -439,6 +457,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -575,6 +594,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this sight words practice sheet">
+    <p>Practice reading, tracing, and writing 10 sight words across guided handwriting lanes in Starter Set, Everyday Verbs, or custom/blank lines, followed by a sentence writing box plus name and date lines. Choose A4 or US Letter in portrait or landscape orientation above before printing.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Sight Words</h1>
@@ -596,7 +619,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>

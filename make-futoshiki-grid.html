@@ -30,7 +30,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -104,6 +104,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -236,28 +248,30 @@
     }
 
     .site-footer {
-  max-width: 960px;
-  margin: 2rem auto 0;
-  text-align: center;
-  padding: 1.5rem 1rem 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+      max-width: 960px;
+      margin: 2rem auto 0;
+      text-align: center;
+      padding: 1.5rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-.site-footer p {
-  margin: 0;
-}
+    .site-footer p {
+      margin: 0;
+    }
 
-.site-footer a,
-.site-footer a:visited {
-  color: #4b5563;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
+    .site-footer a,
+    .site-footer a:visited {
+      color: #4b5563;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
 
-.site-footer a:hover {
-  color: var(--ink);
-} {
+    .site-footer a:hover {
+      color: var(--ink);
+    }
+
+    .sheet-footer {
       margin-top: 6px;
       text-align: right;
       font-size: 11px;
@@ -266,38 +280,45 @@
     }
 
     @media (max-width: 640px) {
-  body {
-    padding: 14px 10px 32px;
-  }
+      body {
+        padding: 14px 10px 32px;
+      }
 
-  .toolbar {
-    padding: 12px;
-  }
+      .toolbar {
+        padding: 12px;
+        margin-bottom: 10px;
+      }
 
-  .sheet.paper-a4,
-  .sheet.paper-letter {
-    max-width: 100%;
-    min-height: 0;
-    padding: 12px;
-  }
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
 
-  .sheet-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
+      .sheet.paper-a4,
+      .sheet.paper-letter {
+        max-width: 100%;
+        min-height: 0;
+        padding: 12px;
+      }
 
-  .sheet-title {
-    font-size: 22px;
-  }
+      .sheet-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
 
-  .sheet-footer {
-    font-size: 9px;
-    white-space: nowrap;
-  }
-}
+      .sheet-title {
+        font-size: 22px;
+      }
 
-@media print {
+      .sheet-footer {
+        font-size: 9px;
+        white-space: nowrap;
+      }
+    }
+
+    @media print {
       html,
       body {
         margin: 0 !important;
@@ -307,7 +328,9 @@
         height: 100%;
       }
 
-      .toolbar {
+      .toolbar,
+      .sheet-guide,
+      .site-footer {
         display: none !important;
       }
 
@@ -362,6 +385,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this Futoshiki puzzle sheet">
+    <p>Solve a 6&times;6 Futoshiki logic puzzle by placing digits 1&ndash;6 once per row and column while satisfying all horizontal and vertical inequality signs. Click New Grid to cycle through three presets, choose A4 or US Letter, and use Print for a clean sheet.</p>
+  </section>
+
   <main class="sheet paper-a4" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Futoshiki</h1>
@@ -374,18 +401,22 @@
       </div>
 
       <div class="rules-strip">
-        <span><strong>Digits 1â€“6:</strong> Every row and column contains each digit from 1 to 6 once.</span>
+        <span><strong>Digits 1&ndash;6:</strong> Every row and column contains each digit from 1 to 6 once.</span>
         <span><strong>Inequalities:</strong> Signs (&lt;, &gt;, &#9650;, &#9660;) show which cell is smaller or larger.</span>
       </div>
     </div>
 
-    <footer class="sheet-footer">PrintDeck &bull; Created by Gavin Pluke &bull; Free Printable Adult Puzzles</footer>
+    <div class="sheet-footer">PrintDeck &bull; Free Printable Adult Puzzles</div>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+  </footer>
 
   <script>
     const futoshikiSets = [
       {
-        label: "6x6 Inequality Grid â€¢ Set 1",
+        label: "6x6 Inequality Grid \u2022 Set 1",
         givens: [
           [0, 0, 0, 0, 0, 6],
           [0, 0, 0, 0, 0, 0],
@@ -411,7 +442,7 @@
         ]
       },
       {
-        label: "6x6 Inequality Grid â€¢ Set 2",
+        label: "6x6 Inequality Grid \u2022 Set 2",
         givens: [
           [0, 0, 4, 0, 0, 0],
           [0, 0, 0, 0, 1, 0],
@@ -437,7 +468,7 @@
         ]
       },
       {
-        label: "6x6 Inequality Grid â€¢ Set 3",
+        label: "6x6 Inequality Grid \u2022 Set 3",
         givens: [
           [5, 0, 0, 0, 0, 0],
           [0, 0, 0, 2, 0, 0],
@@ -475,8 +506,8 @@
     let setIndex = 0;
 
     function formatVSign(code) {
-      if (code === "^") return "â–²";
-      if (code === "v") return "â–¼";
+      if (code === "^") return "\u25b2";
+      if (code === "v") return "\u25bc";
       return "";
     }
 
@@ -537,8 +568,5 @@
     updatePaper();
     renderFutoshiki();
   </script>
-<footer class="site-footer">
-  <p>Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
-</footer>
 </body>
 </html>

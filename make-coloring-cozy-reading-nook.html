@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -236,7 +248,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -255,6 +267,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -313,6 +331,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -402,6 +421,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this cozy reading nook and cottage scene coloring sheet">
+    <p>Color a bordered cottage reading nook with pitched beams, a pendant lamp, hanging vine plants, an arched scenery window overlooking mountains and trees, a multi-shelf bookcase filled with books, stacked volumes, and potted plants, a plush armchair with throw pillow, a side table with lamp and open book, planked flooring, and a fringed woven rug. Click New Grid to cycle room variations, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Cozy Reading Nook &amp; Cottage Scene</h1>
@@ -416,7 +439,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -432,9 +455,9 @@
     document.head.appendChild(pageStyle);
 
     const nookVariants = [
-      { label: "Cottage Study â€¢ Set 1", mirror: false },
-      { label: "Sunlit Library â€¢ Set 2", mirror: true },
-      { label: "Evening Alcove â€¢ Set 3", mirror: false }
+      { label: "Cottage Study \u2022 Set 1", mirror: false },
+      { label: "Sunlit Library \u2022 Set 2", mirror: true },
+      { label: "Evening Alcove \u2022 Set 3", mirror: false }
     ];
 
     let designIndex = 0;

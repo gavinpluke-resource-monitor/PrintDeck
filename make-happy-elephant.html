@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -108,7 +108,18 @@
       border-color: var(--primary-hover);
     }
 
-    /* â”€â”€ Screen preview sheet â”€â”€ */
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -242,7 +253,6 @@
       color: var(--ink);
     }
 
-    /* â”€â”€ Mobile â”€â”€ */
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
@@ -250,7 +260,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -269,6 +279,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -328,7 +344,6 @@
       }
     }
 
-    /* â”€â”€ Print base â”€â”€ */
     @media print {
       html,
       body {
@@ -340,6 +355,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -369,7 +385,6 @@
       }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -384,7 +399,6 @@
       }
     }
 
-    /* Landscape print styles */
     @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
@@ -433,6 +447,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this happy elephant coloring page">
+    <p>Color a happy elephant with a curled trunk alongside a little bird, a cloud, grass tufts, and stones, complete with Name and Date lines at the top. Select A4 or US Letter in portrait or landscape layout above before printing.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Happy Elephant</h1>
@@ -444,7 +462,6 @@
 
     <div class="coloring-stage" id="coloringStage">
       <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Happy elephant coloring page">
-        <!-- Little Bird & Clouds -->
         <path d="M96 146 C112 128 144 128 162 146 C144 162 112 162 96 146 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
         <polygon points="162,146 184,134 180,146 184,158"
@@ -456,13 +473,11 @@
         <path d="M448 118 C432 118 422 128 424 142 C412 145 404 154 406 166 C408 178 418 184 432 184 L548 184 C562 184 572 174 572 162 C572 150 562 140 550 139 C546 124 532 114 514 118 C504 104 484 102 470 112 C462 116 454 118 448 118 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
 
-        <!-- Elephant Tail -->
         <path d="M454 446 C504 442 534 468 532 512"
               fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" />
         <path d="M532 512 L520 532 M532 512 L534 536 M532 512 L546 530"
               stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
 
-        <!-- Back Legs -->
         <path d="M236 520 L236 624 L286 624 L288 538"
               fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
         <line x1="250" y1="610" x2="250" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
@@ -473,7 +488,6 @@
         <line x1="412" y1="610" x2="412" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
         <line x1="430" y1="610" x2="430" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
 
-        <!-- Elephant Body -->
         <path d="M224 356
                  C268 332 388 332 436 364
                  C468 386 474 448 452 516
@@ -481,7 +495,6 @@
                  C198 468 200 388 224 356 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
 
-        <!-- Front Legs -->
         <path d="M214 504 L214 624 L266 624 L268 516"
               fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
         <line x1="228" y1="610" x2="228" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
@@ -492,7 +505,6 @@
         <line x1="380" y1="610" x2="380" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
         <line x1="398" y1="610" x2="398" y2="624" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
 
-        <!-- Large Ear -->
         <path d="M258 242
                  C298 226 338 258 338 318
                  C338 378 296 414 256 398
@@ -503,7 +515,6 @@
                  C314 354 290 376 266 366"
               fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round" />
 
-        <!-- Elephant Head & Curled Trunk -->
         <path d="M168 232
                  C194 202 248 202 276 238
                  C296 264 294 318 268 344
@@ -516,13 +527,11 @@
                  C152 292 146 258 168 232 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
 
-        <!-- Eye & Friendly Smile -->
         <circle cx="204" cy="272" r="8" fill="#1f2937" />
         <circle cx="202" cy="270" r="2.5" fill="#ffffff" />
         <path d="M182 308 Q198 322 214 310"
               fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
 
-        <!-- Ground Line, Grass & Stones -->
         <line x1="28" y1="624" x2="612" y2="624" stroke="#1f2937" stroke-width="5" stroke-linecap="round" />
         <path d="M98 624 L88 604 M98 624 L100 600 M98 624 L110 606" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
         <path d="M518 624 L508 604 M518 624 L520 600 M518 624 L530 606" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
@@ -536,7 +545,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>

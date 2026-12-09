@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -347,7 +359,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -366,6 +378,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -445,6 +463,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -546,6 +565,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this daily crossword puzzle sheet">
+    <p>Solve a 13&times;13 crossword puzzle with numbered entry cells, black squares, and separate Across and Down clue lists across 31 daily editions. Pick a day or click New Grid, select A4 or US Letter in portrait or landscape layout, and use Print for a clean sheet.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Daily Crossword</h1>
@@ -581,7 +604,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -821,7 +844,7 @@
       const dayNumber = idx + 1;
       const cluePack = clueSets[idx % clueSets.length];
       return {
-        label: `13x13 Word Grid â€¢ Day ${dayNumber} of 31`,
+        label: `13x13 Word Grid \u2022 Day ${dayNumber} of 31`,
         gridRows: gridPatterns[idx % gridPatterns.length],
         across: cluePack.across,
         down: cluePack.down

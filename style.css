@@ -219,6 +219,12 @@ h2 {
   margin-bottom: 1.5rem;
 }
 
+.sheet-writeup {
+  color: var(--text);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
 .preview-box {
   background: #f1f5f9;
   padding: 1.25rem;
@@ -418,5 +424,6 @@ h2 {
     font-size: 0.86rem;
   }
 }
-/* Reserve ad space until ads are live without layout shift */
-.ad-slot { visibility: hidden; }
+
+/* Hide empty ad placeholders until ads are active */
+.ad-slot { display: none; }

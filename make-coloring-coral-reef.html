@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -236,7 +248,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -255,6 +267,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -313,6 +331,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -402,6 +421,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this coral reef and ocean life coloring sheet">
+    <p>Color an ornamental bordered coral reef scene featuring surface waves, light rays, rising bubbles, a patterned sea turtle, angelfish, staghorn and table-plate corals, swaying kelp ribbons, a sandy reef floor, and a ribbed giant scallop. Click New Grid to cycle reef variations, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Coral Reef &amp; Ocean Life</h1>
@@ -416,7 +439,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -432,9 +455,9 @@
     document.head.appendChild(pageStyle);
 
     const reefVariants = [
-      { label: "Reef Sanctuary â€¢ Set 1", turtleX: 385, turtleY: 315, turtleDir: 1, archSide: "both" },
-      { label: "Drift Current â€¢ Set 2", turtleX: 365, turtleY: 295, turtleDir: -1, archSide: "left" },
-      { label: "Kelp & Coral Grotto â€¢ Set 3", turtleX: 400, turtleY: 325, turtleDir: 1, archSide: "right" }
+      { label: "Reef Sanctuary \u2022 Set 1", turtleX: 385, turtleY: 315, turtleDir: 1, archSide: "both" },
+      { label: "Drift Current \u2022 Set 2", turtleX: 365, turtleY: 295, turtleDir: -1, archSide: "left" },
+      { label: "Kelp & Coral Grotto \u2022 Set 3", turtleX: 400, turtleY: 325, turtleDir: 1, archSide: "right" }
     ];
 
     let designIndex = 0;

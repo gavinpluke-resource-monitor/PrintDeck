@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -423,7 +435,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -442,6 +454,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -517,6 +535,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -616,6 +635,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this Battleship Grid puzzle">
+    <p>Locate the hidden fleet in the 10x10 sea grid using the row and column ship counts, given water and ship clues, and the fleet roster diagrams without letting ships touch even diagonally. Click New Grid to cycle puzzles, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Battleship Grid</h1>
@@ -643,7 +666,7 @@
 
       <div class="rules-strip">
         <span><strong>Fleet Placement:</strong> Place every ship horizontally or vertically inside the 10&times;10 sea.</span>
-        <span><strong>No Contact:</strong> At least one water square separates any two shipsâ€”even corner-to-corner.</span>
+        <span><strong>No Contact:</strong> At least one water square separates any two ships&mdash;even corner-to-corner.</span>
       </div>
     </div>
 
@@ -651,13 +674,13 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const battleshipSets = [
       {
-        label: "10x10 Fleet Grid â€¢ Set 1",
+        label: "10x10 Fleet Grid \u2022 Set 1",
         colCounts: [3, 1, 3, 1, 2, 4, 0, 2, 1, 2],
         rowCounts: [2, 1, 2, 3, 1, 3, 1, 2, 2, 1],
         clues: [
@@ -680,7 +703,7 @@
         ]
       },
       {
-        label: "10x10 Fleet Grid â€¢ Set 2",
+        label: "10x10 Fleet Grid \u2022 Set 2",
         colCounts: [2, 2, 1, 3, 1, 2, 3, 1, 3, 1],
         rowCounts: [1, 3, 1, 2, 2, 1, 3, 1, 2, 3],
         clues: [
@@ -703,7 +726,7 @@
         ]
       },
       {
-        label: "10x10 Fleet Grid â€¢ Set 3",
+        label: "10x10 Fleet Grid \u2022 Set 3",
         colCounts: [1, 3, 2, 1, 3, 1, 2, 3, 1, 2],
         rowCounts: [3, 1, 2, 2, 1, 3, 1, 2, 3, 1],
         clues: [
@@ -773,7 +796,7 @@
             cell.textContent = "~";
           } else if (code === "S") {
             cell.className = "b-cell ship-clue";
-            cell.textContent = "â– ";
+            cell.textContent = "\u25a0";
           } else {
             cell.className = "b-cell";
           }
@@ -789,7 +812,7 @@
 
         const label = document.createElement("div");
         label.className = "fleet-label";
-        label.textContent = `${ship.name} (${ship.count}Ã—${ship.len})`;
+        label.textContent = `${ship.name} (${ship.count}\u00d7${ship.len})`;
 
         const diagrams = document.createElement("div");
         diagrams.className = "ship-diagrams";

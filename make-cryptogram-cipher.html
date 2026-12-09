@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -380,7 +392,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -399,6 +411,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -481,6 +499,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -576,6 +595,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this cryptogram cipher puzzle sheet">
+    <p>Decode a substitution-cipher quote using the topic clue, write-in letter lines above each encoded character, and an A&ndash;Z Cipher Key Tracker grid where no letter maps to itself. Click New Grid to cycle through four cipher sets, choose A4 or US Letter in portrait or landscape layout, and use Print for a clean sheet.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Cryptogram Cipher</h1>
@@ -586,13 +609,13 @@
       <section class="cipher-box" aria-label="Encoded cryptogram message">
         <div class="cipher-meta">
           <h2>Encoded Passage</h2>
-          <span class="cipher-hint" id="cipherHint">Clue: â€”</span>
+          <span class="cipher-hint" id="cipherHint">Clue: &mdash;</span>
         </div>
         <div class="cipher-lines" id="cipherLines"></div>
       </section>
 
       <section class="key-panel" aria-label="Cipher alphabet tracker">
-        <h2>Cipher Key Tracker (Aâ€“Z)</h2>
+        <h2>Cipher Key Tracker (A&ndash;Z)</h2>
         <div class="alphabet-grid" id="alphabetGrid"></div>
       </section>
 
@@ -606,28 +629,28 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const cipherBank = [
       {
-        label: "Substitution Quote â€¢ Set 1",
+        label: "Substitution Quote \u2022 Set 1",
         hint: "Clue: Precision & Craft",
         plaintext: "SMALL DETAILS REVEAL WHETHER A SYSTEM WAS BUILT WITH CARE OR HASTE."
       },
       {
-        label: "Substitution Quote â€¢ Set 2",
+        label: "Substitution Quote \u2022 Set 2",
         hint: "Clue: Investigation & Evidence",
         plaintext: "THE QUIETEST LOGS OFTEN HOLD THE CLEAREST RECORD OF WHAT HAPPENED."
       },
       {
-        label: "Substitution Quote â€¢ Set 3",
+        label: "Substitution Quote \u2022 Set 3",
         hint: "Clue: Strategy & Patience",
         plaintext: "GOOD JUDGMENT COMES FROM EXPERIENCE AND EXPERIENCE FROM POOR DECISIONS."
       },
       {
-        label: "Substitution Quote â€¢ Set 4",
+        label: "Substitution Quote \u2022 Set 4",
         hint: "Clue: Sea & Navigation",
         plaintext: "A STEADY HAND ON THE HELM MATTERS MOST WHEN THE HORIZON DISAPPEARS."
       }

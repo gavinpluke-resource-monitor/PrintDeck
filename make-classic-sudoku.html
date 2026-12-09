@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -279,7 +291,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -298,6 +310,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -373,6 +391,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -475,6 +494,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this classic Sudoku puzzle">
+    <p>Fill the 9x9 grid divided into 3x3 boxes so that the digits 1 to 9 appear once in every row, column, and 3x3 block. Choose Medium or Hard clue density, click New Grid for a fresh puzzle, select A4 or US Letter in portrait or landscape layout, and print.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Classic Sudoku</h1>
@@ -485,8 +508,8 @@
       <div class="sudoku-board" id="sudokuBoard" role="grid" aria-label="9 by 9 Sudoku puzzle grid"></div>
 
       <div class="rules-strip">
-        <span><strong>Rows &amp; Columns:</strong> Digits 1â€“9 once per row and column.</span>
-        <span><strong>3x3 Boxes:</strong> Digits 1â€“9 once per 3x3 block.</span>
+        <span><strong>Rows &amp; Columns:</strong> Digits 1&ndash;9 once per row and column.</span>
+        <span><strong>3x3 Boxes:</strong> Digits 1&ndash;9 once per 3x3 block.</span>
       </div>
     </div>
 
@@ -494,7 +517,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -578,7 +601,7 @@
         }
       }
 
-      levelLabel.textContent = `9x9 Logic Grid â€¢ ${level === "hard" ? "Hard" : "Medium"}`;
+      levelLabel.textContent = `9x9 Logic Grid \u2022 ${level === "hard" ? "Hard" : "Medium"}`;
     }
 
     function applySettings() {

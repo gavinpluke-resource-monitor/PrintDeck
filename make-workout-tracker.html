@@ -33,7 +33,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -109,7 +109,19 @@
       border-color: var(--primary-hover);
     }
 
-    /* â”€â”€ Screen preview sheet â”€â”€ */
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* ── Screen preview sheet ── */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -368,7 +380,7 @@
       color: var(--ink);
     }
 
-    /* â”€â”€ Mobile â”€â”€ */
+    /* ── Mobile ── */
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
@@ -376,7 +388,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -395,6 +407,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -466,7 +484,7 @@
       }
     }
 
-    /* â”€â”€ Print base â”€â”€ */
+    /* ── Print base ── */
     @media print {
       html,
       body {
@@ -478,6 +496,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -644,6 +663,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this tracker sheet">
+    <p>Configure exercise row counts, weight units (kg, lbs, or bodyweight/blank), paper size, and orientation above before printing. Each session sheet tracks vitals, up to five sets per exercise, rest intervals, cardio metrics, and form cues on a single page.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Workout Tracker</h1>
@@ -663,7 +686,7 @@
         <div class="stat-line"></div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Energy (1â€“10)</div>
+        <div class="stat-label">Energy (1–10)</div>
         <div class="stat-line"></div>
       </div>
       <div class="stat-card">
@@ -711,7 +734,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -729,7 +752,7 @@
       const unit = unitSelect.value;
       unitLabel.textContent = unit === "bw" ? "wt" : unit;
 
-      const cellHint = unit === "bw" ? "reps" : `Ã— ${unit}`;
+      const cellHint = unit === "bw" ? "reps" : `× ${unit}`;
       workoutBody.innerHTML = "";
 
       for (let i = 0; i < count; i++) {

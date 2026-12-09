@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -297,7 +309,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -316,6 +328,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -393,6 +411,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -486,6 +505,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this KenKen logic grid puzzle">
+    <p>Fill each row and column of the 6&times;6 grid with digits 1&ndash;6 without repeats while matching each cage&rsquo;s target value using +, &minus;, &times;, or &divide;. Click New Grid to switch between two cage sets, and choose A4 or US Letter in portrait or landscape layout above before printing.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">KenKen Logic Grid</h1>
@@ -496,8 +519,8 @@
       <div class="kenken-board" id="kenkenBoard" role="grid" aria-label="6 by 6 KenKen arithmetic cage grid"></div>
 
       <div class="rules-strip">
-        <span><strong>Rows &amp; Columns:</strong> Use digits 1â€“6 once in every row and column.</span>
-        <span><strong>Cages:</strong> Match the target number using +, âˆ’, Ã—, or Ã·.</span>
+        <span><strong>Rows &amp; Columns:</strong> Use digits 1&ndash;6 once in every row and column.</span>
+        <span><strong>Cages:</strong> Match the target number using +, &minus;, &times;, or &divide;.</span>
       </div>
     </div>
 
@@ -505,13 +528,13 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const puzzles = [
       {
-        label: "6x6 Cage Grid â€¢ Set 1",
+        label: "6x6 Cage Grid \u2022 Set 1",
         cageMap: [
           [0, 0, 1, 1, 2, 3],
           [0, 4, 1, 5, 2, 3],
@@ -522,27 +545,27 @@
         ],
         clues: {
           0: "11+",
-          1: "2Ã·",
+          1: "2\u00f7",
           2: "9+",
           3: "7+",
-          4: "3âˆ’",
-          5: "12Ã—",
-          6: "5âˆ’",
+          4: "3\u2212",
+          5: "12\u00d7",
+          6: "5\u2212",
           7: "8+",
-          8: "4âˆ’",
-          9: "2Ã·",
+          8: "4\u2212",
+          9: "2\u00f7",
           10: "11+",
-          11: "2âˆ’",
+          11: "2\u2212",
           12: "6+",
           13: "10+",
-          14: "3âˆ’",
+          14: "3\u2212",
           15: "5+",
           16: "6",
           17: "4"
         }
       },
       {
-        label: "6x6 Cage Grid â€¢ Set 2",
+        label: "6x6 Cage Grid \u2022 Set 2",
         cageMap: [
           [0, 1, 1, 2, 2, 3],
           [0, 4, 5, 5, 6, 3],
@@ -553,21 +576,21 @@
         ],
         clues: {
           0: "7+",
-          1: "12Ã—",
-          2: "3âˆ’",
+          1: "12\u00d7",
+          2: "3\u2212",
           3: "9+",
-          4: "2Ã·",
+          4: "2\u00f7",
           5: "8+",
           6: "11+",
-          7: "4âˆ’",
+          7: "4\u2212",
           8: "6+",
-          9: "2âˆ’",
+          9: "2\u2212",
           10: "10+",
           11: "5+",
-          12: "3Ã·",
+          12: "3\u00f7",
           13: "8+",
           14: "7+",
-          15: "2âˆ’",
+          15: "2\u2212",
           16: "9+",
           17: "5",
           18: "3"

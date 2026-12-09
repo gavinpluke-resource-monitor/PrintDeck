@@ -32,7 +32,7 @@
 
     .toolbar {
       max-width: 960px;
-      margin: 0 auto 20px;
+      margin: 0 auto 14px;
       padding: 14px 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -106,6 +106,18 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .sheet-guide {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink);
     }
 
     .sheet {
@@ -380,7 +392,7 @@
 
       .toolbar {
         padding: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         gap: 8px;
       }
 
@@ -399,6 +411,12 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .sheet-guide {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
       }
 
       .sheet.paper-a4.layout-portrait,
@@ -469,6 +487,7 @@
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -564,6 +583,10 @@
     </div>
   </div>
 
+  <section class="sheet-guide" aria-label="About this word ladder and anagrams puzzle">
+    <p>Work through four multi-step word ladders by changing one letter per rung from start word to end word, paired with eight letter anagrams that use every scrambled letter once. Click New Grid to switch between three puzzle sets, and choose A4 or US Letter in portrait or landscape before printing.</p>
+  </section>
+
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
       <h1 class="sheet-title">Word Ladder &amp; Anagrams</h1>
@@ -597,18 +620,18 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const puzzleSets = [
       {
-        label: "4 Ladders & 8 Anagrams â€¢ Set 1",
+        label: "4 Ladders & 8 Anagrams • Set 1",
         ladders: [
-          { title: "Ladder 1 â€¢ 4 Steps", start: "COLD", steps: 4, end: "WARM" },
-          { title: "Ladder 2 â€¢ 4 Steps", start: "HARD", steps: 4, end: "EASY" },
-          { title: "Ladder 3 â€¢ 4 Steps", start: "PORT", steps: 4, end: "SHIP" },
-          { title: "Ladder 4 â€¢ 4 Steps", start: "STONE", steps: 4, end: "GLASS" }
+          { title: "Ladder 1 • 4 Steps", start: "COLD", steps: 4, end: "WARM" },
+          { title: "Ladder 2 • 4 Steps", start: "HARD", steps: 4, end: "EASY" },
+          { title: "Ladder 3 • 4 Steps", start: "PORT", steps: 4, end: "SHIP" },
+          { title: "Ladder 4 • 4 Steps", start: "STONE", steps: 4, end: "GLASS" }
         ],
         anagrams: [
           { letters: "T A R C E", hint: "(5)" },
@@ -622,12 +645,12 @@
         ]
       },
       {
-        label: "4 Ladders & 8 Anagrams â€¢ Set 2",
+        label: "4 Ladders & 8 Anagrams • Set 2",
         ladders: [
-          { title: "Ladder 1 â€¢ 4 Steps", start: "DARK", steps: 4, end: "DAWN" },
-          { title: "Ladder 2 â€¢ 4 Steps", start: "WAVE", steps: 4, end: "TIDE" },
-          { title: "Ladder 3 â€¢ 4 Steps", start: "IRON", steps: 4, end: "GOLD" },
-          { title: "Ladder 4 â€¢ 4 Steps", start: "NORTH", steps: 4, end: "SOUTH" }
+          { title: "Ladder 1 • 4 Steps", start: "DARK", steps: 4, end: "DAWN" },
+          { title: "Ladder 2 • 4 Steps", start: "WAVE", steps: 4, end: "TIDE" },
+          { title: "Ladder 3 • 4 Steps", start: "IRON", steps: 4, end: "GOLD" },
+          { title: "Ladder 4 • 4 Steps", start: "NORTH", steps: 4, end: "SOUTH" }
         ],
         anagrams: [
           { letters: "A N C H O R", hint: "(6)" },
@@ -641,12 +664,12 @@
         ]
       },
       {
-        label: "4 Ladders & 8 Anagrams â€¢ Set 3",
+        label: "4 Ladders & 8 Anagrams • Set 3",
         ladders: [
-          { title: "Ladder 1 â€¢ 4 Steps", start: "LOST", steps: 4, end: "GAIN" },
-          { title: "Ladder 2 â€¢ 4 Steps", start: "FIRE", steps: 4, end: "ASHES" },
-          { title: "Ladder 3 â€¢ 4 Steps", start: "BOOK", steps: 4, end: "READ" },
-          { title: "Ladder 4 â€¢ 4 Steps", start: "LIGHT", steps: 4, end: "NIGHT" }
+          { title: "Ladder 1 • 4 Steps", start: "LOST", steps: 4, end: "GAIN" },
+          { title: "Ladder 2 • 4 Steps", start: "FIRE", steps: 4, end: "ASHES" },
+          { title: "Ladder 3 • 4 Steps", start: "BOOK", steps: 4, end: "READ" },
+          { title: "Ladder 4 • 4 Steps", start: "LIGHT", steps: 4, end: "NIGHT" }
         ],
         anagrams: [
           { letters: "P R I S M S", hint: "(6)" },
@@ -700,7 +723,7 @@
         for (let i = 0; i < ladder.steps; i++) {
           const arrow = document.createElement("span");
           arrow.className = "rung-arrow";
-          arrow.textContent = "â†’";
+          arrow.textContent = "→";
           arrow.setAttribute("aria-hidden", "true");
           row.appendChild(arrow);
 
@@ -711,7 +734,7 @@
 
         const endArrow = document.createElement("span");
         endArrow.className = "rung-arrow";
-        endArrow.textContent = "â†’";
+        endArrow.textContent = "→";
         endArrow.setAttribute("aria-hidden", "true");
         row.appendChild(endArrow);
 
