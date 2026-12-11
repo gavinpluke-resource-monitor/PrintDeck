@@ -347,6 +347,8 @@ h2 {
 }
 
 .ad-inline {
+  width: 100%;
+  max-width: 728px;
   min-height: 250px;
 }
 
