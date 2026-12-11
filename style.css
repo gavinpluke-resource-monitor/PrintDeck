@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #f8f9fa;
   --surface: #ffffff;
   --text: #1f2937;
@@ -424,6 +424,3 @@ h2 {
     font-size: 0.86rem;
   }
 }
-
-/* Hide empty ad placeholders until ads are active */
-.ad-slot { display: none; }
