@@ -163,46 +163,12 @@ body {
   min-width: 0;
 }
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 0.75rem;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > * {
-  flex: 1 1 100%;
-  min-width: 0;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > .ad-inline {
-  order: 1;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > p:has(> .btn-open) {
-  order: 2;
-  flex: 0 1 auto;
-  margin: 0;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > .btn-open {
-  order: 2;
-  flex: 0 1 auto;
-  margin: 0;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > .item-nav {
-  order: 2;
-  flex: 1 1 auto;
-  justify-content: flex-start;
-  margin: 0;
-}
 
-.template-main:has(.btn-open):has(.item-nav):has(.download-actions) > .download-actions {
-  order: 3;
-  flex: 1 1 100%;
-  margin: 1.5rem 0 0;
-}
 
 h1 {
   font-size: 1.75rem;
