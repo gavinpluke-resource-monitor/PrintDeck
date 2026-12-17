@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta name="google-adsense-account" content="ca-pub-3002546513226125">
@@ -122,7 +122,7 @@
       color: var(--ink);
     }
 
-    /* ── Screen preview sheet ── */
+    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -381,7 +381,7 @@
       color: var(--ink);
     }
 
-    /* ── Mobile ── */
+    /* -- Mobile -- */
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
@@ -485,7 +485,7 @@
       }
     }
 
-    /* ── Print base ── */
+    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -621,7 +621,7 @@
     }
   </style>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://www.printdeck.org/make-workout-tracker" />
+  <link rel="canonical" href="https://printdeck.org/make-workout-tracker" />
 </head>
 <body>
 
@@ -689,7 +689,7 @@
         <div class="stat-line"></div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Energy (1–10)</div>
+        <div class="stat-label">Energy (1�10)</div>
         <div class="stat-line"></div>
       </div>
       <div class="stat-card">
@@ -755,7 +755,7 @@
       const unit = unitSelect.value;
       unitLabel.textContent = unit === "bw" ? "wt" : unit;
 
-      const cellHint = unit === "bw" ? "reps" : `× ${unit}`;
+      const cellHint = unit === "bw" ? "reps" : `� ${unit}`;
       workoutBody.innerHTML = "";
 
       for (let i = 0; i < count; i++) {
