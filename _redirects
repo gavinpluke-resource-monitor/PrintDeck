@@ -1,4 +1,2 @@
-﻿/favicon.ico /favicon.svg 301
+/favicon.ico /favicon.svg 301
 /downloads/downloads/* /downloads/:splat 301
-/downloads/*.pdf
-  X-Robots-Tag: noindex
