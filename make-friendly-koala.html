@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Friendly Koala Coloring Page | PrintDeck</title>
+  <meta name="description" content="Printable Friendly Koala coloring page on a branch with leaves, editable Name and Date lines, interactive on-screen color palette, Eraser, Clear, and A4 or US Letter portrait/landscape printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-friendly-koala.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -107,6 +124,36 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .palette-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .sheet-guide {
@@ -192,9 +239,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .coloring-stage {
@@ -216,6 +271,15 @@
       max-width: 100%;
       max-height: 100%;
       display: block;
+    }
+
+    .colorable {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .colorable:hover {
+      opacity: 0.88;
     }
 
     .sheet-footer {
@@ -254,20 +318,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -280,6 +367,16 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .palette-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+
+      .swatch {
+        width: 22px;
+        height: 22px;
       }
 
       .sheet-guide {
@@ -318,7 +415,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .coloring-stage {
@@ -353,9 +450,12 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .palette-bar,
       .sheet-guide,
       .site-footer {
         display: none !important;
@@ -384,6 +484,10 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
     @media print {
@@ -398,9 +502,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -420,14 +522,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-friendly-koala" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-3.html#friendly-koala" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -444,54 +547,66 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="eraserBtn">Eraser</button>
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
+  <div class="palette-bar" role="toolbar" aria-label="Coloring palette">
+    <span>Color:</span>
+    <button type="button" class="swatch active" data-color="#9ca3af" style="background:#9ca3af" aria-label="Koala Grey"></button>
+    <button type="button" class="swatch" data-color="#86efac" style="background:#86efac" aria-label="Eucalyptus Green"></button>
+    <button type="button" class="swatch" data-color="#d6b38c" style="background:#d6b38c" aria-label="Branch Tan"></button>
+    <button type="button" class="swatch" data-color="#fda4af" style="background:#fda4af" aria-label="Blush Pink"></button>
+    <button type="button" class="swatch" data-color="#93c5fd" style="background:#93c5fd" aria-label="Sky Blue"></button>
+    <button type="button" class="swatch" data-color="#fde047" style="background:#fde047" aria-label="Sunny Yellow"></button>
+    <button type="button" class="swatch" data-color="#c4b5fd" style="background:#c4b5fd" aria-label="Lavender"></button>
+  </div>
+
   <section class="sheet-guide" aria-label="About this friendly koala coloring page">
-    <p>Color a friendly koala on a branch with leaves, grass tufts, and stones, with Name and Date lines at the top. Choose A4 or US Letter in portrait or landscape layout above before printing.</p>
+    <p>Color a friendly koala on a branch with leaves, grass tufts, and stones, with editable or write-in Name and Date lines at the top. Click any shape on screen to fill it with the active palette color, use Eraser to reset a shape, click Clear to reset coloring and header fields, and choose A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Friendly Koala</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
     <div class="coloring-stage" id="coloringStage">
       <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Friendly koala on a branch coloring page">
-        <path d="M98 148 C62 118 84 74 128 112 C142 126 122 156 98 148 Z"
+        <path class="colorable" d="M98 148 C62 118 84 74 128 112 C142 126 122 156 98 148 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
-        <path d="M132 148 C152 106 196 112 164 154 C152 168 124 162 132 148 Z"
-              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
-
-        <path d="M476 184 C512 154 556 176 518 220 C504 234 474 214 476 184 Z"
-              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
-        <path d="M482 224 C524 244 518 288 476 256 C462 244 468 216 482 224 Z"
+        <path class="colorable" d="M132 148 C152 106 196 112 164 154 C152 168 124 162 132 148 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
 
-        <circle cx="212" cy="222" r="54" fill="#ffffff" stroke="#1f2937" stroke-width="5.5" />
-        <circle cx="212" cy="222" r="30" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <path class="colorable" d="M476 184 C512 154 556 176 518 220 C504 234 474 214 476 184 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
+        <path class="colorable" d="M482 224 C524 244 518 288 476 256 C462 244 468 216 482 224 Z"
+              fill="#ffffff" stroke="#1f2937" stroke-width="4.5" stroke-linejoin="round" />
 
-        <circle cx="428" cy="222" r="54" fill="#ffffff" stroke="#1f2937" stroke-width="5.5" />
-        <circle cx="428" cy="222" r="30" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <circle class="colorable" cx="212" cy="222" r="54" fill="#ffffff" stroke="#1f2937" stroke-width="5.5" />
+        <circle class="colorable" cx="212" cy="222" r="30" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
 
-        <path d="M238 358
+        <circle class="colorable" cx="428" cy="222" r="54" fill="#ffffff" stroke="#1f2937" stroke-width="5.5" />
+        <circle class="colorable" cx="428" cy="222" r="30" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+
+        <path class="colorable" d="M238 358
                  C214 406 216 508 242 566
                  L398 566
                  C424 508 426 406 402 358
                  C366 376 274 376 238 358 Z"
               fill="#ffffff" stroke="#1f2937" stroke-width="5.5" stroke-linejoin="round" />
 
-        <ellipse cx="320" cy="472" rx="54" ry="72"
+        <ellipse class="colorable" cx="320" cy="472" rx="54" ry="72"
                  fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
 
-        <path d="M222 256
+        <path class="colorable" d="M222 256
                  C222 198 266 174 320 174
                  C374 174 418 198 418 256
                  C418 318 378 364 320 364
@@ -503,7 +618,7 @@
         <circle cx="358" cy="252" r="8" fill="#1f2937" />
         <circle cx="356" cy="250" r="2.5" fill="#ffffff" />
 
-        <ellipse cx="320" cy="288" rx="22" ry="30"
+        <ellipse class="colorable" cx="320" cy="288" rx="22" ry="30"
                  fill="#ffffff" stroke="#1f2937" stroke-width="5" />
         <path d="M298 326 Q320 344 342 326"
               fill="none" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
@@ -513,8 +628,8 @@
         <path d="M410 398 C456 414 468 454 438 478 C422 490 404 482 394 468"
               fill="none" stroke="#1f2937" stroke-width="5" stroke-linecap="round" />
 
-        <ellipse cx="268" cy="566" rx="28" ry="15" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
-        <ellipse cx="372" cy="566" rx="28" ry="15" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
+        <ellipse class="colorable" cx="268" cy="566" rx="28" ry="15" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
+        <ellipse class="colorable" cx="372" cy="566" rx="28" ry="15" fill="#ffffff" stroke="#1f2937" stroke-width="5" />
 
         <path d="M36 476 Q320 456 604 484"
               fill="none" stroke="#1f2937" stroke-width="14" stroke-linecap="round" />
@@ -524,9 +639,9 @@
         <line x1="28" y1="628" x2="612" y2="628" stroke="#1f2937" stroke-width="5" stroke-linecap="round" />
         <path d="M104 628 L94 608 M104 628 L106 604 M104 628 L116 610" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
         <path d="M532 628 L522 608 M532 628 L534 604 M532 628 L544 610" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round" />
-        <ellipse cx="164" cy="660" rx="34" ry="12" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
-        <ellipse cx="320" cy="666" rx="44" ry="13" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
-        <ellipse cx="476" cy="660" rx="32" ry="11" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <ellipse class="colorable" cx="164" cy="660" rx="34" ry="12" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <ellipse class="colorable" cx="320" cy="666" rx="44" ry="13" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
+        <ellipse class="colorable" cx="476" cy="660" rx="32" ry="11" fill="#ffffff" stroke="#1f2937" stroke-width="4.5" />
       </svg>
     </div>
 
@@ -534,14 +649,55 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
+    const swatches = document.querySelectorAll(".swatch");
+    const colorables = document.querySelectorAll(".colorable");
+
+    let activeColor = "#9ca3af";
+    let eraserMode = false;
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        eraserMode = false;
+        eraserBtn.classList.remove("primary");
+        activeColor = btn.dataset.color;
+        swatches.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      eraserMode = !eraserMode;
+      eraserBtn.classList.toggle("primary", eraserMode);
+      if (eraserMode) {
+        swatches.forEach((s) => s.classList.remove("active"));
+      } else {
+        const current = Array.from(swatches).find((s) => s.dataset.color === activeColor);
+        if (current) current.classList.add("active");
+      }
+    });
+
+    colorables.forEach((el) => {
+      el.addEventListener("click", () => {
+        el.setAttribute("fill", eraserMode ? "#ffffff" : activeColor);
+      });
+    });
+
+    clearBtn.addEventListener("click", () => {
+      colorables.forEach((el) => el.setAttribute("fill", "#ffffff"));
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+    });
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);

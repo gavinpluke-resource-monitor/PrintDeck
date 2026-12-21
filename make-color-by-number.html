@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Color by Number Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable 12x12 Color by Number worksheet with Rocket, House &amp; Tree, and Ocean Fish pictures, interactive on-screen coloring, Color Preview, Eraser, Clear, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-color-by-number.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -236,6 +253,12 @@
       font-size: 15px;
       font-weight: 700;
       user-select: none;
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .cbn-cell:hover {
+      opacity: 0.88;
     }
 
     .legend-panel {
@@ -272,7 +295,7 @@
       padding: 0;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -282,6 +305,16 @@
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
+      padding: 3px 8px 3px 4px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .legend-item.active {
+      border-color: var(--primary);
+      outline: 2px solid rgba(37, 99, 235, 0.25);
     }
 
     .legend-num {
@@ -347,6 +380,22 @@
       color: var(--ink);
     }
 
+    /* -- Responsive toolbar -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     /* -- Mobile -- */
     @media (max-width: 640px) {
       body {
@@ -354,14 +403,22 @@
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -580,14 +637,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-color-by-number" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#color-by-number" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Picture
         <select id="picSelect">
@@ -616,18 +674,19 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="eraserBtn">Eraser</button>
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this color by number worksheet">
-    <p>Color each numbered square in the 12x12 grid using the matching color key to reveal a Rocket, House &amp; Tree, or Ocean Fish picture. Toggle Color Preview to check colors on screen, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+    <p>Color each numbered square in the 12x12 grid using the matching color key to reveal a Rocket, House &amp; Tree, or Ocean Fish picture. Click a color key item to select it and click squares to fill them on screen, use Eraser to reset a square, toggle Color Preview to check colors, click Clear to reset, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Color by Number</h1>
       <div class="meta-fields">
         <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
@@ -645,7 +704,7 @@
           <div class="legend-title">Color Key</div>
           <ul class="legend-list" id="legendList"></ul>
         </div>
-        <div class="legend-note">Match each number in the grid to its color key.</div>
+        <div class="legend-note">Click a key color, then click squares in the grid.</div>
       </aside>
     </div>
 
@@ -653,7 +712,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -661,6 +720,8 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const previewColorToggle = document.getElementById("previewColorToggle");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const cbnGrid = document.getElementById("cbnGrid");
@@ -735,33 +796,91 @@
       }
     };
 
+    let selectedKeyNum = 1;
+    let eraserMode = false;
+    let paintedCells = {};
+
+    function getPictureKey() {
+      return `${picSelect.value}`;
+    }
+
+    function syncLegendActive() {
+      legendList.querySelectorAll(".legend-item").forEach((li) => {
+        const num = Number(li.dataset.num);
+        li.classList.toggle("active", !eraserMode && num === selectedKeyNum);
+      });
+    }
+
+    eraserBtn.addEventListener("click", () => {
+      eraserMode = !eraserMode;
+      eraserBtn.classList.toggle("primary", eraserMode);
+      syncLegendActive();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      delete paintedCells[getPictureKey()];
+      renderCbn();
+    });
+
     function renderCbn() {
-      const pic = pictures[picSelect.value] || pictures.rocket;
+      const picKey = getPictureKey();
+      const pic = pictures[picKey] || pictures.rocket;
       const showColor = previewColorToggle.checked;
+      const picPainted = paintedCells[picKey] || {};
 
       legendList.innerHTML = "";
-      Object.entries(pic.palette).forEach(([num, info]) => {
+      Object.entries(pic.palette).forEach(([numStr, info]) => {
+        const num = Number(numStr);
         const li = document.createElement("li");
         li.className = "legend-item";
+        li.dataset.num = String(num);
         li.innerHTML = `
           <span class="legend-num">${num}</span>
           <span class="legend-swatch" style="background:${info.hex};"></span>
           <span>${info.name}</span>
         `;
+        li.addEventListener("click", () => {
+          eraserMode = false;
+          eraserBtn.classList.remove("primary");
+          selectedKeyNum = num;
+          syncLegendActive();
+        });
         legendList.appendChild(li);
       });
+      syncLegendActive();
 
       cbnGrid.innerHTML = "";
-      pic.grid.forEach((row) => {
-        row.forEach((val) => {
+      pic.grid.forEach((row, rIdx) => {
+        row.forEach((val, cIdx) => {
           const cell = document.createElement("div");
           cell.className = "cbn-cell";
+          const coordKey = `${rIdx}-${cIdx}`;
+
           if (val > 0) {
             cell.textContent = val;
-            if (showColor && pic.palette[val]) {
-              cell.style.backgroundColor = pic.palette[val].hex;
-            }
           }
+
+          const customFill = picPainted[coordKey];
+          if (customFill) {
+            cell.style.backgroundColor = customFill;
+          } else if (showColor && val > 0 && pic.palette[val]) {
+            cell.style.backgroundColor = pic.palette[val].hex;
+          }
+
+          cell.addEventListener("click", () => {
+            if (!paintedCells[picKey]) paintedCells[picKey] = {};
+            if (eraserMode) {
+              delete paintedCells[picKey][coordKey];
+              cell.style.backgroundColor = showColor && val > 0 && pic.palette[val] ? pic.palette[val].hex : "";
+            } else {
+              const activeInfo = pic.palette[selectedKeyNum];
+              if (activeInfo) {
+                paintedCells[picKey][coordKey] = activeInfo.hex;
+                cell.style.backgroundColor = activeInfo.hex;
+              }
+            }
+          });
+
           cbnGrid.appendChild(cell);
         });
       });

@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daily Crossword Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable 13x13 Daily Crossword puzzle sheet with 31 editions, interactive on-screen letter entry, active clue highlighting, Check, Clear, New Grid, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-daily-crossword.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -15,6 +19,12 @@
       --soft: #f1f5f9;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --hi: #eff6ff;
+      --active: #dbeafe;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --bad-bg: #fee2e2;
+      --bad-ink: #991b1b;
     }
 
     * {
@@ -39,18 +49,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +87,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -245,6 +268,25 @@
       background: var(--ink);
     }
 
+    .cell.word-hi {
+      background: var(--hi);
+    }
+
+    .cell.active {
+      background: var(--active);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      z-index: 1;
+    }
+
+    .cell.checked-ok {
+      background: var(--ok-bg);
+    }
+
+    .cell.checked-bad {
+      background: var(--bad-bg);
+    }
+
     .cell-num {
       position: absolute;
       top: 1px;
@@ -253,6 +295,31 @@
       font-weight: 700;
       line-height: 1;
       color: var(--ink);
+      pointer-events: none;
+    }
+
+    .cell-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: clamp(12px, 1.55vw, 18px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .cell.checked-ok .cell-input {
+      color: var(--ok-ink);
+    }
+
+    .cell.checked-bad .cell-input {
+      color: var(--bad-ink);
     }
 
     .clues-panel {
@@ -290,14 +357,26 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      font-size: 11px;
-      line-height: 1.38;
+      font-size: 10.8px;
+      line-height: 1.35;
       color: var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       flex: 1 1 auto;
-      gap: 2px;
+      gap: 1px;
+      overflow-y: auto;
+    }
+
+    .clue-item {
+      padding: 1px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .clue-item.active {
+      background: var(--active);
+      font-weight: 700;
     }
 
     .rules-strip {
@@ -353,20 +432,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -434,6 +536,10 @@
         grid-template-rows: auto auto;
       }
 
+      .clue-list {
+        max-height: 220px;
+      }
+
       .rules-strip {
         flex-direction: column;
         gap: 4px;
@@ -461,6 +567,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -495,8 +603,15 @@
 
       .cell.block {
         background: var(--ink) !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      }
+
+      .cell.word-hi,
+      .cell.active,
+      .cell.checked-ok,
+      .cell.checked-bad,
+      .clue-item.active {
+        background: transparent !important;
+        outline: none !important;
       }
     }
 
@@ -531,14 +646,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-daily-crossword" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#daily-crossword" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Edition
         <select id="daySelect" aria-label="Select daily crossword day 1 to 31"></select>
@@ -561,19 +677,20 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this daily crossword puzzle sheet">
-    <p>Solve a 13&times;13 crossword puzzle with numbered entry cells, black squares, and separate Across and Down clue lists across 31 daily editions. Pick a day or click New Grid, select A4 or US Letter in portrait or landscape layout, and use Print for a clean sheet.</p>
+    <p>Solve a 13&times;13 crossword puzzle with numbered entry cells, black squares, and separate Across and Down clue lists across 31 daily editions. Click any cell to type letters (clicking an active cell toggles Across/Down direction), click a clue to jump to it, use Check to highlight entered letters, Clear to reset entries, New Grid to step editions, and Print at 100% scale.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Daily Crossword</h1>
       <span class="sheet-subtitle" id="gridLabel">13x13 Word Grid &bull; Day 1 of 31</span>
     </header>
@@ -607,7 +724,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -647,198 +764,84 @@
     const clueSets = [
       {
         across: [
-          "1. Harbor or shipping hub (5)",
-          "2. Sharp edge or blade point (2)",
-          "3. Dry riverbed or gully (4)",
-          "4. Compass heading or course (7)",
-          "5. High mountain ridge (5)",
-          "6. Metric unit of mass (4)",
-          "7. Signal light or lantern (5)",
-          "8. Short sleep or doze (2)",
-          "9. Layered rock formation (6)",
-          "10. Large sea inlet or cove (6)",
-          "12. Steady pace or rhythm (5)",
-          "13. Heavy timber or spar (4)",
-          "14. Quiet valley or hollow (5)",
-          "15. Metal fastener or bolt (7)",
-          "16. Open grassland plain (4)",
-          "17. Outer border or rim (3)",
-          "18. Narrow sea passage (4)"
+          { num: 1, text: "1. Harbor or shipping hub (5)", answer: "PORTS" },
+          { num: 2, text: "2. Sharp edge or blade point (2)", answer: "TIP" },
+          { num: 3, text: "3. Dry riverbed or gully (4)", answer: "WADI" },
+          { num: 4, text: "4. Compass heading or course (7)", answer: "BEARING" },
+          { num: 5, text: "5. High mountain ridge (5)", answer: "CREST" },
+          { num: 6, text: "6. Metric unit of mass (4)", answer: "GRAM" },
+          { num: 7, text: "7. Signal light or lantern (5)", answer: "BEACON" },
+          { num: 8, text: "8. Short sleep or doze (2)", answer: "NAP" },
+          { num: 9, text: "9. Layered rock formation (6)", answer: "STRATA" },
+          { num: 10, text: "10. Large sea inlet or cove (6)", answer: "LAGOON" },
+          { num: 12, text: "12. Steady pace or rhythm (5)", answer: "CADENCE" },
+          { num: 13, text: "13. Heavy timber or spar (4)", answer: "BEAM" },
+          { num: 14, text: "14. Quiet valley or hollow (5)", answer: "GLEN" },
+          { num: 15, text: "15. Metal fastener or bolt (7)", answer: "RIVETED" },
+          { num: 16, text: "16. Open grassland plain (4)", answer: "STEPPE" },
+          { num: 17, text: "17. Outer border or rim (3)", answer: "RIM" },
+          { num: 18, text: "18. Narrow sea passage (4)", answer: "SOUND" }
         ],
         down: [
-          "1. Column or vertical support (6)",
-          "2. Clock hand or dial marker (6)",
-          "3. Wire loop or eyelet (4)",
-          "4. Measure of depth or tone (6)",
-          "5. Branch or subdivision (6)",
-          "6. Rough edge or notch (4)",
-          "7. Strong cord or twine (4)",
-          "8. Short route or shortcut (4)",
-          "9. Surface coat or finish (5)",
-          "10. Stone arch or span (5)",
-          "11. Swift stream or brook (4)",
-          "12. Iron alloy or tool metal (5)",
-          "13. Small island or reef (4)",
-          "14. Cold front or squall (4)",
-          "15. Ship deck or plank (4)"
+          { num: 1, text: "1. Column or vertical support (6)", answer: "PILLAR" },
+          { num: 2, text: "2. Clock hand or dial marker (6)", answer: "NEEDLE" },
+          { num: 3, text: "3. Wire loop or eyelet (4)", answer: "GROM" },
+          { num: 4, text: "4. Measure of depth or tone (6)", answer: "FATHOM" },
+          { num: 5, text: "5. Branch or subdivision (6)", answer: "SECTOR" },
+          { num: 6, text: "6. Rough edge or notch (4)", answer: "NICK" },
+          { num: 7, text: "7. Strong cord or twine (4)", answer: "ROPE" },
+          { num: 8, text: "8. Short route or shortcut (4)", answer: "CUT" },
+          { num: 9, text: "9. Surface coat or finish (5)", answer: "GLAZE" },
+          { num: 10, text: "10. Stone arch or span (5)", answer: "VAULT" },
+          { num: 11, text: "11. Swift stream or brook (4)", answer: "CREEK" },
+          { num: 12, text: "12. Iron alloy or tool metal (5)", answer: "STEEL" },
+          { num: 13, text: "13. Small island or reef (4)", answer: "CAY" },
+          { num: 14, text: "14. Cold front or squall (4)", answer: "GALE" },
+          { num: 15, text: "15. Ship deck or plank (4)", answer: "DECK" }
         ]
       },
       {
         across: [
-          "1. Tall grain or stalk (4)",
-          "2. Mountain ridge or crest (4)",
-          "3. Flat tableland or shelf (3)",
-          "4. Narrow sea passage (6)",
-          "5. Iron alloy or tool metal (6)",
-          "6. Ship deck or plank (3)",
-          "7. Small island or reef (5)",
-          "8. Clear sky or fair spell (3)",
-          "9. Stone arch or span (5)",
-          "10. Swift stream or brook (2)",
-          "11. Outer border or rim (4)",
-          "12. Hook or clasp (3)",
-          "13. Deep canyon or chasm (5)",
-          "14. High peak or summit (3)",
-          "15. Wheel rim or tire tread (6)",
-          "16. Salt flat or marsh (6)",
-          "17. Wooden peg or pin (3)",
-          "18. Anchor chain link (4)",
-          "19. Cold front or squall (4)"
+          { num: 1, text: "1. Tall grain or stalk (4)", answer: "REED" },
+          { num: 2, text: "2. Mountain ridge or crest (4)", answer: "SPUR" },
+          { num: 3, text: "3. Flat tableland or shelf (3)", answer: "MES" },
+          { num: 4, text: "4. Narrow sea passage (6)", answer: "STRAIT" },
+          { num: 5, text: "5. Iron alloy or tool metal (6)", answer: "ALLOY" },
+          { num: 6, text: "6. Ship deck or plank (3)", answer: "HULL" },
+          { num: 7, text: "7. Small island or reef (5)", answer: "ATOLL" },
+          { num: 8, text: "8. Clear sky or fair spell (3)", answer: "SUN" },
+          { num: 9, text: "9. Stone arch or span (5)", answer: "BRIDGE" },
+          { num: 10, text: "10. Swift stream or brook (2)", answer: "RILL" },
+          { num: 11, text: "11. Outer border or rim (4)", answer: "EDGE" },
+          { num: 12, text: "12. Hook or clasp (3)", answer: "HASP" },
+          { num: 13, text: "13. Deep canyon or chasm (5)", answer: "GORGE" },
+          { num: 14, text: "14. High peak or summit (3)", answer: "TOR" },
+          { num: 15, text: "15. Wheel rim or tire tread (6)", answer: "FELLOE" },
+          { num: 16, text: "16. Salt flat or marsh (6)", answer: "PLAYA" },
+          { num: 17, text: "17. Wooden peg or pin (3)", answer: "DOW" },
+          { num: 18, text: "18. Anchor chain link (4)", answer: "LINK" },
+          { num: 19, text: "19. Cold front or squall (4)", answer: "SQUALL" }
         ],
         down: [
-          "1. Deep canyon or chasm (5)",
-          "2. High peak or summit (5)",
-          "3. Wheel rim or tire tread (5)",
-          "4. Salt flat or marsh (5)",
-          "5. Wooden peg or pin (5)",
-          "6. Anchor chain link (4)",
-          "7. Cold front or squall (5)",
-          "8. Dry grass or straw (5)",
-          "9. Boat oar or paddle (5)",
-          "10. Signal flag or pennant (4)",
-          "11. Mason's measuring line (5)",
-          "12. Copper or tin blend (5)",
-          "13. Brick kiln or furnace (5)",
-          "14. Slate roof tile (5)",
-          "15. Hinge pin or rivet (3)",
-          "16. Quarry cut or slab (3)",
-          "17. Lime mortar mix (3)",
-          "18. Wood plane shaving (3)",
-          "19. Lead weight or bob (3)"
-        ]
-      },
-      {
-        across: [
-          "1. Mason's measuring line (5)",
-          "2. Copper or tin blend (2)",
-          "3. Brick kiln or furnace (4)",
-          "4. Slate roof tile (7)",
-          "5. Hinge pin or rivet (5)",
-          "6. Quarry cut or slab (4)",
-          "7. Lime mortar mix (5)",
-          "8. Wood plane shaving (2)",
-          "9. Lead weight or bob (6)",
-          "10. Timber frame joint (6)",
-          "12. Stone coping edge (5)",
-          "13. Iron brace or strap (4)",
-          "14. Foundation trench (5)",
-          "15. Scaffolding pole (7)",
-          "16. Chisel cutting edge (4)",
-          "17. Clay drying shed (3)",
-          "18. Chalk marking cord (4)"
-        ],
-        down: [
-          "1. Foundation trench (6)",
-          "2. Scaffolding pole (6)",
-          "3. Chisel cutting edge (4)",
-          "4. Clay drying shed (6)",
-          "5. Chalk marking cord (6)",
-          "6. Masonry arch key (4)",
-          "7. Pulley wheel groove (4)",
-          "8. Shingle overlap (4)",
-          "9. Hand drill bit (5)",
-          "10. Trowel blade edge (5)",
-          "11. Weather vane arrow (4)",
-          "12. Barometric drop sign (5)",
-          "13. Coastal fog bank (4)",
-          "14. Gust of wind (4)",
-          "15. Rain gauge tube (4)"
-        ]
-      },
-      {
-        across: [
-          "1. Weather vane arrow (5)",
-          "2. Barometric drop sign (2)",
-          "3. Coastal fog bank (4)",
-          "4. Gust of wind (7)",
-          "5. Rain gauge tube (5)",
-          "6. Cumulus cloud base (4)",
-          "7. Frost line mark (5)",
-          "8. Dew point reading (2)",
-          "9. Gale force warning (6)",
-          "10. High pressure zone (6)",
-          "12. Morning mist veil (5)",
-          "13. Sunbeam shaft (4)",
-          "14. Storm surge swell (5)",
-          "15. Wind sock taper (7)",
-          "16. Hailstone core (4)",
-          "17. Monsoon shift (3)",
-          "18. Anemometer cup (4)"
-        ],
-        down: [
-          "1. Storm surge swell (6)",
-          "2. Wind sock taper (6)",
-          "3. Hailstone core (4)",
-          "4. Monsoon shift (6)",
-          "5. Anemometer cup (6)",
-          "6. Jet stream band (4)",
-          "7. Cloudburst sheet (4)",
-          "8. Calm spell (4)",
-          "9. Trough dip (5)",
-          "10. Rainbow arc (5)",
-          "11. Cartographer's grid (4)",
-          "12. Latitude parallel (5)",
-          "13. Prime meridian line (4)",
-          "14. Scale bar tick (4)",
-          "15. Contour elevation (4)"
-        ]
-      },
-      {
-        across: [
-          "1. Cartographer's grid (5)",
-          "2. Latitude parallel (2)",
-          "3. Prime meridian line (4)",
-          "4. Scale bar tick (7)",
-          "5. Contour elevation (5)",
-          "6. Compass rose point (4)",
-          "7. Inset detail box (5)",
-          "8. Map legend key (2)",
-          "9. Border neatline (6)",
-          "10. Topographic shade (6)",
-          "12. Survey benchmark (5)",
-          "13. Index gazetteer (4)",
-          "14. Drainage basin (5)",
-          "15. Watershed divide (7)",
-          "16. Alluvial fan (4)",
-          "17. Delta channel (3)",
-          "18. Peninsula neck (4)"
-        ],
-        down: [
-          "1. Drainage basin (6)",
-          "2. Watershed divide (6)",
-          "3. Alluvial fan (4)",
-          "4. Delta channel (6)",
-          "5. Peninsula neck (6)",
-          "6. Sounding depth (4)",
-          "7. Shoal sandbar (4)",
-          "8. Cape point (4)",
-          "9. Strait neck (5)",
-          "10. Fjord wall (5)",
-          "11. Harbor or shipping hub (4)",
-          "12. Sharp edge or blade point (5)",
-          "13. Dry riverbed or gully (4)",
-          "14. Compass heading or course (4)",
-          "15. High mountain ridge (4)"
+          { num: 1, text: "1. Deep canyon or chasm (5)", answer: "CHASM" },
+          { num: 2, text: "2. High peak or summit (5)", answer: "SUMMIT" },
+          { num: 3, text: "3. Wheel rim or tire tread (5)", answer: "TREAD" },
+          { num: 4, text: "4. Salt flat or marsh (5)", answer: "MARSH" },
+          { num: 5, text: "5. Wooden peg or pin (5)", answer: "PEG" },
+          { num: 6, text: "6. Anchor chain link (4)", answer: "LINK" },
+          { num: 7, text: "7. Cold front or squall (5)", answer: "FRONT" },
+          { num: 8, text: "8. Dry grass or straw (5)", answer: "HAY" },
+          { num: 9, text: "9. Boat oar or paddle (5)", answer: "SCULL" },
+          { num: 10, text: "10. Signal flag or pennant (4)", answer: "FLAG" },
+          { num: 11, text: "11. Mason's measuring line (5)", answer: "PLUMB" },
+          { num: 12, text: "12. Copper or tin blend (5)", answer: "BRONZ" },
+          { num: 13, text: "13. Brick kiln or furnace (5)", answer: "OVEN" },
+          { num: 14, text: "14. Slate roof tile (5)", answer: "SHING" },
+          { num: 15, text: "15. Hinge pin or rivet (3)", answer: "PIN" },
+          { num: 16, text: "16. Quarry cut or slab (3)", answer: "SLAB" },
+          { num: 17, text: "17. Lime mortar mix (3)", answer: "GRO" },
+          { num: 18, text: "18. Wood plane shaving (3)", answer: "CHIP" },
+          { num: 19, text: "19. Lead weight or bob (3)", answer: "BOB" }
         ]
       }
     ];
@@ -857,6 +860,8 @@
     const daySelect = document.getElementById("daySelect");
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
@@ -869,13 +874,126 @@
     document.head.appendChild(pageStyle);
 
     let puzzleIndex = 0;
+    let direction = "across";
+    let activeCell = { r: 0, c: 0 };
+    let entries = new Map(); // "r,c" -> single uppercase char
+    let checkStatus = new Map(); // "r,c" -> "ok" | "bad"
 
+    daySelect.innerHTML = "";
     puzzles.forEach((_, idx) => {
       const opt = document.createElement("option");
       opt.value = String(idx);
       opt.textContent = `Day ${idx + 1}`;
       daySelect.appendChild(opt);
     });
+
+    function isBlock(gridRows, r, c) {
+      if (r < 0 || r >= 13 || c < 0 || c >= 13) return true;
+      return gridRows[r][c] === "#";
+    }
+
+    function findFirstOpenCell(gridRows) {
+      for (let r = 0; r < 13; r++) {
+        for (let c = 0; c < 13; c++) {
+          if (!isBlock(gridRows, r, c)) return { r, c };
+        }
+      }
+      return { r: 0, c: 0 };
+    }
+
+    function getWordCells(gridRows, r, c, dir) {
+      if (isBlock(gridRows, r, c)) return [];
+      const cells = [];
+      if (dir === "across") {
+        let startC = c;
+        while (startC > 0 && !isBlock(gridRows, r, startC - 1)) startC--;
+        let curC = startC;
+        while (curC < 13 && !isBlock(gridRows, r, curC)) {
+          cells.push({ r, c: curC });
+          curC++;
+        }
+      } else {
+        let startR = r;
+        while (startR > 0 && !isBlock(gridRows, startR - 1, c)) startR--;
+        let curR = startR;
+        while (curR < 13 && !isBlock(gridRows, curR, c)) {
+          cells.push({ r: curR, c });
+          curR++;
+        }
+      }
+      return cells;
+    }
+
+    function getClueNumberAtCell(gridRows, r, c) {
+      const token = gridRows[r][c];
+      if (!token || token === "#" || !token.includes(":")) return null;
+      return Number(token.split(":")[0]);
+    }
+
+    function moveActive(dr, dc) {
+      const current = puzzles[((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length];
+      let nr = activeCell.r + dr;
+      let nc = activeCell.c + dc;
+      while (nr >= 0 && nr < 13 && nc >= 0 && nc < 13) {
+        if (!isBlock(current.gridRows, nr, nc)) {
+          activeCell = { r: nr, c: nc };
+          updateHighlights(true);
+          return;
+        }
+        nr += dr;
+        nc += dc;
+      }
+    }
+
+    function updateHighlights(focusInput) {
+      const current = puzzles[((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length];
+      const wordCells = getWordCells(current.gridRows, activeCell.r, activeCell.c, direction);
+      const wordSet = new Set(wordCells.map((pt) => `${pt.r},${pt.c}`));
+
+      let activeNum = null;
+      if (wordCells.length) {
+        const startPt = wordCells[0];
+        activeNum = getClueNumberAtCell(current.gridRows, startPt.r, startPt.c);
+      }
+
+      board.querySelectorAll(".cell[data-r]").forEach((cellEl) => {
+        const r = Number(cellEl.dataset.r);
+        const c = Number(cellEl.dataset.c);
+        const key = `${r},${c}`;
+        cellEl.classList.remove("word-hi", "active", "checked-ok", "checked-bad");
+        if (wordSet.has(key)) cellEl.classList.add("word-hi");
+        if (r === activeCell.r && c === activeCell.c) cellEl.classList.add("active");
+        const status = checkStatus.get(key);
+        if (status === "ok") cellEl.classList.add("checked-ok");
+        if (status === "bad") cellEl.classList.add("checked-bad");
+      });
+
+      acrossList.querySelectorAll(".clue-item").forEach((li) => {
+        li.classList.toggle("active", direction === "across" && Number(li.dataset.num) === activeNum);
+      });
+      downList.querySelectorAll(".clue-item").forEach((li) => {
+        li.classList.toggle("active", direction === "down" && Number(li.dataset.num) === activeNum);
+      });
+
+      if (focusInput) {
+        const target = board.querySelector(`.cell-input[data-r="${activeCell.r}"][data-c="${activeCell.c}"]`);
+        if (target) target.focus();
+      }
+    }
+
+    function jumpToClue(num, dir) {
+      const current = puzzles[((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length];
+      for (let r = 0; r < 13; r++) {
+        for (let c = 0; c < 13; c++) {
+          if (getClueNumberAtCell(current.gridRows, r, c) === num) {
+            direction = dir;
+            activeCell = { r, c };
+            updateHighlights(true);
+            return;
+          }
+        }
+      }
+    }
 
     function renderPuzzle() {
       const normalizedIdx = ((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length;
@@ -884,6 +1002,10 @@
       daySelect.value = String(normalizedIdx);
       gridLabel.textContent = current.label;
       board.innerHTML = "";
+
+      if (isBlock(current.gridRows, activeCell.r, activeCell.c)) {
+        activeCell = findFirstOpenCell(current.gridRows);
+      }
 
       for (let r = 0; r < 13; r++) {
         for (let c = 0; c < 13; c++) {
@@ -894,6 +1016,9 @@
             cell.className = "cell block";
           } else {
             cell.className = "cell";
+            cell.dataset.r = String(r);
+            cell.dataset.c = String(c);
+
             if (token.includes(":")) {
               const numText = token.split(":")[0];
               const numEl = document.createElement("span");
@@ -901,6 +1026,66 @@
               numEl.textContent = numText;
               cell.appendChild(numEl);
             }
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.maxLength = 1;
+            input.className = "cell-input";
+            input.dataset.r = String(r);
+            input.dataset.c = String(c);
+            input.setAttribute("aria-label", `Row ${r + 1}, Column ${c + 1}`);
+            input.value = entries.get(`${r},${c}`) || "";
+
+            input.addEventListener("click", () => {
+              if (activeCell.r === r && activeCell.c === c) {
+                direction = direction === "across" ? "down" : "across";
+              } else {
+                activeCell = { r, c };
+              }
+              updateHighlights(false);
+            });
+
+            input.addEventListener("input", () => {
+              const val = input.value.replace(/[^a-zA-Z]/g, "").slice(-1).toUpperCase();
+              input.value = val;
+              const key = `${r},${c}`;
+              if (val) entries.set(key, val);
+              else entries.delete(key);
+              checkStatus.delete(key);
+
+              if (val) {
+                if (direction === "across") moveActive(0, 1);
+                else moveActive(1, 0);
+              } else {
+                updateHighlights(false);
+              }
+            });
+
+            input.addEventListener("keydown", (e) => {
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                direction = "across";
+                moveActive(0, 1);
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                direction = "across";
+                moveActive(0, -1);
+              } else if (e.key === "ArrowDown") {
+                e.preventDefault();
+                direction = "down";
+                moveActive(1, 0);
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                direction = "down";
+                moveActive(-1, 0);
+              } else if (e.key === "Backspace" && !input.value) {
+                e.preventDefault();
+                if (direction === "across") moveActive(0, -1);
+                else moveActive(-1, 0);
+              }
+            });
+
+            cell.appendChild(input);
           }
 
           board.appendChild(cell);
@@ -910,16 +1095,58 @@
       acrossList.innerHTML = "";
       current.across.forEach((item) => {
         const li = document.createElement("li");
-        li.textContent = item;
+        li.className = "clue-item";
+        li.dataset.num = String(item.num);
+        li.textContent = item.text;
+        li.addEventListener("click", () => jumpToClue(item.num, "across"));
         acrossList.appendChild(li);
       });
 
       downList.innerHTML = "";
       current.down.forEach((item) => {
         const li = document.createElement("li");
-        li.textContent = item;
+        li.className = "clue-item";
+        li.dataset.num = String(item.num);
+        li.textContent = item.text;
+        li.addEventListener("click", () => jumpToClue(item.num, "down"));
         downList.appendChild(li);
       });
+
+      updateHighlights(false);
+    }
+
+    function checkEntries() {
+      const current = puzzles[((puzzleIndex % puzzles.length) + puzzles.length) % puzzles.length];
+      const solutionMap = new Map();
+
+      function mapClues(list, dir) {
+        list.forEach((item) => {
+          for (let r = 0; r < 13; r++) {
+            for (let c = 0; c < 13; c++) {
+              if (getClueNumberAtCell(current.gridRows, r, c) === item.num) {
+                const cells = getWordCells(current.gridRows, r, c, dir);
+                cells.forEach((pt, idx) => {
+                  const ch = item.answer[idx];
+                  if (ch) solutionMap.set(`${pt.r},${pt.c}`, ch.toUpperCase());
+                });
+              }
+            }
+          }
+        });
+      }
+
+      mapClues(current.across, "across");
+      mapClues(current.down, "down");
+
+      checkStatus = new Map();
+      entries.forEach((val, key) => {
+        const expected = solutionMap.get(key);
+        if (expected) {
+          checkStatus.set(key, val === expected ? "ok" : "bad");
+        }
+      });
+
+      updateHighlights(false);
     }
 
     function applySettings() {
@@ -938,10 +1165,18 @@
 
     daySelect.addEventListener("change", () => {
       puzzleIndex = Number(daySelect.value);
+      checkStatus.clear();
+      renderPuzzle();
+    });
+    checkBtn.addEventListener("click", checkEntries);
+    clearBtn.addEventListener("click", () => {
+      entries.clear();
+      checkStatus.clear();
       renderPuzzle();
     });
     shuffleBtn.addEventListener("click", () => {
       puzzleIndex += 1;
+      checkStatus.clear();
       renderPuzzle();
     });
     paperSelect.addEventListener("change", applySettings);

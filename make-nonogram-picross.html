@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nonogram Picross Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable 10x10 Nonogram Picross logic puzzle with three puzzles, interactive cell shading and mark-X states, Show Answers toggle, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-nonogram-picross.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -259,6 +276,14 @@
       border-right: 1px solid #9ca3af;
       border-bottom: 1px solid #9ca3af;
       background: var(--surface);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(11px, 1.3vw, 14px);
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .play-cell.major-right {
@@ -267,6 +292,15 @@
 
     .play-cell.major-bottom {
       border-bottom: 3px solid var(--ink);
+    }
+
+    .play-cell.filled {
+      background: var(--ink);
+      color: transparent;
+    }
+
+    .play-cell.marked::after {
+      content: "Ã—";
     }
 
     .rules-strip {
@@ -322,20 +356,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -427,6 +484,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -462,6 +521,10 @@
       .nonogram-board {
         max-height: calc(100% - 40px) !important;
       }
+
+      .play-cell.filled {
+        background: #1f2937 !important;
+      }
     }
 
     @media print {
@@ -476,9 +539,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -495,14 +556,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-nonogram-picross" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#nonogram-picross" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -517,21 +579,25 @@
           <option value="landscape">Landscape</option>
         </select>
       </label>
+      <label>
+        <input type="checkbox" id="answerToggle">
+        Show Answers
+      </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="shuffleBtn">New Grid</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
+      <button type="button" class="primary" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this Nonogram Picross puzzle">
-    <p>Shade cells across a 10&times;10 logic grid using the row and column numbers, which show consecutive shaded run lengths in order with at least one empty cell between separate runs. Click New Grid to switch between three puzzles, and choose A4 or US Letter in portrait or landscape orientation above before printing.</p>
+    <p>Shade cells across a 10&times;10 logic grid using the row and column numbers, which show consecutive shaded run lengths in order with at least one empty cell between separate runs. Click cells on screen to cycle shaded, marked X, and empty states, toggle Show Answers to preview the completed picture, click Clear to reset your marks, click New Grid to switch between three puzzles, and choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Nonogram Picross</h1>
       <span class="sheet-subtitle" id="gridLabel">10x10 Logic Grid &bull; Puzzle 1</span>
     </header>
@@ -549,96 +615,77 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const puzzles = [
       {
-        label: "10x10 Logic Grid • Puzzle 1",
-        rows: [
-          [2, 2],
-          [4, 4],
-          [10],
-          [10],
-          [8],
-          [6],
-          [4],
-          [2],
-          [0],
-          [0]
-        ],
-        cols: [
-          [2],
-          [4],
-          [5],
-          [5],
-          [5],
-          [5],
-          [5],
-          [5],
-          [4],
-          [2]
+        label: "10x10 Logic Grid â€¢ Puzzle 1",
+        solution: [
+          "1100000011",
+          "1111001111",
+          "1111111111",
+          "1111111111",
+          "0111111110",
+          "0011111100",
+          "0001111000",
+          "0000110000",
+          "0000000000",
+          "0000000000"
         ]
       },
       {
-        label: "10x10 Logic Grid • Puzzle 2",
-        rows: [
-          [3, 3],
-          [7],
-          [9],
-          [9],
-          [7],
-          [5],
-          [3],
-          [1],
-          [0],
-          [0]
-        ],
-        cols: [
-          [1],
-          [3],
-          [4],
-          [5],
-          [5],
-          [5],
-          [5],
-          [4],
-          [3],
-          [1]
+        label: "10x10 Logic Grid â€¢ Puzzle 2",
+        solution: [
+          "1110000111",
+          "0111111100",
+          "0111111110",
+          "0111111110",
+          "0011111110",
+          "0001111100",
+          "0000111000",
+          "0000010000",
+          "0000000000",
+          "0000000000"
         ]
       },
       {
-        label: "10x10 Logic Grid • Puzzle 3",
-        rows: [
-          [0],
-          [2, 2],
-          [4, 4],
-          [4, 4],
-          [2, 2],
-          [3, 3],
-          [5, 5],
-          [3, 3],
-          [1, 1],
-          [0]
-        ],
-        cols: [
-          [2],
-          [4, 3],
-          [4, 4],
-          [3, 3],
-          [0],
-          [0],
-          [3, 3],
-          [4, 4],
-          [4, 3],
-          [2]
+        label: "10x10 Logic Grid â€¢ Puzzle 3",
+        solution: [
+          "0000000000",
+          "1100000011",
+          "1111000011",
+          "1111000011",
+          "1100000011",
+          "1110000111",
+          "1111101111",
+          "1110000111",
+          "1000000001",
+          "0000000000"
         ]
       }
     ];
 
+    function getRuns(line) {
+      const runs = [];
+      let count = 0;
+      for (let i = 0; i < line.length; i++) {
+        if (line[i] === "1") {
+          count += 1;
+        } else if (count > 0) {
+          runs.push(count);
+          count = 0;
+        }
+      }
+      if (count > 0) runs.push(count);
+      return runs.length ? runs : [0];
+    }
+
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const answerToggle = document.getElementById("answerToggle");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
@@ -649,9 +696,19 @@
     document.head.appendChild(pageStyle);
 
     let puzzleIndex = 0;
+    const cellStates = puzzles.map(() => Array.from({ length: 10 }, () => Array(10).fill(0)));
 
     function renderBoard() {
-      const current = puzzles[puzzleIndex % puzzles.length];
+      const idx = puzzleIndex % puzzles.length;
+      const current = puzzles[idx];
+      const showAnswers = answerToggle.checked;
+      const states = cellStates[idx];
+
+      const rowClues = current.solution.map((row) => getRuns(row));
+      const colClues = Array.from({ length: 10 }, (_, c) =>
+        getRuns(current.solution.map((row) => row[c]).join(""))
+      );
+
       board.innerHTML = "";
 
       const corner = document.createElement("div");
@@ -663,8 +720,7 @@
         colHeader.className = "col-clue";
         if (c === 4 || c === 9) colHeader.classList.add("major-right");
 
-        const clueNums = current.cols[c];
-        clueNums.forEach((n) => {
+        colClues[c].forEach((n) => {
           const span = document.createElement("span");
           span.textContent = String(n);
           colHeader.appendChild(span);
@@ -677,7 +733,7 @@
         const rowHeader = document.createElement("div");
         rowHeader.className = "row-clue";
         if (r === 4 || r === 9) rowHeader.classList.add("major-bottom");
-        rowHeader.textContent = current.rows[r].join(" ");
+        rowHeader.textContent = rowClues[r].join(" ");
         board.appendChild(rowHeader);
 
         for (let c = 0; c < 10; c++) {
@@ -685,11 +741,42 @@
           cell.className = "play-cell";
           if (c === 4 || c === 9) cell.classList.add("major-right");
           if (r === 4 || r === 9) cell.classList.add("major-bottom");
+
+          const isFilled = showAnswers ? current.solution[r][c] === "1" : states[r][c] === 1;
+          const isMarked = !showAnswers && states[r][c] === 2;
+
+          if (isFilled) cell.classList.add("filled");
+          if (isMarked) cell.classList.add("marked");
+
+          cell.setAttribute("role", "button");
+          cell.setAttribute("tabindex", "0");
+          cell.setAttribute("aria-label", `Row ${r + 1}, Column ${c + 1}`);
+
+          const cycle = () => {
+            if (answerToggle.checked) return;
+            states[r][c] = (states[r][c] + 1) % 3;
+            renderBoard();
+          };
+
+          cell.addEventListener("click", cycle);
+          cell.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              cycle();
+            }
+          });
+
           board.appendChild(cell);
         }
       }
 
       gridLabel.textContent = current.label;
+    }
+
+    function clearGrid() {
+      const idx = puzzleIndex % puzzles.length;
+      cellStates[idx] = Array.from({ length: 10 }, () => Array(10).fill(0));
+      renderBoard();
     }
 
     function applySettings() {
@@ -706,6 +793,8 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
+    clearBtn.addEventListener("click", clearGrid);
+    answerToggle.addEventListener("change", renderBoard);
     shuffleBtn.addEventListener("click", () => {
       puzzleIndex += 1;
       renderBoard();

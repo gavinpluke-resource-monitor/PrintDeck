@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weekly Meal Planner Printable | PrintDeck</title>
+  <meta name="description" content="Printable weekly meal planner with Monday through Sunday meal rows, Products & Ingredients, and a checkable Shopping List. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-weekly-meal-planner.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -168,6 +184,7 @@
       padding-bottom: 6px;
       margin-bottom: 10px;
       flex: 0 0 auto;
+      gap: 16px;
     }
 
     .header h1 {
@@ -180,13 +197,23 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
     }
 
     .date-line {
       display: inline-block;
-      width: 165px;
+      min-width: 165px;
       border-bottom: 2px solid var(--ink);
-      margin-left: 6px;
+      height: 16px;
+      outline: none;
+      padding: 0 2px;
+      font-weight: 500;
+    }
+
+    .date-line:focus {
+      background: #eff6ff;
     }
 
     .layout {
@@ -267,6 +294,20 @@
       align-items: center;
       gap: 5px;
       padding: 0 4px;
+      min-width: 0;
+    }
+
+    .list-item {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 8.5px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .list-item:focus {
+      background: #eff6ff;
     }
 
     .list-qty {
@@ -275,6 +316,15 @@
       border-left: 1px solid var(--line);
       padding: 0 4px;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      font-size: 8.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .list-qty:focus {
+      background: #eff6ff;
     }
 
     .checkbox {
@@ -283,6 +333,12 @@
       border: 1.25px solid var(--ink);
       border-radius: 2px;
       flex-shrink: 0;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .checkbox.checked {
+      background: var(--ink);
     }
 
     .right-col {
@@ -389,35 +445,47 @@
       flex-shrink: 0;
     }
 
-    .dish-slot {
-      flex: 1;
+    .dish-slot,
+    .srv-slot,
+    .per-slot,
+    .tot-slot {
       height: 100%;
       border-left: 1px solid var(--line);
-      padding: 0 5px;
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .dish-slot {
+      flex: 1;
     }
 
     .srv-slot {
       width: 40px;
-      height: 100%;
-      border-left: 1px solid var(--line);
-      padding: 0 4px;
       flex-shrink: 0;
+      justify-content: center;
     }
 
     .per-slot {
       width: 52px;
-      height: 100%;
-      border-left: 1px solid var(--line);
-      padding: 0 4px;
       flex-shrink: 0;
+      justify-content: center;
     }
 
     .tot-slot {
       width: 54px;
-      height: 100%;
-      border-left: 1px solid var(--line);
-      padding: 0 4px;
       flex-shrink: 0;
+      justify-content: center;
+    }
+
+    .dish-slot:focus,
+    .srv-slot:focus,
+    .per-slot:focus,
+    .tot-slot:focus {
+      background: #eff6ff;
     }
 
     .sheet-footer {
@@ -456,21 +524,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -519,7 +609,7 @@
       }
 
       .date-line {
-        width: 130px;
+        min-width: 130px;
       }
 
       .layout {
@@ -574,7 +664,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -614,9 +703,24 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .date-line,
+      .list-item,
+      .list-qty,
+      .dish-slot,
+      .srv-slot,
+      .per-slot,
+      .tot-slot {
+        background: transparent !important;
+      }
+
+      .checkbox.checked {
+        background: #1f2937 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .header {
         margin-bottom: 6px !important;
@@ -648,10 +752,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -709,14 +810,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-weekly-meal-planner" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#weekly-meal-planner" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -733,192 +835,187 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this weekly meal planner">
-    <p>Plan Monday through Sunday breakfast, lunch, dinner, and snacks alongside a Products &amp; Ingredients list and a checkable Shopping List with gram/milliliter quantity columns and per-person serving tracking. Choose A4 or US Letter in portrait or landscape orientation above before printing your weekly menu.</p>
+    <p>Plan Monday through Sunday breakfast, lunch, dinner, and snacks alongside a Products &amp; Ingredients list and a checkable Shopping List with gram/milliliter quantity columns and per-person serving tracking. You can type directly into the week header, shopping rows, dishes, and serving fields on screen—and when both People and Serving (g/ml) contain numbers, Total (g/ml) calculates automatically—or click Clear to reset everything for pencil and pen. Select A4 or US Letter in portrait or landscape orientation above and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <div class="header">
       <h1>Weekly Meal Planner</h1>
-      <div class="date-field">Week of: <span class="date-line"></span></div>
+      <div class="date-field">Week of: <span class="date-line" contenteditable="true" aria-label="Week of date"></span></div>
     </div>
 
     <div class="layout">
       <div class="left-col">
         <div class="box">
           <div class="box-head"><span class="box-title">Products &amp; Ingredients</span><span class="box-qty-hdr">g / ml</span></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
+          <div id="ingredientsRows"></div>
         </div>
 
         <div class="box">
           <div class="box-head"><span class="box-title">Shopping List</span><span class="box-qty-hdr">g / ml</span></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
-          <div class="list-row"><div class="list-main"><span class="checkbox"></span></div><div class="list-qty"></div></div>
+          <div id="shoppingRows"></div>
         </div>
       </div>
 
-      <div class="right-col">
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Monday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Tuesday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Wednesday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Thursday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Friday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Saturday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-
-        <div class="day-card">
-          <div class="day-head">
-            <span class="day-name">Sunday</span>
-            <span class="cols-hdr">
-              <span class="hdr-dish">Dish</span>
-              <span class="hdr-srv">People</span>
-              <span class="hdr-per">Serving (g/ml)</span>
-              <span class="hdr-tot">Total (g/ml)</span>
-            </span>
-          </div>
-          <div class="meal-row"><span class="meal-label">Breakfast</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Lunch</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Dinner</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-          <div class="meal-row"><span class="meal-label">Snacks</span><span class="dish-slot"></span><span class="srv-slot"></span><span class="per-slot"></span><span class="tot-slot"></span></div>
-        </div>
-      </div>
+      <div class="right-col" id="daysCol"></div>
     </div>
 
     <div class="sheet-footer">PrintDeck &bull; Free Printable Weekly Meal Planner</div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
+    const ingredientsRows = document.getElementById("ingredientsRows");
+    const shoppingRows = document.getElementById("shoppingRows");
+    const daysCol = document.getElementById("daysCol");
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
+
+    function buildListRows(container, count, labelPrefix) {
+      container.style.display = "flex";
+      container.style.flexDirection = "column";
+      container.style.flex = "1 1 0";
+      container.style.minHeight = "0";
+
+      for (let i = 0; i < count; i++) {
+        const row = document.createElement("div");
+        row.className = "list-row";
+
+        const main = document.createElement("div");
+        main.className = "list-main";
+
+        const cb = document.createElement("span");
+        cb.className = "checkbox";
+        cb.setAttribute("role", "checkbox");
+        cb.setAttribute("aria-checked", "false");
+        cb.tabIndex = 0;
+        cb.setAttribute("aria-label", `${labelPrefix} ${i + 1} checked`);
+        function toggle() {
+          const checked = cb.classList.toggle("checked");
+          cb.setAttribute("aria-checked", String(checked));
+        }
+        cb.addEventListener("click", toggle);
+        cb.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+
+        const item = document.createElement("span");
+        item.className = "list-item";
+        item.contentEditable = "true";
+        item.setAttribute("aria-label", `${labelPrefix} ${i + 1}`);
+
+        main.appendChild(cb);
+        main.appendChild(item);
+
+        const qty = document.createElement("span");
+        qty.className = "list-qty";
+        qty.contentEditable = "true";
+        qty.setAttribute("aria-label", `${labelPrefix} ${i + 1} quantity`);
+
+        row.appendChild(main);
+        row.appendChild(qty);
+        container.appendChild(row);
+      }
+    }
+
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const meals = ["Breakfast", "Lunch", "Dinner", "Snacks"];
+
+    function parseNum(text) {
+      const n = parseFloat(String(text || "").replace(/[^0-9.]/g, ""));
+      return Number.isFinite(n) ? n : null;
+    }
+
+    days.forEach((day) => {
+      const card = document.createElement("div");
+      card.className = "day-card";
+
+      const head = document.createElement("div");
+      head.className = "day-head";
+      head.innerHTML = `<span class="day-name">${day}</span><span class="cols-hdr"><span class="hdr-dish">Dish</span><span class="hdr-srv">People</span><span class="hdr-per">Serving (g/ml)</span><span class="hdr-tot">Total (g/ml)</span></span>`;
+      card.appendChild(head);
+
+      meals.forEach((meal) => {
+        const row = document.createElement("div");
+        row.className = "meal-row";
+
+        const label = document.createElement("span");
+        label.className = "meal-label";
+        label.textContent = meal;
+
+        const dish = document.createElement("span");
+        dish.className = "dish-slot";
+        dish.contentEditable = "true";
+        dish.setAttribute("aria-label", `${day} ${meal} dish`);
+
+        const srv = document.createElement("span");
+        srv.className = "srv-slot";
+        srv.contentEditable = "true";
+        srv.setAttribute("aria-label", `${day} ${meal} people`);
+
+        const per = document.createElement("span");
+        per.className = "per-slot";
+        per.contentEditable = "true";
+        per.setAttribute("aria-label", `${day} ${meal} serving in grams or milliliters`);
+
+        const tot = document.createElement("span");
+        tot.className = "tot-slot";
+        tot.contentEditable = "true";
+        tot.setAttribute("aria-label", `${day} ${meal} total in grams or milliliters`);
+
+        function recalc() {
+          const p = parseNum(srv.textContent);
+          const s = parseNum(per.textContent);
+          if (p !== null && s !== null) {
+            const val = p * s;
+            tot.textContent = Number.isInteger(val) ? String(val) : val.toFixed(1);
+          }
+        }
+        srv.addEventListener("input", recalc);
+        per.addEventListener("input", recalc);
+
+        row.appendChild(label);
+        row.appendChild(dish);
+        row.appendChild(srv);
+        row.appendChild(per);
+        row.appendChild(tot);
+        card.appendChild(row);
+      });
+
+      daysCol.appendChild(card);
+    });
+
+    buildListRows(ingredientsRows, 14, "Ingredient");
+    buildListRows(shoppingRows, 16, "Shopping item");
+
+    function clearPlanner() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      sheet.querySelectorAll(".checkbox").forEach((box) => {
+        box.classList.remove("checked");
+        box.setAttribute("aria-checked", "false");
+      });
+    }
 
     function applySettings() {
       const paper = paperSelect.value;
@@ -936,6 +1033,7 @@
 
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
+    clearBtn.addEventListener("click", clearPlanner);
     printBtn.addEventListener("click", () => {
       applySettings();
       window.print();

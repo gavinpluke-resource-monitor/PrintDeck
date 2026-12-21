@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sleepy Owl Coloring Page | PrintDeck</title>
+  <meta name="description" content="Printable Sleepy Owl coloring page with editable name and date lines, optional on-screen color palette, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-sleepy-owl.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -192,9 +209,53 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
+    }
+
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafafa;
+      flex: 0 0 auto;
+    }
+
+    .palette-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 1px;
     }
 
     .coloring-stage {
@@ -216,6 +277,10 @@
       max-width: 100%;
       max-height: 100%;
       display: block;
+    }
+
+    .coloring-stage svg [data-colorable] {
+      cursor: pointer;
     }
 
     .sheet-footer {
@@ -254,20 +319,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -318,7 +406,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .coloring-stage {
@@ -353,10 +441,13 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
       .sheet-guide,
+      .palette-bar,
       .site-footer {
         display: none !important;
       }
@@ -384,6 +475,10 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
     @media print {
@@ -398,9 +493,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -420,14 +513,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-sleepy-owl" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-3.html#coloring-sleepy-owl" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -444,28 +538,40 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this sleepy owl coloring page">
-    <p>Print a bold-outline sleepy owl coloring page showing a resting owl perched on a leafy branch under a crescent moon and stars, complete with name and date lines at the top. Choose A4 or US Letter in portrait or landscape orientation above before printing for crayons, colored pencils, or markers.</p>
+    <p>Print a bold-outline sleepy owl coloring page showing a resting owl perched on a leafy branch under a crescent moon and stars, complete with editable or write-in name and date lines at the top. You can also click shapes on screen with the palette below to preview colors, or click Clear to reset fills and header fields. Choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Sleepy Owl</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
+    <div class="palette-bar" aria-label="On-screen color palette">
+      <span class="palette-label">Fill Color:</span>
+      <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff" aria-label="White eraser"></button>
+      <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+      <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" aria-label="Orange"></button>
+      <button type="button" class="swatch" data-color="#facc15" style="background:#facc15" aria-label="Yellow"></button>
+      <button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" aria-label="Green"></button>
+      <button type="button" class="swatch" data-color="#3b82f6" style="background:#3b82f6" aria-label="Blue"></button>
+      <button type="button" class="swatch" data-color="#a855f7" style="background:#a855f7" aria-label="Purple"></button>
+      <button type="button" class="swatch" data-color="#92400e" style="background:#92400e" aria-label="Brown"></button>
+    </div>
+
     <div class="coloring-stage" id="coloringStage">
       <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sleepy owl on a branch coloring page">
-        <path d="M126 84
+        <path data-colorable d="M126 84
                  C86 84 56 116 56 156
                  C56 196 86 228 126 228
                  C142 228 156 222 168 214
@@ -474,15 +580,15 @@
                  C156 90 142 84 126 84 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
 
-        <path d="M498 92 L504 107 L520 109 L508 119 L512 135 L498 126 L484 135 L488 119 L476 109 L492 107 Z"
+        <path data-colorable d="M498 92 L504 107 L520 109 L508 119 L512 135 L498 126 L484 135 L488 119 L476 109 L492 107 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
-        <circle cx="548" cy="186" r="7" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
-        <circle cx="192" cy="196" r="7" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="548" cy="186" r="7" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="192" cy="196" r="7" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
 
-        <polygon points="234,226 208,168 268,204" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
-        <polygon points="406,226 432,168 372,204" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+        <polygon data-colorable points="234,226 208,168 268,204" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
+        <polygon data-colorable points="406,226 432,168 372,204" fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
 
-        <path d="M222 254
+        <path data-colorable d="M222 254
                  C222 204 266 184 320 184
                  C374 184 418 204 418 254
                  L418 486
@@ -490,21 +596,21 @@
                  C266 568 222 538 222 486 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
 
-        <path d="M222 308 C178 336 174 424 218 474 C232 432 232 364 222 308 Z"
+        <path data-colorable d="M222 308 C178 336 174 424 218 474 C232 432 232 364 222 308 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
-        <path d="M418 308 C462 336 466 424 422 474 C408 432 408 364 418 308 Z"
+        <path data-colorable d="M418 308 C462 336 466 424 422 474 C408 432 408 364 418 308 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5" stroke-linejoin="round" />
 
-        <circle cx="282" cy="262" r="34" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="282" cy="262" r="34" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
         <path d="M262 264 Q282 280 302 264" fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
 
-        <circle cx="358" cy="262" r="34" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="358" cy="262" r="34" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
         <path d="M338 264 Q358 280 378 264" fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
 
-        <polygon points="320,278 302,312 338,312"
+        <polygon data-colorable points="320,278 302,312 338,312"
                  fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
 
-        <path d="M254 368
+        <path data-colorable d="M254 368
                  C254 336 282 322 320 322
                  C358 322 386 336 386 368
                  L386 486
@@ -523,17 +629,17 @@
         <path d="M44 584 Q320 566 596 592"
               fill="none" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
 
-        <path d="M126 576 C106 544 134 522 152 554 C162 568 144 582 126 576 Z"
+        <path data-colorable d="M126 576 C106 544 134 522 152 554 C162 568 144 582 126 576 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
-        <path d="M484 582 C504 548 534 532 544 566 C548 582 518 594 484 582 Z"
+        <path data-colorable d="M484 582 C504 548 534 532 544 566 C548 582 518 594 484 582 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
 
         <path d="M284 562 L284 584 M298 564 L298 584" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
         <path d="M342 564 L342 584 M356 562 L356 584" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
 
-        <circle cx="156" cy="668" r="8" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
-        <circle cx="320" cy="676" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
-        <circle cx="484" cy="668" r="8" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="156" cy="668" r="8" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="320" cy="676" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
+        <circle data-colorable cx="484" cy="668" r="8" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
       </svg>
     </div>
 
@@ -541,14 +647,42 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
+    const coloringStage = document.getElementById("coloringStage");
+    const swatches = Array.from(document.querySelectorAll(".swatch"));
+
+    let activeColor = "#ffffff";
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        swatches.forEach((s) => s.classList.remove("active"));
+        swatch.classList.add("active");
+        activeColor = swatch.dataset.color;
+      });
+    });
+
+    coloringStage.querySelectorAll("[data-colorable]").forEach((el) => {
+      el.addEventListener("click", () => {
+        el.setAttribute("fill", activeColor);
+      });
+    });
+
+    function clearPage() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      coloringStage.querySelectorAll("[data-colorable]").forEach((el) => {
+        el.setAttribute("fill", "#ffffff");
+      });
+    }
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -567,6 +701,7 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
+    clearBtn.addEventListener("click", clearPage);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

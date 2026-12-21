@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grocery &amp; Shopping List Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Grocery & Shopping List sheet with four categories, editable Date and Store fields, interactive item checkboxes, quantity tags, Pantry Check & Extra Notes, Clear button, and A4 or US Letter portrait/landscape printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-grocery-shopping-list.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -192,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .grocery-grid {
@@ -247,11 +272,44 @@
     }
 
     .checkbox-box {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border: 1.5px solid var(--ink);
       border-radius: 2px;
       flex: 0 0 auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      background: var(--surface);
+      user-select: none;
+    }
+
+    .checkbox-box.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .item-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 11px;
+      color: var(--ink);
+      outline: none;
+      padding: 1px 3px;
+    }
+
+    .item-name:focus {
+      background: #eff6ff;
+    }
+
+    .item-name.checked {
+      text-decoration: line-through;
+      color: var(--muted);
     }
 
     .qty-tag {
@@ -259,8 +317,24 @@
       color: var(--muted);
       border-left: 1px solid var(--line);
       padding-left: 6px;
-      width: 58px;
+      width: 68px;
       flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .qty-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 10px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .qty-input:focus {
+      background: #eff6ff;
     }
 
     .notes-box {
@@ -282,14 +356,22 @@
 
     .notes-lines {
       display: grid;
-      gap: 16px;
+      gap: 10px;
       padding-top: 2px;
     }
 
-    .notes-lines span {
+    .note-line {
       display: block;
       border-bottom: 1px solid var(--line);
-      height: 1px;
+      min-height: 18px;
+      font-size: 11px;
+      color: var(--ink);
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .note-line:focus {
+      background: #eff6ff;
     }
 
     .sheet-footer {
@@ -328,20 +410,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -392,7 +497,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .grocery-grid {
@@ -402,7 +507,7 @@
 
       .item-row {
         flex: 0 0 auto;
-        height: 24px;
+        height: 26px;
       }
 
       .notes-box {
@@ -411,7 +516,7 @@
       }
 
       .notes-lines {
-        gap: 14px;
+        gap: 8px;
       }
 
       .sheet-footer {
@@ -434,6 +539,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -469,6 +576,19 @@
       .category-head {
         background: #ffffff !important;
       }
+
+      .checkbox-box.checked {
+        background: #1f2937 !important;
+        border-color: #1f2937 !important;
+        color: #ffffff !important;
+      }
+
+      .meta-line,
+      .item-name,
+      .qty-input,
+      .note-line {
+        background: transparent !important;
+      }
     }
 
     @media print {
@@ -491,15 +611,13 @@
         padding: 6px 8px !important;
       }
       body.print-portrait .notes-lines {
-        gap: 13px !important;
+        gap: 8px !important;
       }
       body.print-portrait .sheet-footer {
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -525,7 +643,7 @@
         min-height: 12px !important;
       }
       body.print-landscape .qty-tag {
-        width: 48px !important;
+        width: 56px !important;
         font-size: 9px !important;
       }
       body.print-landscape .notes-box {
@@ -533,7 +651,7 @@
         padding: 5px 8px !important;
       }
       body.print-landscape .notes-lines {
-        gap: 11px !important;
+        gap: 7px !important;
       }
       body.print-landscape .sheet-footer {
         margin-top: 3px !important;
@@ -541,14 +659,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-grocery-shopping-list" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#grocery-shopping-list" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Items / Section
         <select id="rowsSelect">
@@ -573,22 +692,22 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this grocery and shopping list sheet">
-    <p>Organize shopping items across four category sections with checkboxes, quantity tags, Date and Store fields, and Pantry Check &amp; Extra Notes lines. Choose 6, 8, or 10 items per section and pick A4 or US Letter in portrait or landscape layout above before printing.</p>
+    <p>Organize shopping items across four category sections with interactive checkboxes, editable item names and quantities, Date and Store fields, and Pantry Check &amp; Extra Notes lines. Click any checkbox to mark an item picked up, click Clear to reset entries, choose 6, 8, or 10 items per section, and pick A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Grocery &amp; Shopping List</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Store:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
+        <div class="meta-field"><span>Store:</span><span class="meta-line" contenteditable="true" aria-label="Store"></span></div>
       </div>
     </header>
 
@@ -597,8 +716,8 @@
     <section class="notes-box" aria-label="Shopping notes">
       <div class="section-label">Pantry Check &amp; Extra Notes</div>
       <div class="notes-lines">
-        <span></span>
-        <span></span>
+        <span class="note-line" contenteditable="true"></span>
+        <span class="note-line" contenteditable="true"></span>
       </div>
     </section>
 
@@ -606,7 +725,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -615,6 +734,7 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const sheet = document.getElementById("sheet");
     const groceryGrid = document.getElementById("groceryGrid");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
 
     const categories = [
@@ -636,8 +756,9 @@
         for (let i = 0; i < itemCount; i++) {
           rowsHtml += `
             <div class="item-row">
-              <span class="checkbox-box"></span>
-              <span class="qty-tag">Qty:</span>
+              <span class="checkbox-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Mark ${catName} item ${i + 1} complete"></span>
+              <span class="item-name" contenteditable="true" aria-label="${catName} item ${i + 1}"></span>
+              <span class="qty-tag">Qty:<span class="qty-input" contenteditable="true" aria-label="${catName} item ${i + 1} quantity"></span></span>
             </div>
           `;
         }
@@ -648,7 +769,37 @@
         `;
         groceryGrid.appendChild(card);
       });
+
+      groceryGrid.querySelectorAll(".checkbox-box").forEach((box) => {
+        const toggle = () => {
+          const checked = box.classList.toggle("checked");
+          box.setAttribute("aria-checked", String(checked));
+          box.textContent = checked ? "\u2713" : "";
+          const row = box.closest(".item-row");
+          const nameEl = row && row.querySelector(".item-name");
+          if (nameEl) nameEl.classList.toggle("checked", checked);
+        };
+        box.addEventListener("click", toggle);
+        box.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
     }
+
+    clearBtn.addEventListener("click", () => {
+      sheet.querySelectorAll(".meta-line, .item-name, .qty-input, .note-line").forEach((el) => {
+        el.textContent = "";
+        el.classList.remove("checked");
+      });
+      groceryGrid.querySelectorAll(".checkbox-box").forEach((box) => {
+        box.classList.remove("checked");
+        box.setAttribute("aria-checked", "false");
+        box.textContent = "";
+      });
+    });
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);

@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matching Pairs Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable Matching Pairs worksheet with Match Identical Pairs and Match Category Pairs modes, editable name and date lines, interactive on-screen line drawing, Show Match Key toggle, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-matching.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .prompt-bar {
@@ -206,6 +230,7 @@
     }
 
     .match-board {
+      position: relative;
       width: 100%;
       flex: 1 1 auto;
       min-height: 0;
@@ -215,7 +240,18 @@
       align-items: stretch;
     }
 
+    .lines-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
     .match-col {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -234,6 +270,11 @@
       justify-content: space-between;
       gap: 10px;
       min-height: 0;
+    }
+
+    .match-card.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
     }
 
     .card-left {
@@ -273,12 +314,18 @@
     }
 
     .anchor-dot {
-      width: 12px;
-      height: 12px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 2px solid var(--ink);
       background: var(--surface);
       flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .anchor-dot.active {
+      background: var(--primary);
+      border-color: var(--primary);
     }
 
     .bridge-col {
@@ -340,21 +387,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -405,7 +474,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .prompt-bar {
@@ -419,6 +488,7 @@
         gap: 12px;
       }
 
+      .lines-svg,
       .bridge-col {
         display: none;
       }
@@ -457,7 +527,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -503,9 +572,12 @@
       .match-card {
         background: #ffffff !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -522,10 +594,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -560,14 +629,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-matching" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#matching" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Mode
         <select id="modeSelect">
@@ -595,29 +665,30 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="newBtn">New Sheet</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
+      <button type="button" class="primary" id="newBtn">New Sheet</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this matching pairs worksheet">
-    <p>Connect five numbered items on the left (1&ndash;5) to their matching partners on the right (A&ndash;E) in Match Identical Pairs or Match Category Pairs mode, with name and date fields at the top. Click New Sheet to shuffle pairs, toggle Show Match Key to display answers, and choose A4 or US Letter portrait or landscape layout above before printing.</p>
+    <p>Connect five numbered items on the left (1&ndash;5) to their matching partners on the right (A&ndash;E) in Match Identical Pairs or Match Category Pairs mode, with editable or write-in name and date fields. Click a left dot and then a right dot on screen to draw a connecting line (click an existing connection to remove it), click Clear to reset lines and header fields, click New Sheet to shuffle pairs, toggle Show Match Key to display answers, and choose A4 or US Letter portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Matching Pairs</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
     <div class="prompt-bar" id="promptBar">Draw a line from each item on the left (1&ndash;5) to its matching pair on the right (A&ndash;E).</div>
 
-    <div class="match-board" aria-label="Matching columns">
+    <div class="match-board" id="matchBoard" aria-label="Matching columns">
+      <svg class="lines-svg" id="linesSvg" aria-hidden="true"></svg>
       <div class="match-col" id="leftCol"></div>
       <div class="bridge-col" aria-hidden="true">
         <span>Draw</span>
@@ -632,7 +703,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -640,10 +711,13 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const keyToggle = document.getElementById("keyToggle");
+    const clearBtn = document.getElementById("clearBtn");
     const newBtn = document.getElementById("newBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const promptBar = document.getElementById("promptBar");
+    const matchBoard = document.getElementById("matchBoard");
+    const linesSvg = document.getElementById("linesSvg");
     const leftCol = document.getElementById("leftCol");
     const rightCol = document.getElementById("rightCol");
 
@@ -687,6 +761,8 @@
     ];
 
     let currentMatch = null;
+    let selectedLeftNum = null;
+    let connections = {}; // { [leftNum]: rightLetter }
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -699,6 +775,8 @@
 
     function buildMatchSet() {
       const mode = modeSelect.value;
+      selectedLeftNum = null;
+      connections = {};
 
       if (mode === "group") {
         promptBar.textContent = "Draw a line from each item on the left (1\u20135) to its matching pair on the right (A\u2013E).";
@@ -755,6 +833,37 @@
       renderMatch();
     }
 
+    function drawLines() {
+      const boardRect = matchBoard.getBoundingClientRect();
+      if (!boardRect.width || !boardRect.height) {
+        linesSvg.innerHTML = "";
+        return;
+      }
+
+      const activeMap = keyToggle.checked ? currentMatch.answerMap : connections;
+      const svgParts = [];
+
+      Object.entries(activeMap).forEach(([leftNumStr, rightLetter]) => {
+        if (!rightLetter) return;
+        const leftDot = leftCol.querySelector(`[data-left-dot="${leftNumStr}"]`);
+        const rightDot = rightCol.querySelector(`[data-right-dot="${rightLetter}"]`);
+        if (!leftDot || !rightDot) return;
+
+        const lr = leftDot.getBoundingClientRect();
+        const rr = rightDot.getBoundingClientRect();
+        const x1 = lr.left + lr.width / 2 - boardRect.left;
+        const y1 = lr.top + lr.height / 2 - boardRect.top;
+        const x2 = rr.left + rr.width / 2 - boardRect.left;
+        const y2 = rr.top + rr.height / 2 - boardRect.top;
+
+        svgParts.push(
+          `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />`
+        );
+      });
+
+      linesSvg.innerHTML = svgParts.join("");
+    }
+
     function renderMatch() {
       if (!currentMatch) return;
       const showKey = keyToggle.checked;
@@ -763,7 +872,13 @@
       currentMatch.leftItems.forEach((item) => {
         const card = document.createElement("div");
         card.className = "match-card";
-        const keyHtml = showKey ? `<span class="key-tag">&rarr; ${currentMatch.answerMap[item.num]}</span>` : "";
+        if (selectedLeftNum === item.num) card.classList.add("selected");
+
+        const pairedLetter = showKey ? currentMatch.answerMap[item.num] : connections[item.num];
+        const keyHtml = showKey
+          ? `<span class="key-tag">&rarr; ${currentMatch.answerMap[item.num]}</span>`
+          : (pairedLetter ? `<span class="key-tag">${pairedLetter}</span>` : "");
+
         card.innerHTML = `
           <div class="card-left">
             <span class="card-badge">${item.num}.</span>
@@ -772,9 +887,32 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             ${keyHtml}
-            <span class="anchor-dot"></span>
+            <span class="anchor-dot ${selectedLeftNum === item.num ? "active" : ""}" data-left-dot="${item.num}" role="button" tabindex="0" aria-label="Connect item ${item.num}"></span>
           </div>
         `;
+
+        const handleLeftClick = () => {
+          if (keyToggle.checked) return;
+          if (connections[item.num] && selectedLeftNum !== item.num) {
+            delete connections[item.num];
+            selectedLeftNum = null;
+            renderMatch();
+            return;
+          }
+          selectedLeftNum = selectedLeftNum === item.num ? null : item.num;
+          renderMatch();
+        };
+
+        card.addEventListener("click", handleLeftClick);
+        const dot = card.querySelector("[data-left-dot]");
+        dot.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            e.stopPropagation();
+            handleLeftClick();
+          }
+        });
+
         leftCol.appendChild(card);
       });
 
@@ -784,7 +922,7 @@
         card.className = "match-card";
         card.innerHTML = `
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="anchor-dot"></span>
+            <span class="anchor-dot" data-right-dot="${item.letter}" role="button" tabindex="0" aria-label="Connect option ${item.letter}"></span>
           </div>
           <div class="card-left">
             <span class="card-badge">${item.letter}.</span>
@@ -792,8 +930,40 @@
             <span class="card-label">${item.label}</span>
           </div>
         `;
+
+        const handleRightClick = () => {
+          if (keyToggle.checked || selectedLeftNum === null) return;
+          Object.keys(connections).forEach((k) => {
+            if (connections[k] === item.letter) delete connections[k];
+          });
+          connections[selectedLeftNum] = item.letter;
+          selectedLeftNum = null;
+          renderMatch();
+        };
+
+        card.addEventListener("click", handleRightClick);
+        const dot = card.querySelector("[data-right-dot]");
+        dot.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            e.stopPropagation();
+            handleRightClick();
+          }
+        });
+
         rightCol.appendChild(card);
       });
+
+      requestAnimationFrame(drawLines);
+    }
+
+    function clearSheet() {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      selectedLeftNum = null;
+      connections = {};
+      renderMatch();
     }
 
     const pageStyle = document.createElement("style");
@@ -811,13 +981,16 @@
 
       const size = paper === "paper-a4" ? "A4" : "letter";
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+      requestAnimationFrame(drawLines);
     }
 
     modeSelect.addEventListener("change", buildMatchSet);
+    clearBtn.addEventListener("click", clearSheet);
     newBtn.addEventListener("click", buildMatchSet);
     keyToggle.addEventListener("change", renderMatch);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
+    window.addEventListener("resize", () => requestAnimationFrame(drawLines));
     printBtn.addEventListener("click", () => {
       applySettings();
       window.print();

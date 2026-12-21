@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>To-Do List Sheet | PrintDeck</title>
+  <meta name="description" content="Printable to-do list sheet with Top 3 Priorities, 16/20/24 task rows, H/M/L priority markers, and Notes. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-todo-list.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 110px;
+      min-width: 110px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .top-priorities {
@@ -238,12 +262,26 @@
       border: 1.5px solid var(--ink);
       border-radius: 2px;
       flex: 0 0 auto;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .checkbox-box.checked {
+      background: var(--ink);
     }
 
     .write-line {
       flex: 1 1 auto;
       border-bottom: 1px solid var(--line);
       height: 16px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .write-line:focus {
+      background: #eff6ff;
     }
 
     .task-scroll {
@@ -279,7 +317,7 @@
     }
 
     .task-table th.col-priority {
-      width: 78px;
+      width: 84px;
       text-align: center;
     }
 
@@ -291,6 +329,14 @@
       border: 1px solid var(--line);
       padding: 3px 8px;
       vertical-align: middle;
+      font-size: 11.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .task-table td.task-cell:focus,
+    .task-table td.due-cell:focus {
+      background: #eff6ff;
     }
 
     .task-table td.cell-center {
@@ -304,12 +350,33 @@
       border: 1.5px solid var(--ink);
       border-radius: 2px;
       vertical-align: middle;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .cell-checkbox.checked {
+      background: var(--ink);
     }
 
     .priority-dots {
       font-size: 10.5px;
-      letter-spacing: 2px;
+      letter-spacing: 1px;
       color: var(--muted);
+      display: inline-flex;
+      gap: 3px;
+      user-select: none;
+    }
+
+    .prio-opt {
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .prio-opt.active {
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 700;
     }
 
     .notes-box {
@@ -322,14 +389,22 @@
 
     .notes-lines {
       display: grid;
-      gap: 16px;
-      padding-top: 4px;
+      gap: 6px;
+      padding-top: 2px;
     }
 
-    .notes-lines span {
+    .note-line {
       display: block;
       border-bottom: 1px solid var(--line);
-      height: 1px;
+      min-height: 17px;
+      font-size: 11.5px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .note-line:focus {
+      background: #eff6ff;
     }
 
     .sheet-footer {
@@ -368,21 +443,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -433,7 +530,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .top-priorities {
@@ -462,7 +559,7 @@
       }
 
       .notes-lines {
-        gap: 14px;
+        gap: 4px;
       }
 
       .sheet-footer {
@@ -477,7 +574,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -532,9 +628,30 @@
       .top-priorities {
         background: #ffffff !important;
       }
+
+      .meta-line,
+      .write-line,
+      .task-table td.task-cell,
+      .task-table td.due-cell,
+      .note-line {
+        background: transparent !important;
+      }
+
+      .checkbox-box.checked,
+      .cell-checkbox.checked {
+        background: #1f2937 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .prio-opt.active {
+        background: #1f2937 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -561,17 +678,14 @@
         margin-top: 8px !important;
         padding: 6px 8px !important;
       }
-      body.print-portrait .notes-lines {
-        gap: 13px !important;
+      body.print-portrait .note-line {
+        min-height: 14px !important;
       }
       body.print-portrait .sheet-footer {
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -607,8 +721,8 @@
         margin-top: 6px !important;
         padding: 5px 8px !important;
       }
-      body.print-landscape .notes-lines {
-        gap: 11px !important;
+      body.print-landscape .note-line {
+        min-height: 12px !important;
       }
       body.print-landscape .sheet-footer {
         margin-top: 3px !important;
@@ -616,14 +730,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-todo-list" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#To-Do-list" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Rows
         <select id="rowSelect">
@@ -648,22 +763,22 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this to-do list sheet">
-    <p>Keep daily or project tasks organized with a Top 3 Priorities checklist, a task table with 16, 20, or 24 rows, H/M/L priority markers, due or time slots, and a Notes &amp; Follow-Ups section. Choose your row count, paper size (A4 or US Letter), and portrait or landscape layout above before printing.</p>
+    <p>Keep daily or project tasks organized with a Top 3 Priorities checklist, a task table with 16, 20, or 24 rows, H/M/L priority markers, due or time slots, and a Notes &amp; Follow-Ups section. You can type directly into the header, priorities, tasks, and notes on screen, toggle checkboxes or H/M/L priority badges, or click Clear to reset everything for pen and paper. Choose your row count, paper size (A4 or US Letter), and portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">To-Do List</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Focus:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
+        <div class="meta-field"><span>Focus:</span><span class="meta-line" contenteditable="true" aria-label="Focus"></span></div>
       </div>
     </header>
 
@@ -672,18 +787,18 @@
       <div class="priority-list">
         <div class="priority-row">
           <span class="priority-num">1.</span>
-          <span class="checkbox-box"></span>
-          <span class="write-line"></span>
+          <span class="checkbox-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Top priority 1 complete"></span>
+          <span class="write-line" contenteditable="true" aria-label="Top priority 1"></span>
         </div>
         <div class="priority-row">
           <span class="priority-num">2.</span>
-          <span class="checkbox-box"></span>
-          <span class="write-line"></span>
+          <span class="checkbox-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Top priority 2 complete"></span>
+          <span class="write-line" contenteditable="true" aria-label="Top priority 2"></span>
         </div>
         <div class="priority-row">
           <span class="priority-num">3.</span>
-          <span class="checkbox-box"></span>
-          <span class="write-line"></span>
+          <span class="checkbox-box" role="checkbox" aria-checked="false" tabindex="0" aria-label="Top priority 3 complete"></span>
+          <span class="write-line" contenteditable="true" aria-label="Top priority 3"></span>
         </div>
       </div>
     </section>
@@ -705,8 +820,8 @@
     <section class="notes-box" aria-label="Notes">
       <div class="section-label">Notes &amp; Follow-Ups</div>
       <div class="notes-lines">
-        <span></span>
-        <span></span>
+        <span class="note-line" contenteditable="true" aria-label="Notes line 1"></span>
+        <span class="note-line" contenteditable="true" aria-label="Notes line 2"></span>
       </div>
     </section>
 
@@ -714,16 +829,39 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const rowSelect = document.getElementById("rowSelect");
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const sheet = document.getElementById("sheet");
     const taskBody = document.getElementById("taskBody");
     const printBtn = document.getElementById("printBtn");
+
+    function bindCheckbox(el, label) {
+      el.setAttribute("role", "checkbox");
+      el.setAttribute("aria-checked", "false");
+      el.tabIndex = 0;
+      el.setAttribute("aria-label", label);
+      function toggle() {
+        const checked = el.classList.toggle("checked");
+        el.setAttribute("aria-checked", String(checked));
+      }
+      el.addEventListener("click", toggle);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    }
+
+    sheet.querySelectorAll(".top-priorities .checkbox-box").forEach((box, idx) => {
+      bindCheckbox(box, `Top priority ${idx + 1} complete`);
+    });
 
     function renderRows() {
       const count = parseInt(rowSelect.value, 10);
@@ -731,14 +869,78 @@
 
       for (let i = 0; i < count; i++) {
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="cell-center"><span class="cell-checkbox"></span></td>
-          <td></td>
-          <td class="cell-center"><span class="priority-dots">H / M / L</span></td>
-          <td></td>
-        `;
+
+        const tdDone = document.createElement("td");
+        tdDone.className = "cell-center";
+        const cb = document.createElement("span");
+        cb.className = "cell-checkbox";
+        bindCheckbox(cb, `Task ${i + 1} done`);
+        tdDone.appendChild(cb);
+
+        const tdTask = document.createElement("td");
+        tdTask.className = "task-cell";
+        tdTask.contentEditable = "true";
+        tdTask.setAttribute("aria-label", `Task ${i + 1}`);
+
+        const tdPrio = document.createElement("td");
+        tdPrio.className = "cell-center";
+        const dots = document.createElement("span");
+        dots.className = "priority-dots";
+        ["H", "M", "L"].forEach((level) => {
+          const opt = document.createElement("span");
+          opt.className = "prio-opt";
+          opt.textContent = level;
+          opt.setAttribute("role", "button");
+          opt.tabIndex = 0;
+          opt.setAttribute("aria-pressed", "false");
+          opt.setAttribute("aria-label", `Task ${i + 1} priority ${level}`);
+          function togglePrio() {
+            const wasActive = opt.classList.contains("active");
+            dots.querySelectorAll(".prio-opt").forEach((o) => {
+              o.classList.remove("active");
+              o.setAttribute("aria-pressed", "false");
+            });
+            if (!wasActive) {
+              opt.classList.add("active");
+              opt.setAttribute("aria-pressed", "true");
+            }
+          }
+          opt.addEventListener("click", togglePrio);
+          opt.addEventListener("keydown", (e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              togglePrio();
+            }
+          });
+          dots.appendChild(opt);
+        });
+        tdPrio.appendChild(dots);
+
+        const tdDue = document.createElement("td");
+        tdDue.className = "due-cell";
+        tdDue.contentEditable = "true";
+        tdDue.setAttribute("aria-label", `Task ${i + 1} due or time`);
+
+        tr.appendChild(tdDone);
+        tr.appendChild(tdTask);
+        tr.appendChild(tdPrio);
+        tr.appendChild(tdDue);
         taskBody.appendChild(tr);
       }
+    }
+
+    function clearTodo() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      sheet.querySelectorAll(".checkbox-box, .cell-checkbox").forEach((box) => {
+        box.classList.remove("checked");
+        box.setAttribute("aria-checked", "false");
+      });
+      sheet.querySelectorAll(".prio-opt").forEach((opt) => {
+        opt.classList.remove("active");
+        opt.setAttribute("aria-pressed", "false");
+      });
     }
 
     const pageStyle = document.createElement("style");
@@ -761,6 +963,7 @@
     rowSelect.addEventListener("change", renderRows);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
+    clearBtn.addEventListener("click", clearTodo);
     printBtn.addEventListener("click", () => {
       applySettings();
       window.print();

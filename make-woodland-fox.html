@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Woodland Fox Coloring Page | PrintDeck</title>
+  <meta name="description" content="Printable woodland fox coloring page for kids with pine trees, mushrooms, and name/date lines. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-woodland-fox.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .coloring-stage {
@@ -255,21 +279,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -320,7 +366,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .coloring-stage {
@@ -347,7 +393,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -387,9 +432,12 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -402,10 +450,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -425,14 +470,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-woodland-fox" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-3.html#coloring-woodland-fox" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -449,28 +495,27 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this woodland fox coloring page">
-    <p>Print a bold-line woodland fox coloring sheet featuring a fox among pine trees, mushrooms, and forest grass with name and date lines at the top. Choose A4 or US Letter in portrait or landscape orientation before printing on standard printer paper or heavier card stock for crayons, colored pencils, or markers.</p>
+    <p>Print a bold-line woodland fox coloring sheet featuring a fox among pine trees, mushrooms, and forest grass with editable or write-in name and date lines at the top. Choose A4 or US Letter in portrait or landscape orientation before printing at 100% scale with fit-to-page disabled so the artwork fills a single page cleanly. Heavy outlines and large open shapes make it easy for younger kids using crayons or washable markers, while older artists can layer shading across the fur tufts, tail, and background pines using colored pencils on standard copy paper or card stock.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Woodland Fox</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Student name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
     <div class="coloring-stage" id="coloringStage">
       <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Woodland fox coloring page">
-        <!-- Background Pine Trees -->
         <polygon points="104,172 64,256 144,256" fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
         <polygon points="104,218 54,322 154,322" fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
         <rect x="94" y="322" width="20" height="36" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
@@ -479,14 +524,12 @@
         <polygon points="536,208 484,316 588,316" fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
         <rect x="526" y="316" width="20" height="38" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
 
-        <!-- Fox Ears -->
         <polygon points="236,242 214,132 296,196" fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
         <polygon points="242,224 228,158 278,198" fill="#ffffff" stroke="#18181b" stroke-width="4" stroke-linejoin="round" />
 
         <polygon points="404,242 426,132 344,196" fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
         <polygon points="398,224 412,158 362,198" fill="#ffffff" stroke="#18181b" stroke-width="4" stroke-linejoin="round" />
 
-        <!-- Fox Head & Cheek Tufts -->
         <path d="M222 256
                  C222 204 266 182 320 182
                  C374 182 418 204 418 256
@@ -494,11 +537,9 @@
                  C270 356 222 308 222 256 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
 
-        <!-- Cheek & Chin Fur Lines -->
         <path d="M228 286 Q274 294 320 384 Q366 294 412 286"
               fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
 
-        <!-- Eyes, Nose & Smile -->
         <circle cx="282" cy="254" r="8" fill="#18181b" />
         <circle cx="280" cy="252" r="2.5" fill="#ffffff" />
         <circle cx="358" cy="254" r="8" fill="#18181b" />
@@ -507,7 +548,6 @@
         <ellipse cx="320" cy="296" rx="14" ry="10" fill="#18181b" />
         <path d="M298 316 Q320 332 342 316" fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
 
-        <!-- Fox Body & Chest Patch -->
         <path d="M254 364
                  C228 418 226 512 246 588
                  L394 588
@@ -518,11 +558,9 @@
         <path d="M288 388 C282 444 288 504 320 536 C352 504 358 444 352 388"
               fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
 
-        <!-- Front Paws -->
         <ellipse cx="276" cy="596" rx="28" ry="15" fill="#ffffff" stroke="#18181b" stroke-width="5" />
         <ellipse cx="364" cy="596" rx="28" ry="15" fill="#ffffff" stroke="#18181b" stroke-width="5" />
 
-        <!-- Bushy Tail -->
         <path d="M402 524
                  C458 468 552 468 576 526
                  C596 574 552 622 492 612
@@ -531,7 +569,6 @@
         <path d="M518 486 C532 518 526 562 492 612"
               fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
 
-        <!-- Forest Ground, Mushrooms & Grass -->
         <line x1="28" y1="612" x2="612" y2="612" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
 
         <rect x="114" y="582" width="14" height="30" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="4.5" />
@@ -548,12 +585,13 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
 
@@ -574,8 +612,15 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
+    function clearMeta() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+    }
+
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
+    clearBtn.addEventListener("click", clearMeta);
     printBtn.addEventListener("click", () => {
       applySettings();
       window.print();

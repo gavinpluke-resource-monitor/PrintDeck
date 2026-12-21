@@ -6,6 +6,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Futoshiki Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable 6x6 Futoshiki inequality puzzle with three preset grids, interactive on-screen digit entry, inequality conflict highlighting, Eraser, Clear, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -106,6 +108,35 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .keypad-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .key-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      font-weight: 700;
+    }
+
+    .key-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
 
     .sheet-guide {
@@ -215,10 +246,27 @@
       color: var(--ink);
       background: var(--surface);
       user-select: none;
+      cursor: pointer;
     }
 
     .f-cell.given {
       background: var(--soft);
+      cursor: default;
+    }
+
+    .f-cell.user-entry {
+      color: var(--primary);
+    }
+
+    .f-cell.selected {
+      outline: 3px solid var(--primary);
+      outline-offset: -3px;
+      background: #eff6ff;
+    }
+
+    .f-cell.conflict {
+      background: #fee2e2;
+      color: #b91c1c;
     }
 
     .f-sign {
@@ -230,6 +278,10 @@
       color: var(--ink);
       user-select: none;
       line-height: 1;
+    }
+
+    .f-sign.conflict {
+      color: #b91c1c;
     }
 
     .rules-strip {
@@ -291,6 +343,11 @@
         margin-bottom: 10px;
       }
 
+      .keypad-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+
       .sheet-guide {
         margin-bottom: 12px;
         padding: 10px 12px;
@@ -314,6 +371,11 @@
         font-size: 22px;
       }
 
+      .rules-strip {
+        flex-direction: column;
+        gap: 4px;
+      }
+
       .sheet-footer {
         font-size: 9px;
         white-space: nowrap;
@@ -328,9 +390,12 @@
         background: #ffffff !important;
         width: 100%;
         height: 100%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .keypad-bar,
       .sheet-guide,
       .site-footer {
         display: none !important;
@@ -355,8 +420,17 @@
 
       .f-cell.given {
         background: var(--soft) !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      }
+
+      .f-cell.selected,
+      .f-cell.conflict {
+        outline: none !important;
+        background: #ffffff !important;
+      }
+
+      .f-cell.user-entry,
+      .f-sign.conflict {
+        color: var(--ink) !important;
       }
 
       @page {
@@ -384,17 +458,28 @@
 
     <div class="toolbar-group">
       <button type="button" id="shuffleBtn">New Grid</button>
+      <button type="button" id="eraserBtn">Erase</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
+  <div class="keypad-bar" role="toolbar" aria-label="Futoshiki digit keypad">
+    <span>Digit:</span>
+    <button type="button" class="key-btn active" data-digit="1">1</button>
+    <button type="button" class="key-btn" data-digit="2">2</button>
+    <button type="button" class="key-btn" data-digit="3">3</button>
+    <button type="button" class="key-btn" data-digit="4">4</button>
+    <button type="button" class="key-btn" data-digit="5">5</button>
+    <button type="button" class="key-btn" data-digit="6">6</button>
+  </div>
+
   <section class="sheet-guide" aria-label="About this Futoshiki puzzle sheet">
-    <p>Solve a 6&times;6 Futoshiki logic puzzle by placing digits 1&ndash;6 once per row and column while satisfying all horizontal and vertical inequality signs. Click New Grid to cycle through three presets, choose A4 or US Letter, and use Print for a clean sheet.</p>
+    <p>Solve a 6&times;6 Futoshiki logic puzzle by placing digits 1&ndash;6 once per row and column while satisfying all horizontal and vertical inequality signs. Click a cell and use your keyboard (1&ndash;6, Backspace/Delete, arrow keys) or the digit bar above; conflicts highlight automatically. Click New Grid to cycle presets, Clear to reset your entries, and Print for a clean sheet.</p>
   </section>
 
   <main class="sheet paper-a4" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Futoshiki</h1>
       <span class="sheet-subtitle" id="gridLabel">6x6 Inequality Grid &bull; Set 1</span>
     </header>
@@ -414,7 +499,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -502,12 +587,19 @@
     const size = 6;
     const paperSelect = document.getElementById("paperSelect");
     const shuffleBtn = document.getElementById("shuffleBtn");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const board = document.getElementById("futoshikiBoard");
     const gridLabel = document.getElementById("gridLabel");
+    const keyBtns = document.querySelectorAll(".key-btn");
 
     let setIndex = 0;
+    let userGrid = Array.from({ length: size }, () => Array(size).fill(0));
+    let selectedCell = null;
+    let activeDigit = 1;
+    let eraserMode = false;
 
     function formatVSign(code) {
       if (code === "^") return "\u25b2";
@@ -515,8 +607,80 @@
       return "";
     }
 
+    function checkInequality(a, b, sign) {
+      if (!a || !b || !sign) return true;
+      if (sign === "<") return a < b;
+      if (sign === ">") return a > b;
+      if (sign === "^") return a < b; // top cell smaller than bottom cell
+      if (sign === "v") return a > b; // top cell larger than bottom cell
+      return true;
+    }
+
+    function evaluateConflicts(current) {
+      const cellConflicts = Array.from({ length: size }, () => Array(size).fill(false));
+      const hConflicts = Array.from({ length: size }, () => Array(size - 1).fill(false));
+      const vConflicts = Array.from({ length: size - 1 }, () => Array(size).fill(false));
+
+      const valAt = (r, c) => current.givens[r][c] || userGrid[r][c] || 0;
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const v = valAt(r, c);
+          if (!v) continue;
+          for (let k = 0; k < size; k++) {
+            if (k !== c && valAt(r, k) === v) {
+              cellConflicts[r][c] = true;
+              cellConflicts[r][k] = true;
+            }
+            if (k !== r && valAt(k, c) === v) {
+              cellConflicts[r][c] = true;
+              cellConflicts[k][c] = true;
+            }
+          }
+        }
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const sign = current.hSigns[r][c];
+          if (!sign) continue;
+          const a = valAt(r, c);
+          const b = valAt(r, c + 1);
+          if (a && b && !checkInequality(a, b, sign)) {
+            hConflicts[r][c] = true;
+            cellConflicts[r][c] = true;
+            cellConflicts[r][c + 1] = true;
+          }
+        }
+      }
+
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size; c++) {
+          const sign = current.vSigns[r][c];
+          if (!sign) continue;
+          const a = valAt(r, c);
+          const b = valAt(r + 1, c);
+          if (a && b && !checkInequality(a, b, sign)) {
+            vConflicts[r][c] = true;
+            cellConflicts[r][c] = true;
+            cellConflicts[r + 1][c] = true;
+          }
+        }
+      }
+
+      return { cellConflicts, hConflicts, vConflicts };
+    }
+
+    function setCellValue(r, c, val) {
+      const current = futoshikiSets[setIndex % futoshikiSets.length];
+      if (current.givens[r][c]) return;
+      userGrid[r][c] = val;
+      renderFutoshiki();
+    }
+
     function renderFutoshiki() {
       const current = futoshikiSets[setIndex % futoshikiSets.length];
+      const { cellConflicts, hConflicts, vConflicts } = evaluateConflicts(current);
       gridLabel.textContent = current.label;
       board.innerHTML = "";
 
@@ -530,23 +694,47 @@
           if (isEvenRow && isEvenCol) {
             const r = gr / 2;
             const c = gc / 2;
-            const val = current.givens[r][c];
+            const givenVal = current.givens[r][c];
+            const val = givenVal || userGrid[r][c];
             const cell = document.createElement("div");
-            cell.className = val ? "f-cell given" : "f-cell";
+            cell.className = "f-cell";
+            if (givenVal) {
+              cell.classList.add("given");
+            } else if (val) {
+              cell.classList.add("user-entry");
+            }
+            if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
+              cell.classList.add("selected");
+            }
+            if (cellConflicts[r][c]) {
+              cell.classList.add("conflict");
+            }
+            cell.setAttribute("role", "gridcell");
+            cell.setAttribute("tabindex", "0");
             cell.textContent = val ? String(val) : "";
+
+            cell.addEventListener("click", () => {
+              selectedCell = { r, c };
+              if (!givenVal) {
+                setCellValue(r, c, eraserMode ? 0 : activeDigit);
+              } else {
+                renderFutoshiki();
+              }
+            });
+
             board.appendChild(cell);
           } else if (isEvenRow && !isEvenCol) {
             const r = gr / 2;
             const gapC = (gc - 1) / 2;
             const sign = document.createElement("div");
-            sign.className = "f-sign";
+            sign.className = hConflicts[r][gapC] ? "f-sign conflict" : "f-sign";
             sign.textContent = current.hSigns[r][gapC] || "";
             board.appendChild(sign);
           } else if (!isEvenRow && isEvenCol) {
             const gapR = (gr - 1) / 2;
             const c = gc / 2;
             const sign = document.createElement("div");
-            sign.className = "f-sign";
+            sign.className = vConflicts[gapR][c] ? "f-sign conflict" : "f-sign";
             sign.textContent = formatVSign(current.vSigns[gapR][c]);
             board.appendChild(sign);
           } else {
@@ -557,6 +745,68 @@
       }
     }
 
+    keyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        eraserMode = false;
+        eraserBtn.classList.remove("active");
+        activeDigit = Number(btn.dataset.digit);
+        keyBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (selectedCell) {
+          setCellValue(selectedCell.r, selectedCell.c, activeDigit);
+        }
+      });
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      eraserMode = !eraserMode;
+      eraserBtn.classList.toggle("active", eraserMode);
+      if (eraserMode) {
+        keyBtns.forEach((b) => b.classList.remove("active"));
+        if (selectedCell) setCellValue(selectedCell.r, selectedCell.c, 0);
+      } else {
+        const current = Array.from(keyBtns).find((b) => Number(b.dataset.digit) === activeDigit);
+        if (current) current.classList.add("active");
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      userGrid = Array.from({ length: size }, () => Array(size).fill(0));
+      renderFutoshiki();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!selectedCell) return;
+      const { r, c } = selectedCell;
+      if (e.key >= "1" && e.key <= "6") {
+        e.preventDefault();
+        activeDigit = Number(e.key);
+        eraserMode = false;
+        eraserBtn.classList.remove("active");
+        keyBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.digit) === activeDigit));
+        setCellValue(r, c, activeDigit);
+      } else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") {
+        e.preventDefault();
+        setCellValue(r, c, 0);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedCell = { r: (r + size - 1) % size, c };
+        renderFutoshiki();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedCell = { r: (r + 1) % size, c };
+        renderFutoshiki();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectedCell = { r, c: (c + size - 1) % size };
+        renderFutoshiki();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        selectedCell = { r, c: (c + 1) % size };
+        renderFutoshiki();
+      }
+    });
+
     function updatePaper() {
       sheet.classList.remove("paper-a4", "paper-letter");
       sheet.classList.add(paperSelect.value);
@@ -564,6 +814,8 @@
 
     shuffleBtn.addEventListener("click", () => {
       setIndex += 1;
+      userGrid = Array.from({ length: size }, () => Array(size).fill(0));
+      selectedCell = null;
       renderFutoshiki();
     });
     paperSelect.addEventListener("change", updatePaper);
@@ -574,4 +826,3 @@
   </script>
 </body>
 </html>
-

@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Labyrinth Maze Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable 29x29 Labyrinth Maze puzzle with seeded maze generation, interactive on-screen path tracing and eraser, Show Solution toggle, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-labyrinth-maze.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -219,6 +236,7 @@
       border: 3px solid var(--ink);
       background: var(--ink);
       margin: auto;
+      touch-action: none;
     }
 
     .mcell {
@@ -234,6 +252,15 @@
 
     .mcell.path {
       background: var(--surface);
+      cursor: pointer;
+    }
+
+    .mcell.traced {
+      background: #93c5fd;
+    }
+
+    .mcell.solution {
+      background: #cbd5e1;
     }
 
     .mcell.start {
@@ -241,6 +268,7 @@
       color: var(--ink);
       outline: 1.5px solid var(--ink);
       outline-offset: -1.5px;
+      cursor: pointer;
     }
 
     .mcell.finish {
@@ -248,6 +276,7 @@
       color: var(--surface);
       outline: 1.5px solid var(--surface);
       outline-offset: -2px;
+      cursor: pointer;
     }
 
     .rules-strip {
@@ -303,20 +332,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -407,6 +459,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -439,11 +493,8 @@
         min-height: 0 !important;
       }
 
-      .mcell,
-      .mcell.start,
-      .mcell.finish {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      .mcell.traced {
+        background: #ffffff !important;
       }
     }
 
@@ -459,9 +510,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -478,14 +527,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-labyrinth-maze" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#labyrinth-maze" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -500,21 +550,25 @@
           <option value="landscape">Landscape</option>
         </select>
       </label>
+      <label>
+        <input type="checkbox" id="solutionToggle">
+        Show Solution
+      </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="shuffleBtn">New Grid</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
+      <button type="button" class="primary" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this labyrinth maze puzzle">
-    <p>Trace a continuous route from IN to OUT across a 29&times;29 labyrinth grid with branching dead ends to watch out for. Click New Grid to generate another seeded maze set, and pick A4 or US Letter in portrait or landscape layout above before printing.</p>
+    <p>Trace a continuous route from IN to OUT across a 29&times;29 labyrinth grid with branching dead ends to watch out for. Drag or click path cells on screen to trace your route (click a traced cell to erase), toggle Show Solution to preview the shortest route, click Clear to erase your trace, click New Grid to generate another seeded maze set, and pick A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Labyrinth Maze</h1>
       <span class="sheet-subtitle" id="mazeLabel">29x29 Maze &bull; Set 1</span>
     </header>
@@ -534,13 +588,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const size = 29;
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const solutionToggle = document.getElementById("solutionToggle");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
@@ -551,6 +607,9 @@
     document.head.appendChild(pageStyle);
 
     let mazeIndex = 0;
+    let tracedCells = new Set();
+    let isPointerDown = false;
+    let paintMode = "add"; // "add" | "erase"
 
     function seededRng(seed) {
       let state = (seed * 1664525 + 1013904223) >>> 0;
@@ -606,19 +665,75 @@
       grid[startR][0] = 0;
       grid[endR][size - 1] = 0;
 
-      return { grid, startR, startC, endR, endC };
+      const solutionSet = solveMaze(grid, startR, startC, endR, endC);
+
+      return { grid, startR, startC, endR, endC, solutionSet };
+    }
+
+    function solveMaze(grid, startR, startC, endR, endC) {
+      const queue = [[startR, startC]];
+      const parent = new Map();
+      const key = (r, c) => `${r},${c}`;
+      parent.set(key(startR, startC), null);
+
+      const moves = [
+        [-1, 0],
+        [1, 0],
+        [0, -1],
+        [0, 1]
+      ];
+
+      while (queue.length > 0) {
+        const [r, c] = queue.shift();
+        if (r === endR && c === endC) break;
+
+        for (const [dr, dc] of moves) {
+          const nr = r + dr;
+          const nc = c + dc;
+          const k = key(nr, nc);
+          if (nr >= 0 && nr < size && nc >= 0 && nc < size && grid[nr][nc] === 0 && !parent.has(k)) {
+            parent.set(k, key(r, c));
+            queue.push([nr, nc]);
+          }
+        }
+      }
+
+      const sol = new Set();
+      let curr = key(endR, endC);
+      while (curr) {
+        sol.add(curr);
+        curr = parent.get(curr) || null;
+      }
+      return sol;
+    }
+
+    let currentMazeData = null;
+
+    function applyCellPaint(key, cellEl) {
+      if (solutionToggle.checked) return;
+      if (paintMode === "add") {
+        tracedCells.add(key);
+        cellEl.classList.add("traced");
+      } else {
+        tracedCells.delete(key);
+        cellEl.classList.remove("traced");
+      }
     }
 
     function renderMaze() {
       const setNum = mazeIndex + 1;
       mazeLabel.textContent = `29x29 Maze \u2022 Set ${setNum}`;
 
-      const { grid, startR, startC, endR, endC } = generateMaze(setNum * 4099);
+      currentMazeData = generateMaze(setNum * 4099);
+      const { grid, startR, startC, endR, endC, solutionSet } = currentMazeData;
+      const showSolution = solutionToggle.checked;
+
       mazeBoard.innerHTML = "";
 
       for (let r = 0; r < size; r++) {
         for (let c = 0; c < size; c++) {
           const cell = document.createElement("div");
+          const key = `${r},${c}`;
 
           if (r === startR && c === startC) {
             cell.className = "mcell start";
@@ -628,6 +743,24 @@
             cell.textContent = "OUT";
           } else if (grid[r][c] === 0) {
             cell.className = "mcell path";
+            if (showSolution && solutionSet.has(key)) {
+              cell.classList.add("solution");
+            } else if (!showSolution && tracedCells.has(key)) {
+              cell.classList.add("traced");
+            }
+
+            cell.addEventListener("pointerdown", (e) => {
+              if (solutionToggle.checked) return;
+              e.preventDefault();
+              isPointerDown = true;
+              paintMode = tracedCells.has(key) ? "erase" : "add";
+              applyCellPaint(key, cell);
+            });
+
+            cell.addEventListener("pointerenter", () => {
+              if (!isPointerDown || solutionToggle.checked) return;
+              applyCellPaint(key, cell);
+            });
           } else {
             cell.className = "mcell";
           }
@@ -635,6 +768,11 @@
           mazeBoard.appendChild(cell);
         }
       }
+    }
+
+    function clearTrace() {
+      tracedCells.clear();
+      renderMaze();
     }
 
     function updatePaper() {
@@ -647,12 +785,19 @@
       document.body.classList.remove("print-portrait", "print-landscape");
       document.body.classList.add("print-" + layout);
 
-      const size = paper === "paper-a4" ? "A4" : "letter";
-      pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
+      const sizeAttr = paper === "paper-a4" ? "A4" : "letter";
+      pageStyle.textContent = `@page { size: ${sizeAttr} ${layout}; margin: 6mm; }`;
     }
 
+    window.addEventListener("pointerup", () => {
+      isPointerDown = false;
+    });
+
+    clearBtn.addEventListener("click", clearTrace);
+    solutionToggle.addEventListener("change", renderMaze);
     shuffleBtn.addEventListener("click", () => {
       mazeIndex += 1;
+      tracedCells.clear();
       renderMaze();
     });
     paperSelect.addEventListener("change", updatePaper);

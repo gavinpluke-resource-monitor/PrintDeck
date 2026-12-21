@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enchanted Woodland &amp; Mushrooms Coloring Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Enchanted Woodland &amp; Mushrooms coloring sheet with fairy, hobbit burrow, lanterns, ferns, 3D mushrooms, interactive on-screen color palette, Eraser, Clear, New Grid, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-coloring-woodland-mushrooms.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -107,6 +124,36 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .palette-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .sheet-guide {
@@ -206,6 +253,15 @@
       background: var(--surface);
     }
 
+    .colorable {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .colorable:hover {
+      opacity: 0.88;
+    }
+
     .sheet-footer {
       width: 100%;
       margin-top: 8px;
@@ -242,20 +298,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -268,6 +347,16 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .palette-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+
+      .swatch {
+        width: 22px;
+        height: 22px;
       }
 
       .sheet-guide {
@@ -329,9 +418,12 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .palette-bar,
       .sheet-guide,
       .site-footer {
         display: none !important;
@@ -393,14 +485,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-coloring-woodland-mushrooms" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-5.html#woodland-mushrooms" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -417,19 +510,31 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="eraserBtn">Eraser</button>
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
+  <div class="palette-bar" role="toolbar" aria-label="Coloring palette">
+    <span>Color:</span>
+    <button type="button" class="swatch active" data-color="#ef4444" style="background:#ef4444" aria-label="Toadstool Red"></button>
+    <button type="button" class="swatch" data-color="#fde047" style="background:#fde047" aria-label="Lantern Gold"></button>
+    <button type="button" class="swatch" data-color="#86efac" style="background:#86efac" aria-label="Moss Green"></button>
+    <button type="button" class="swatch" data-color="#c4b5fd" style="background:#c4b5fd" aria-label="Fairy Lilac"></button>
+    <button type="button" class="swatch" data-color="#fdba74" style="background:#fdba74" aria-label="Burrow Amber"></button>
+    <button type="button" class="swatch" data-color="#93c5fd" style="background:#93c5fd" aria-label="Wing Sky"></button>
+    <button type="button" class="swatch" data-color="#9ca3af" style="background:#9ca3af" aria-label="Stone Grey"></button>
+  </div>
+
   <section class="sheet-guide" aria-label="About this enchanted woodland and mushrooms coloring sheet">
-    <p>Color a detailed woodland scene framed by an arched bough with a crescent moon, sparkle stars, hanging lanterns, a winged fairy with a star wand, a round-door hobbit burrow with chimney smoke and a walking figure, dragonflies, fern fronds, stepping stones, and shaded 3D spotted and ribbed mushrooms. Click New Grid to vary spot placements and mirror the fairy and burrow layout, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+    <p>Color a detailed woodland scene framed by an arched bough with a crescent moon, sparkle stars, hanging lanterns, a winged fairy with a star wand, a round-door hobbit burrow with chimney smoke and a walking figure, dragonflies, fern fronds, stepping stones, and shaded 3D spotted and ribbed mushrooms. Click any shape on screen to fill it with the active palette color, use Eraser to reset a shape, click Clear to reset coloring, use New Grid to vary spot placements and mirror the layout, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Enchanted Woodland &amp; Mushrooms</h1>
       <span class="sheet-subtitle" id="designLabel">Fairy Hollow &amp; Hobbit Burrow &bull; Set 1</span>
     </header>
@@ -442,17 +547,20 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const artworkSvg = document.getElementById("artworkSvg");
     const designLabel = document.getElementById("designLabel");
+    const swatches = document.querySelectorAll(".swatch");
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -464,12 +572,44 @@
     ];
 
     let designIndex = 0;
+    let activeColor = "#ef4444";
+    let eraserMode = false;
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        eraserMode = false;
+        eraserBtn.classList.remove("primary");
+        activeColor = btn.dataset.color;
+        swatches.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      eraserMode = !eraserMode;
+      eraserBtn.classList.toggle("primary", eraserMode);
+      if (eraserMode) {
+        swatches.forEach((s) => s.classList.remove("active"));
+      } else {
+        const current = Array.from(swatches).find((s) => s.dataset.color === activeColor);
+        if (current) current.classList.add("active");
+      }
+    });
 
     function createSvgEl(tag, attrs = {}) {
       const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
       for (const [key, val] of Object.entries(attrs)) {
         el.setAttribute(key, String(val));
       }
+      return el;
+    }
+
+    function markColorable(el) {
+      el.classList.add("colorable");
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.setAttribute("fill", eraserMode ? "#ffffff" : activeColor);
+      });
       return el;
     }
 
@@ -490,7 +630,7 @@
         Q 0 0, 0 ${-size}
         Z
       `;
-      g.appendChild(createSvgEl("path", { d }));
+      g.appendChild(markColorable(createSvgEl("path", { d })));
       parent.appendChild(g);
     }
 
@@ -515,7 +655,7 @@
         "stroke-width": "1.3"
       }));
 
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: `
           M ${cx - halfStem * 1.32} ${baseY}
           C ${cx - halfStem * 0.95} ${baseY - stemH * 0.45}, ${cx - halfStem * 0.85} ${capY + 8}, ${cx - halfStem} ${capY + 4}
@@ -524,7 +664,7 @@
           Z
         `,
         "stroke-width": "2.2"
-      }));
+      })));
 
       [-0.45, 0.15, 0.52, 0.78].forEach((frac, idx) => {
         const xTop = cx + frac * halfStem * 0.8;
@@ -537,7 +677,7 @@
       });
 
       const collarY = capY + Math.min(26, stemH * 0.22);
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: `
           M ${cx - halfStem * 0.92} ${collarY - 4}
           Q ${cx} ${collarY + 2}, ${cx + halfStem * 0.92} ${collarY - 4}
@@ -546,7 +686,7 @@
           Z
         `,
         "stroke-width": "1.6"
-      }));
+      })));
 
       const rimCurveY = capY + Math.max(10, capH * 0.14);
       const gillCount = 13;
@@ -562,7 +702,7 @@
         }));
       }
 
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: `
           M ${cx - halfCap} ${capY + 6}
           C ${cx - halfCap * 1.06} ${capY - capH * 0.76}, ${cx - halfCap * 0.44} ${capY - capH}, ${cx} ${capY - capH}
@@ -571,7 +711,7 @@
           Z
         `,
         "stroke-width": "2.5"
-      }));
+      })));
 
       g.appendChild(createSvgEl("path", {
         d: `M ${cx - halfCap * 0.72} ${capY - capH * 0.12} C ${cx - halfCap * 0.68} ${capY - capH * 0.72}, ${cx - halfCap * 0.25} ${capY - capH * 0.9}, ${cx + halfCap * 0.12} ${capY - capH * 0.94}`,
@@ -607,14 +747,14 @@
           const foreshorten = 1 - Math.abs(sxNorm) * 0.55;
           const rx = Math.max(2.5, capW * s.baseR * foreshorten);
           const ry = Math.max(2.2, capW * s.baseR * 0.82);
-          g.appendChild(createSvgEl("ellipse", {
+          g.appendChild(markColorable(createSvgEl("ellipse", {
             cx: sx,
             cy: sy,
             rx,
             ry,
             transform: `rotate(${sxNorm * 28} ${sx} ${sy})`,
             "stroke-width": "1.5"
-          }));
+          })));
         });
       } else {
         for (let i = -5; i <= 5; i++) {
@@ -639,49 +779,49 @@
         "stroke-linecap": "round"
       });
 
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M -150 95 C -145 10, -85 -45, 0 -48 C 85 -45, 145 10, 150 95 Z",
         "stroke-width": "2.4"
-      }));
+      })));
 
-      g.appendChild(createSvgEl("rect", { x: 48, y: -64, width: 22, height: 34, rx: 2, "stroke-width": "2" }));
-      g.appendChild(createSvgEl("rect", { x: 44, y: -68, width: 30, height: 6, rx: 2, "stroke-width": "2" }));
+      g.appendChild(markColorable(createSvgEl("rect", { x: 48, y: -64, width: 22, height: 34, rx: 2, "stroke-width": "2" })));
+      g.appendChild(markColorable(createSvgEl("rect", { x: 44, y: -68, width: 30, height: 6, rx: 2, "stroke-width": "2" })));
       g.appendChild(createSvgEl("path", {
         d: "M 58 -74 C 50 -90, 74 -98, 66 -116 C 60 -128, 76 -136, 70 -148",
         fill: "none",
         "stroke-width": "1.6"
       }));
 
-      g.appendChild(createSvgEl("circle", { cx: -12, cy: 42, r: 44, "stroke-width": "2.4" }));
-      g.appendChild(createSvgEl("circle", { cx: -12, cy: 42, r: 38, "stroke-width": "1.7" }));
+      g.appendChild(markColorable(createSvgEl("circle", { cx: -12, cy: 42, r: 44, "stroke-width": "2.4" })));
+      g.appendChild(markColorable(createSvgEl("circle", { cx: -12, cy: 42, r: 38, "stroke-width": "1.7" })));
       g.appendChild(createSvgEl("line", { x1: -50, y1: 42, x2: 26, y2: 42, "stroke-width": "1.5" }));
       g.appendChild(createSvgEl("line", { x1: -12, y1: 4, x2: -12, y2: 80, "stroke-width": "1.5" }));
       g.appendChild(createSvgEl("circle", { cx: 16, cy: 46, r: 3.5, "stroke-width": "1.6" }));
 
-      g.appendChild(createSvgEl("circle", { cx: 56, cy: 46, r: 16, "stroke-width": "2" }));
+      g.appendChild(markColorable(createSvgEl("circle", { cx: 56, cy: 46, r: 16, "stroke-width": "2" })));
       g.appendChild(createSvgEl("line", { x1: 40, y1: 46, x2: 72, y2: 46, "stroke-width": "1.4" }));
       g.appendChild(createSvgEl("line", { x1: 56, y1: 30, x2: 56, y2: 62, "stroke-width": "1.4" }));
 
       const hx = -86;
       const hy = 95;
-      g.appendChild(createSvgEl("ellipse", { cx: hx - 8, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" }));
-      g.appendChild(createSvgEl("ellipse", { cx: hx + 10, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" }));
-      g.appendChild(createSvgEl("rect", { x: hx - 10, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" }));
-      g.appendChild(createSvgEl("rect", { x: hx + 3, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" }));
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: hx - 8, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" })));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: hx + 10, cy: hy - 3, rx: 9, ry: 4, "stroke-width": "1.7" })));
+      g.appendChild(markColorable(createSvgEl("rect", { x: hx - 10, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" })));
+      g.appendChild(markColorable(createSvgEl("rect", { x: hx + 3, y: hy - 24, width: 7, height: 18, rx: 2, "stroke-width": "1.7" })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: `M ${hx - 14} ${hy - 22} L ${hx - 10} ${hy - 50} L ${hx + 12} ${hy - 50} L ${hx + 16} ${hy - 22} Z`,
         "stroke-width": "1.9"
-      }));
-      g.appendChild(createSvgEl("circle", { cx: hx + 1, cy: hy - 61, r: 11, "stroke-width": "1.9" }));
-      g.appendChild(createSvgEl("path", {
+      })));
+      g.appendChild(markColorable(createSvgEl("circle", { cx: hx + 1, cy: hy - 61, r: 11, "stroke-width": "1.9" })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: `M ${hx - 10} ${hy - 63} C ${hx - 14} ${hy - 72}, ${hx - 4} ${hy - 77}, ${hx + 3} ${hy - 73} C ${hx + 10} ${hy - 77}, ${hx + 16} ${hy - 70}, ${hx + 12} ${hy - 62}`,
         "stroke-width": "1.6"
-      }));
+      })));
       g.appendChild(createSvgEl("line", { x1: hx + 22, y1: hy, x2: hx + 26, y2: hy - 78, "stroke-width": "2" }));
-      g.appendChild(createSvgEl("polygon", {
+      g.appendChild(markColorable(createSvgEl("polygon", {
         points: `${hx + 26},${hy - 88} ${hx + 20},${hy - 78} ${hx + 32},${hy - 78}`,
         "stroke-width": "1.5"
-      }));
+      })));
 
       parent.appendChild(g);
     }
@@ -695,29 +835,29 @@
         "stroke-linecap": "round"
       });
 
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M -4 -26 C -48 -68, -82 -34, -56 -4 C -36 16, -12 4, -4 -14 Z",
         "stroke-width": "2"
-      }));
-      g.appendChild(createSvgEl("path", {
+      })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M 4 -26 C 48 -68, 82 -34, 56 -4 C 36 16, 12 4, 4 -14 Z",
         "stroke-width": "2"
-      }));
-      g.appendChild(createSvgEl("path", {
+      })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M -4 -10 C -42 6, -54 38, -26 42 C -10 44, -6 18, -4 -4 Z",
         "stroke-width": "1.9"
-      }));
-      g.appendChild(createSvgEl("path", {
+      })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M 4 -10 C 42 6, 54 38, 26 42 C 10 44, 6 18, 4 -4 Z",
         "stroke-width": "1.9"
-      }));
+      })));
 
       g.appendChild(createSvgEl("path", { d: "M -6 -22 Q -38 -40, -54 -14", fill: "none", "stroke-width": "1.2" }));
       g.appendChild(createSvgEl("path", { d: "M 6 -22 Q 38 -40, 54 -14", fill: "none", "stroke-width": "1.2" }));
 
-      g.appendChild(createSvgEl("circle", { cx: 0, cy: -36, r: 9, "stroke-width": "1.9" }));
-      g.appendChild(createSvgEl("polygon", { points: "-9,-37 -17,-41 -10,-33", "stroke-width": "1.5" }));
-      g.appendChild(createSvgEl("polygon", { points: "9,-37 17,-41 10,-33", "stroke-width": "1.5" }));
+      g.appendChild(markColorable(createSvgEl("circle", { cx: 0, cy: -36, r: 9, "stroke-width": "1.9" })));
+      g.appendChild(markColorable(createSvgEl("polygon", { points: "-9,-37 -17,-41 -10,-33", "stroke-width": "1.5" })));
+      g.appendChild(markColorable(createSvgEl("polygon", { points: "9,-37 17,-41 10,-33", "stroke-width": "1.5" })));
 
       g.appendChild(createSvgEl("path", {
         d: "M -9 -39 C -14 -26, -16 -12, -12 4",
@@ -730,14 +870,14 @@
         "stroke-width": "1.7"
       }));
 
-      g.appendChild(createSvgEl("path", {
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M -7 -26 L 7 -26 L 10 -6 L -10 -6 Z",
         "stroke-width": "1.8"
-      }));
-      g.appendChild(createSvgEl("path", {
+      })));
+      g.appendChild(markColorable(createSvgEl("path", {
         d: "M -10 -6 C -22 8, -18 22, -6 18 C -2 24, 2 24, 6 18 C 18 22, 22 8, 10 -6 Z",
         "stroke-width": "1.9"
-      }));
+      })));
 
       g.appendChild(createSvgEl("path", { d: "M -7 -22 L -24 -12 L -34 -20", fill: "none", "stroke-width": "1.8" }));
       g.appendChild(createSvgEl("path", { d: "M 7 -22 L 24 -16 L 38 -34", fill: "none", "stroke-width": "1.8" }));
@@ -758,12 +898,12 @@
         "stroke-linejoin": "round"
       });
 
-      g.appendChild(createSvgEl("ellipse", { cx: -22, cy: -6, rx: 22, ry: 7, transform: "rotate(-18 -22 -6)", "stroke-width": "1.5" }));
-      g.appendChild(createSvgEl("ellipse", { cx: 22, cy: -6, rx: 22, ry: 7, transform: "rotate(18 22 -6)", "stroke-width": "1.5" }));
-      g.appendChild(createSvgEl("ellipse", { cx: -18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(14 -18 2)", "stroke-width": "1.4" }));
-      g.appendChild(createSvgEl("ellipse", { cx: 18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(-14 18 2)", "stroke-width": "1.4" }));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: -22, cy: -6, rx: 22, ry: 7, transform: "rotate(-18 -22 -6)", "stroke-width": "1.5" })));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: 22, cy: -6, rx: 22, ry: 7, transform: "rotate(18 22 -6)", "stroke-width": "1.5" })));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: -18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(14 -18 2)", "stroke-width": "1.4" })));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: 18, cy: 2, rx: 18, ry: 5.5, transform: "rotate(-14 18 2)", "stroke-width": "1.4" })));
 
-      g.appendChild(createSvgEl("ellipse", { cx: 0, cy: 0, rx: 5, ry: 6, "stroke-width": "1.6" }));
+      g.appendChild(markColorable(createSvgEl("ellipse", { cx: 0, cy: 0, rx: 5, ry: 6, "stroke-width": "1.6" })));
       g.appendChild(createSvgEl("path", { d: "M 0 6 L 0 28", "stroke-width": "2.2" }));
 
       parent.appendChild(g);
@@ -790,14 +930,14 @@
         const py = -length * 0.14 * 4 * t * (1 - t) - length * 0.04 * t;
         const leafletLen = (1 - Math.abs(t - 0.45)) * 26 + 8;
 
-        g.appendChild(createSvgEl("path", {
+        g.appendChild(markColorable(createSvgEl("path", {
           d: `M ${px} ${py} Q ${px + leafletLen * 0.4} ${py - leafletLen * 0.65}, ${px + leafletLen} ${py - leafletLen * 0.35} Q ${px + leafletLen * 0.5} ${py}, ${px} ${py}`,
           "stroke-width": "1.4"
-        }));
-        g.appendChild(createSvgEl("path", {
+        })));
+        g.appendChild(markColorable(createSvgEl("path", {
           d: `M ${px} ${py} Q ${px + leafletLen * 0.4} ${py + leafletLen * 0.65}, ${px + leafletLen} ${py + leafletLen * 0.35} Q ${px + leafletLen * 0.5} ${py}, ${px} ${py}`,
           "stroke-width": "1.4"
-        }));
+        })));
       }
 
       parent.appendChild(g);
@@ -843,12 +983,12 @@
         "stroke-width": "1.6"
       }));
 
-      artworkSvg.appendChild(createSvgEl("path", {
+      artworkSvg.appendChild(markColorable(createSvgEl("path", {
         d: "M 380 54 A 24 24 0 1 0 380 102 A 18 18 0 1 1 380 54 Z",
         fill: "#ffffff",
         stroke: "#1f2937",
         "stroke-width": "1.8"
-      }));
+      })));
       drawSparkleStar(artworkSvg, 250, 96, 12, 0);
       drawSparkleStar(artworkSvg, 510, 96, 12, 20);
       drawSparkleStar(artworkSvg, 165, 148, 9, 10);
@@ -857,21 +997,21 @@
       [185, 575].forEach((lx, idx) => {
         const topY = 122 + idx * 4;
         artworkSvg.appendChild(createSvgEl("line", { x1: lx, y1: topY, x2: lx, y2: topY + 34, stroke: "#1f2937", "stroke-width": "1.6" }));
-        artworkSvg.appendChild(createSvgEl("polygon", {
+        artworkSvg.appendChild(markColorable(createSvgEl("polygon", {
           points: `${lx - 13},${topY + 62} ${lx + 13},${topY + 62} ${lx + 9},${topY + 34} ${lx - 9},${topY + 34}`,
           fill: "#ffffff",
           stroke: "#1f2937",
           "stroke-width": "1.8"
-        }));
+        })));
         drawSparkleStar(artworkSvg, lx, topY + 48, 6, 0);
       });
 
-      artworkSvg.appendChild(createSvgEl("path", {
+      artworkSvg.appendChild(markColorable(createSvgEl("path", {
         d: "M 34 745 Q 190 700 380 735 T 726 720 L 726 946 L 34 946 Z",
         fill: "#ffffff",
         stroke: "#1f2937",
         "stroke-width": "2.2"
-      }));
+      })));
 
       const stones = [
         [380, 775, 22, 9],
@@ -881,7 +1021,7 @@
         [395, 912, 38, 13]
       ];
       stones.forEach(([sx, sy, rx, ry]) => {
-        artworkSvg.appendChild(createSvgEl("ellipse", {
+        artworkSvg.appendChild(markColorable(createSvgEl("ellipse", {
           cx: sx,
           cy: sy,
           rx,
@@ -889,7 +1029,7 @@
           fill: "#ffffff",
           stroke: "#1f2937",
           "stroke-width": "1.6"
-        }));
+        })));
       });
 
       if (!current.mirror) {
@@ -920,6 +1060,10 @@
       drawFernFrond(artworkSvg, 704, 865, -145, 130, 0.95);
       drawFernFrond(artworkSvg, 686, 888, -168, 115, 0.85);
     }
+
+    clearBtn.addEventListener("click", () => {
+      artworkSvg.querySelectorAll(".colorable").forEach((el) => el.setAttribute("fill", "#ffffff"));
+    });
 
     function applySettings() {
       const paper = paperSelect.value;

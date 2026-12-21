@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Symmetrical Geometric Mandala Coloring Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Symmetrical Geometric Mandala coloring sheet with 8-fold, 12-fold, and 16-fold radial symmetry, interactive on-screen color palette, Eraser, Clear, New Grid, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-coloring-geometric-mandala.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -107,6 +124,36 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .palette-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .sheet-guide {
@@ -206,6 +253,15 @@
       background: var(--surface);
     }
 
+    .colorable {
+      cursor: pointer;
+      transition: opacity 0.12s ease;
+    }
+
+    .colorable:hover {
+      opacity: 0.88;
+    }
+
     .sheet-footer {
       width: 100%;
       margin-top: 8px;
@@ -242,20 +298,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -268,6 +347,16 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .palette-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+
+      .swatch {
+        width: 22px;
+        height: 22px;
       }
 
       .sheet-guide {
@@ -329,9 +418,12 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .palette-bar,
       .sheet-guide,
       .site-footer {
         display: none !important;
@@ -393,14 +485,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-coloring-geometric-mandala" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-5.html#geometric-mandala" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -417,19 +510,31 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="eraserBtn">Eraser</button>
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
+  <div class="palette-bar" role="toolbar" aria-label="Coloring palette">
+    <span>Color:</span>
+    <button type="button" class="swatch active" data-color="#ec4899" style="background:#ec4899" aria-label="Rose"></button>
+    <button type="button" class="swatch" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Amethyst"></button>
+    <button type="button" class="swatch" data-color="#0ea5e9" style="background:#0ea5e9" aria-label="Sky"></button>
+    <button type="button" class="swatch" data-color="#14b8a6" style="background:#14b8a6" aria-label="Teal"></button>
+    <button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b" aria-label="Amber"></button>
+    <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" aria-label="Coral"></button>
+    <button type="button" class="swatch" data-color="#84cc16" style="background:#84cc16" aria-label="Lime"></button>
+  </div>
+
   <section class="sheet-guide" aria-label="About this symmetrical geometric mandala coloring sheet">
-    <p>Color a bordered radial mandala built from concentric rings, pointed outer tips, arched petals, diamond motifs, inner chevrons and spokes, and nested center circles. Click New Grid to cycle between 12-fold, 16-fold, and 8-fold symmetry, choose A4 or US Letter in portrait or landscape layout, and print.</p>
+    <p>Color a bordered radial mandala built from concentric rings, pointed outer tips, arched petals, diamond motifs, inner chevrons and spokes, and nested center circles. Click any mandala segment on screen to fill it with the active palette color, use Eraser to reset a segment, click Clear to reset coloring, click New Grid to cycle between 12-fold, 16-fold, and 8-fold symmetry, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Symmetrical Geometric Mandala</h1>
       <span class="sheet-subtitle" id="designLabel">12-Fold Symmetry &bull; Set 1</span>
     </header>
@@ -442,17 +547,20 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const eraserBtn = document.getElementById("eraserBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const artworkSvg = document.getElementById("artworkSvg");
     const designLabel = document.getElementById("designLabel");
+    const swatches = document.querySelectorAll(".swatch");
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -464,12 +572,44 @@
     ];
 
     let designIndex = 0;
+    let activeColor = "#ec4899";
+    let eraserMode = false;
+
+    swatches.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        eraserMode = false;
+        eraserBtn.classList.remove("primary");
+        activeColor = btn.dataset.color;
+        swatches.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    eraserBtn.addEventListener("click", () => {
+      eraserMode = !eraserMode;
+      eraserBtn.classList.toggle("primary", eraserMode);
+      if (eraserMode) {
+        swatches.forEach((s) => s.classList.remove("active"));
+      } else {
+        const current = Array.from(swatches).find((s) => s.dataset.color === activeColor);
+        if (current) current.classList.add("active");
+      }
+    });
 
     function createSvgEl(tag, attrs = {}) {
       const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
       for (const [key, val] of Object.entries(attrs)) {
         el.setAttribute(key, String(val));
       }
+      return el;
+    }
+
+    function markColorable(el) {
+      el.classList.add("colorable");
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        el.setAttribute("fill", eraserMode ? "#ffffff" : activeColor);
+      });
       return el;
     }
 
@@ -524,14 +664,14 @@
       ];
 
       ringRadii.forEach((r, idx) => {
-        artworkSvg.appendChild(createSvgEl("circle", {
+        artworkSvg.appendChild(markColorable(createSvgEl("circle", {
           cx,
           cy,
           r,
           fill: "#ffffff",
           stroke: "#1f2937",
           "stroke-width": idx === 0 || idx === 2 ? "2.2" : "1.5"
-        }));
+        })));
       });
 
       const symmetryGroup = createSvgEl("g", {
@@ -551,9 +691,10 @@
         const pBaseR = polarToCartesian(cx, cy, maxR * 0.88, a1 - step * 0.15);
         const pBaseC = polarToCartesian(cx, cy, maxR * 0.88, aMid);
 
-        symmetryGroup.appendChild(createSvgEl("polygon", {
-          points: `${pBaseL.x},${pBaseL.y} ${pTip.x},${pTip.y} ${pBaseR.x},${pBaseR.y} ${pBaseC.x},${pBaseC.y}`
-        }));
+        symmetryGroup.appendChild(markColorable(createSvgEl("polygon", {
+          points: `${pBaseL.x},${pBaseL.y} ${pTip.x},${pTip.y} ${pBaseR.x},${pBaseR.y} ${pBaseC.x},${pBaseC.y}`,
+          fill: "#ffffff"
+        })));
 
         const pArchL = polarToCartesian(cx, cy, maxR * 0.72, a0);
         const pArchR = polarToCartesian(cx, cy, maxR * 0.72, a1);
@@ -561,27 +702,30 @@
         const pArchCtrlL = polarToCartesian(cx, cy, maxR * 0.82, a0 + step * 0.25);
         const pArchCtrlR = polarToCartesian(cx, cy, maxR * 0.82, a1 - step * 0.25);
 
-        symmetryGroup.appendChild(createSvgEl("path", {
-          d: `M ${pArchL.x} ${pArchL.y} Q ${pArchCtrlL.x} ${pArchCtrlL.y} ${pArchPeak.x} ${pArchPeak.y} Q ${pArchCtrlR.x} ${pArchCtrlR.y} ${pArchR.x} ${pArchR.y} Z`
-        }));
+        symmetryGroup.appendChild(markColorable(createSvgEl("path", {
+          d: `M ${pArchL.x} ${pArchL.y} Q ${pArchCtrlL.x} ${pArchCtrlL.y} ${pArchPeak.x} ${pArchPeak.y} Q ${pArchCtrlR.x} ${pArchCtrlR.y} ${pArchR.x} ${pArchR.y} Z`,
+          fill: "#ffffff"
+        })));
 
         const dTop = polarToCartesian(cx, cy, maxR * 0.70, aMid);
         const dLeft = polarToCartesian(cx, cy, maxR * 0.63, a0 + step * 0.12);
         const dRight = polarToCartesian(cx, cy, maxR * 0.63, a1 - step * 0.12);
         const dBot = polarToCartesian(cx, cy, maxR * 0.56, aMid);
 
-        symmetryGroup.appendChild(createSvgEl("polygon", {
-          points: `${dTop.x},${dTop.y} ${dRight.x},${dRight.y} ${dBot.x},${dBot.y} ${dLeft.x},${dLeft.y}`
-        }));
+        symmetryGroup.appendChild(markColorable(createSvgEl("polygon", {
+          points: `${dTop.x},${dTop.y} ${dRight.x},${dRight.y} ${dBot.x},${dBot.y} ${dLeft.x},${dLeft.y}`,
+          fill: "#ffffff"
+        })));
 
         const sTip = polarToCartesian(cx, cy, maxR * 0.525, aMid);
         const sL = polarToCartesian(cx, cy, maxR * 0.36, a0);
         const sR = polarToCartesian(cx, cy, maxR * 0.36, a1);
         const sInner = polarToCartesian(cx, cy, maxR * 0.38, aMid);
 
-        symmetryGroup.appendChild(createSvgEl("polygon", {
-          points: `${sL.x},${sL.y} ${sTip.x},${sTip.y} ${sR.x},${sR.y} ${sInner.x},${sInner.y}`
-        }));
+        symmetryGroup.appendChild(markColorable(createSvgEl("polygon", {
+          points: `${sL.x},${sL.y} ${sTip.x},${sTip.y} ${sR.x},${sR.y} ${sInner.x},${sInner.y}`,
+          fill: "#ffffff"
+        })));
 
         const cOuter = polarToCartesian(cx, cy, maxR * 0.36, a0);
         const cInner = polarToCartesian(cx, cy, maxR * 0.18, a0);
@@ -596,24 +740,28 @@
 
       artworkSvg.appendChild(symmetryGroup);
 
-      artworkSvg.appendChild(createSvgEl("circle", {
+      artworkSvg.appendChild(markColorable(createSvgEl("circle", {
         cx,
         cy,
         r: maxR * 0.09,
         fill: "#ffffff",
         stroke: "#1f2937",
         "stroke-width": "1.8"
-      }));
+      })));
 
-      artworkSvg.appendChild(createSvgEl("circle", {
+      artworkSvg.appendChild(markColorable(createSvgEl("circle", {
         cx,
         cy,
         r: maxR * 0.035,
         fill: "#ffffff",
         stroke: "#1f2937",
         "stroke-width": "1.6"
-      }));
+      })));
     }
+
+    clearBtn.addEventListener("click", () => {
+      artworkSvg.querySelectorAll(".colorable").forEach((el) => el.setAttribute("fill", "#ffffff"));
+    });
 
     function applySettings() {
       const paper = paperSelect.value;

@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crossword Puzzle Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable 9x9 Crossword Puzzle worksheet with three themed sets, editable Name and Date fields, interactive on-screen letter entry, active clue highlighting, Check, Clear, Show Answers, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-crossword.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -15,6 +19,12 @@
       --soft: #f1f5f9;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --hi: #eff6ff;
+      --active: #dbeafe;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --bad-bg: #fee2e2;
+      --bad-ink: #991b1b;
     }
 
     * {
@@ -39,18 +49,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +87,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -193,9 +216,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: var(--hi);
     }
 
     .cw-layout {
@@ -243,6 +274,25 @@
       background: var(--ink);
     }
 
+    .cw-cell.word-hi {
+      background: var(--hi);
+    }
+
+    .cw-cell.active {
+      background: var(--active);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      z-index: 1;
+    }
+
+    .cw-cell.checked-ok {
+      background: var(--ok-bg);
+    }
+
+    .cw-cell.checked-bad {
+      background: var(--bad-bg);
+    }
+
     .cw-num {
       position: absolute;
       top: 2px;
@@ -251,10 +301,35 @@
       font-weight: 700;
       line-height: 1;
       color: var(--ink);
+      pointer-events: none;
     }
 
-    .cw-letter {
+    .cw-input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .cw-input.answer-key {
       color: var(--muted);
+    }
+
+    .cw-cell.checked-ok .cw-input {
+      color: var(--ok-ink);
+    }
+
+    .cw-cell.checked-bad .cw-input {
+      color: var(--bad-ink);
     }
 
     .clues-panel {
@@ -288,6 +363,17 @@
       gap: 5px;
       font-size: 13px;
       line-height: 1.35;
+    }
+
+    .clue-item {
+      padding: 1px 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .clue-item.active {
+      background: var(--active);
+      font-weight: 700;
     }
 
     .clue-list li strong {
@@ -331,21 +417,44 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    /* -- Responsive -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -396,7 +505,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .cw-layout {
@@ -415,7 +524,7 @@
         max-height: none;
       }
 
-      .cw-cell {
+      .cw-input {
         font-size: 15px;
       }
 
@@ -446,6 +555,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -480,6 +591,19 @@
 
       .clues-panel {
         background: #ffffff !important;
+      }
+
+      .cw-cell.word-hi,
+      .cw-cell.active,
+      .cw-cell.checked-ok,
+      .cw-cell.checked-bad,
+      .clue-item.active {
+        background: transparent !important;
+        outline: none !important;
+      }
+
+      .meta-line {
+        background: transparent !important;
       }
     }
 
@@ -544,14 +668,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-crossword" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#crossword" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Puzzle Set
         <select id="puzzleSelect">
@@ -580,22 +705,23 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this crossword puzzle worksheet">
-    <p>Solve a 9&times;9 crossword worksheet with numbered entry squares, shaded block cells, Across and Down clues across three themed sets, Name and Date fields, and an optional Show Answers toggle. Pick your puzzle set, paper size, and portrait or landscape layout before printing.</p>
+    <p>Solve a 9&times;9 crossword worksheet with numbered entry squares, shaded block cells, Across and Down clues across three themed sets, editable Name and Date fields, and an optional Show Answers toggle. Click any cell to type letters (clicking an active cell toggles Across/Down), click a clue to jump to it, use Check to verify entries, Clear to reset, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Crossword Puzzle</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
@@ -620,7 +746,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -628,6 +754,8 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const solutionToggle = document.getElementById("solutionToggle");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const cwGrid = document.getElementById("cwGrid");
@@ -673,11 +801,17 @@
       }
     };
 
-    function renderCrossword() {
+    let currentBoard = null;
+    let direction = "across";
+    let activeCell = { r: 1, c: 1 };
+    let entries = new Map(); // "r,c" -> single uppercase letter
+    let checkStatus = new Map(); // "r,c" -> "ok" | "bad"
+
+    function buildBoardModel() {
       const data = puzzles[puzzleSelect.value] || puzzles.animals;
       const n = data.size;
       const board = Array.from({ length: n }, () =>
-        Array.from({ length: n }, () => ({ letter: "", num: null }))
+        Array.from({ length: n }, () => ({ letter: "", num: null, acrossNum: null, downNum: null }))
       );
 
       for (const item of data.entries) {
@@ -688,7 +822,114 @@
           const r = item.dir === "down" ? item.r + i : item.r;
           const c = item.dir === "across" ? item.c + i : item.c;
           board[r][c].letter = item.word[i];
+          if (item.dir === "across") board[r][c].acrossNum = item.num;
+          else board[r][c].downNum = item.num;
         }
+      }
+
+      return { data, board };
+    }
+
+    function getWordCells(board, r, c, dir) {
+      const n = board.length;
+      if (r < 0 || r >= n || c < 0 || c >= n || !board[r][c].letter) return [];
+      const cells = [];
+      if (dir === "across") {
+        let startC = c;
+        while (startC > 0 && board[r][startC - 1].letter) startC--;
+        let curC = startC;
+        while (curC < n && board[r][curC].letter) {
+          cells.push({ r, c: curC });
+          curC++;
+        }
+      } else {
+        let startR = r;
+        while (startR > 0 && board[startR - 1][c].letter) startR--;
+        let curR = startR;
+        while (curR < n && board[curR][c].letter) {
+          cells.push({ r: curR, c });
+          curR++;
+        }
+      }
+      return cells;
+    }
+
+    function updateHighlights(focusInput) {
+      if (!currentBoard) return;
+      const { data, board } = currentBoard;
+      const n = data.size;
+      const wordCells = getWordCells(board, activeCell.r, activeCell.c, direction);
+      const wordSet = new Set(wordCells.map((pt) => `${pt.r},${pt.c}`));
+
+      let activeNum = null;
+      if (wordCells.length) {
+        const startPt = wordCells[0];
+        activeNum = direction === "across"
+          ? board[startPt.r][startPt.c].acrossNum
+          : board[startPt.r][startPt.c].downNum;
+      }
+
+      cwGrid.querySelectorAll(".cw-cell[data-r]").forEach((cellEl) => {
+        const r = Number(cellEl.dataset.r);
+        const c = Number(cellEl.dataset.c);
+        const key = `${r},${c}`;
+        cellEl.classList.remove("word-hi", "active", "checked-ok", "checked-bad");
+        if (wordSet.has(key)) cellEl.classList.add("word-hi");
+        if (r === activeCell.r && c === activeCell.c) cellEl.classList.add("active");
+        const status = checkStatus.get(key);
+        if (status === "ok") cellEl.classList.add("checked-ok");
+        if (status === "bad") cellEl.classList.add("checked-bad");
+      });
+
+      acrossList.querySelectorAll(".clue-item").forEach((li) => {
+        li.classList.toggle("active", direction === "across" && Number(li.dataset.num) === activeNum);
+      });
+      downList.querySelectorAll(".clue-item").forEach((li) => {
+        li.classList.toggle("active", direction === "down" && Number(li.dataset.num) === activeNum);
+      });
+
+      if (focusInput && !solutionToggle.checked) {
+        const target = cwGrid.querySelector(`.cw-input[data-r="${activeCell.r}"][data-c="${activeCell.c}"]`);
+        if (target) target.focus();
+      }
+      void n;
+    }
+
+    function moveActive(dr, dc) {
+      if (!currentBoard) return;
+      const { board } = currentBoard;
+      const n = board.length;
+      let nr = activeCell.r + dr;
+      let nc = activeCell.c + dc;
+      while (nr >= 0 && nr < n && nc >= 0 && nc < n) {
+        if (board[nr][nc].letter) {
+          activeCell = { r: nr, c: nc };
+          updateHighlights(true);
+          return;
+        }
+        nr += dr;
+        nc += dc;
+      }
+    }
+
+    function jumpToClue(num, dir) {
+      if (!currentBoard) return;
+      const { data } = currentBoard;
+      const entry = data.entries.find((e) => e.num === num && e.dir === dir);
+      if (!entry) return;
+      direction = dir;
+      activeCell = { r: entry.r, c: entry.c };
+      updateHighlights(true);
+    }
+
+    function renderCrossword() {
+      currentBoard = buildBoardModel();
+      const { data, board } = currentBoard;
+      const n = data.size;
+
+      if (!board[activeCell.r]?.[activeCell.c]?.letter) {
+        const first = data.entries[0];
+        activeCell = first ? { r: first.r, c: first.c } : { r: 0, c: 0 };
       }
 
       cwGrid.innerHTML = "";
@@ -700,9 +941,79 @@
             cell.className = "cw-cell block";
           } else {
             cell.className = "cw-cell";
-            const numHtml = info.num ? `<span class="cw-num">${info.num}</span>` : "";
-            const letterHtml = solutionToggle.checked ? `<span class="cw-letter">${info.letter}</span>` : "";
-            cell.innerHTML = numHtml + letterHtml;
+            cell.dataset.r = String(r);
+            cell.dataset.c = String(c);
+
+            if (info.num) {
+              const numEl = document.createElement("span");
+              numEl.className = "cw-num";
+              numEl.textContent = String(info.num);
+              cell.appendChild(numEl);
+            }
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.maxLength = 1;
+            input.className = "cw-input";
+            input.dataset.r = String(r);
+            input.dataset.c = String(c);
+            input.setAttribute("aria-label", `Row ${r + 1}, Column ${c + 1}`);
+
+            if (solutionToggle.checked) {
+              input.value = info.letter;
+              input.readOnly = true;
+              input.classList.add("answer-key");
+            } else {
+              input.value = entries.get(`${r},${c}`) || "";
+              input.addEventListener("click", () => {
+                if (activeCell.r === r && activeCell.c === c) {
+                  direction = direction === "across" ? "down" : "across";
+                } else {
+                  activeCell = { r, c };
+                }
+                updateHighlights(false);
+              });
+              input.addEventListener("input", () => {
+                const val = input.value.replace(/[^a-zA-Z]/g, "").slice(-1).toUpperCase();
+                input.value = val;
+                const key = `${r},${c}`;
+                if (val) entries.set(key, val);
+                else entries.delete(key);
+                checkStatus.delete(key);
+
+                if (val) {
+                  if (direction === "across") moveActive(0, 1);
+                  else moveActive(1, 0);
+                } else {
+                  updateHighlights(false);
+                }
+              });
+              input.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight") {
+                  e.preventDefault();
+                  direction = "across";
+                  moveActive(0, 1);
+                } else if (e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  direction = "across";
+                  moveActive(0, -1);
+                } else if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  direction = "down";
+                  moveActive(1, 0);
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  direction = "down";
+                  moveActive(-1, 0);
+                } else if (e.key === "Backspace" && !input.value) {
+                  e.preventDefault();
+                  if (direction === "across") moveActive(0, -1);
+                  else moveActive(-1, 0);
+                }
+              });
+            }
+
+            cell.appendChild(input);
           }
           cwGrid.appendChild(cell);
         }
@@ -716,7 +1027,10 @@
         .sort((a, b) => a.num - b.num)
         .forEach((e) => {
           const li = document.createElement("li");
+          li.className = "clue-item";
+          li.dataset.num = String(e.num);
           li.innerHTML = `<strong>${e.num}.</strong> ${e.clue}`;
+          li.addEventListener("click", () => jumpToClue(e.num, "across"));
           acrossList.appendChild(li);
         });
 
@@ -725,9 +1039,32 @@
         .sort((a, b) => a.num - b.num)
         .forEach((e) => {
           const li = document.createElement("li");
+          li.className = "clue-item";
+          li.dataset.num = String(e.num);
           li.innerHTML = `<strong>${e.num}.</strong> ${e.clue}`;
+          li.addEventListener("click", () => jumpToClue(e.num, "down"));
           downList.appendChild(li);
         });
+
+      updateHighlights(false);
+    }
+
+    function checkEntries() {
+      if (!currentBoard || solutionToggle.checked) return;
+      const { board } = currentBoard;
+      const n = board.length;
+      checkStatus = new Map();
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!board[r][c].letter) continue;
+          const key = `${r},${c}`;
+          const guess = entries.get(key);
+          if (guess) {
+            checkStatus.set(key, guess === board[r][c].letter ? "ok" : "bad");
+          }
+        }
+      }
+      updateHighlights(false);
     }
 
     const pageStyle = document.createElement("style");
@@ -747,8 +1084,25 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
-    puzzleSelect.addEventListener("change", renderCrossword);
-    solutionToggle.addEventListener("change", renderCrossword);
+    puzzleSelect.addEventListener("change", () => {
+      entries.clear();
+      checkStatus.clear();
+      renderCrossword();
+    });
+    solutionToggle.addEventListener("change", () => {
+      checkStatus.clear();
+      renderCrossword();
+    });
+    checkBtn.addEventListener("click", checkEntries);
+    clearBtn.addEventListener("click", () => {
+      entries.clear();
+      checkStatus.clear();
+      solutionToggle.checked = false;
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      renderCrossword();
+    });
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

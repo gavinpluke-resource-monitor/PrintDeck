@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sailboat on Waves Coloring Page | PrintDeck</title>
+  <meta name="description" content="Printable Sailboat on Waves coloring page with editable name and date lines, optional on-screen color palette, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-sailboat-waves.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -192,9 +209,53 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
+    }
+
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafafa;
+      flex: 0 0 auto;
+    }
+
+    .palette-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .swatch.active {
+      outline: 3px solid var(--primary);
+      outline-offset: 1px;
     }
 
     .coloring-stage {
@@ -216,6 +277,10 @@
       max-width: 100%;
       max-height: 100%;
       display: block;
+    }
+
+    .coloring-stage svg [data-colorable] {
+      cursor: pointer;
     }
 
     .sheet-footer {
@@ -254,20 +319,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -318,7 +406,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .coloring-stage {
@@ -353,10 +441,13 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
       .sheet-guide,
+      .palette-bar,
       .site-footer {
         display: none !important;
       }
@@ -384,6 +475,10 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
     @media print {
@@ -398,9 +493,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -420,14 +513,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-sailboat-waves" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-3.html#coloring-sailboat-waves" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -444,34 +538,46 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this sailboat on waves coloring page">
-    <p>Print a bold-outline sailboat on waves coloring page featuring a sailboat with twin sails and pennant flag cruising across rolling waves beneath a sun, clouds, and gulls, complete with name and date lines at the top. Choose A4 or US Letter in portrait or landscape orientation above before printing for crayons, colored pencils, or markers.</p>
+    <p>Print a bold-outline sailboat on waves coloring page featuring a sailboat with twin sails and pennant flag cruising across rolling waves beneath a sun, clouds, and gulls, complete with editable or write-in name and date lines at the top. You can also click shapes on screen with the palette below to preview colors, or click Clear to reset fills and header fields. Choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Sailboat on Waves</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
+    <div class="palette-bar" aria-label="On-screen color palette">
+      <span class="palette-label">Fill Color:</span>
+      <button type="button" class="swatch active" data-color="#ffffff" style="background:#ffffff" aria-label="White eraser"></button>
+      <button type="button" class="swatch" data-color="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+      <button type="button" class="swatch" data-color="#f97316" style="background:#f97316" aria-label="Orange"></button>
+      <button type="button" class="swatch" data-color="#facc15" style="background:#facc15" aria-label="Yellow"></button>
+      <button type="button" class="swatch" data-color="#22c55e" style="background:#22c55e" aria-label="Green"></button>
+      <button type="button" class="swatch" data-color="#3b82f6" style="background:#3b82f6" aria-label="Blue"></button>
+      <button type="button" class="swatch" data-color="#93c5fd" style="background:#93c5fd" aria-label="Sky Blue"></button>
+      <button type="button" class="swatch" data-color="#92400e" style="background:#92400e" aria-label="Brown"></button>
+    </div>
+
     <div class="coloring-stage" id="coloringStage">
       <svg viewBox="0 0 640 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sailboat on waves coloring page">
-        <circle cx="114" cy="116" r="40" fill="#ffffff" stroke="#18181b" stroke-width="5" />
+        <circle data-colorable cx="114" cy="116" r="40" fill="#ffffff" stroke="#18181b" stroke-width="5" />
         <line x1="114" y1="52" x2="114" y2="66" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
         <line x1="114" y1="166" x2="114" y2="180" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
         <line x1="50" y1="116" x2="64" y2="116" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
         <line x1="164" y1="116" x2="178" y2="116" stroke="#18181b" stroke-width="5" stroke-linecap="round" />
 
-        <path d="M432 112 C416 112 406 122 408 136 C396 139 390 148 392 160 C394 172 404 178 418 178 L546 178 C560 178 570 168 570 156 C570 144 560 134 548 133 C544 118 530 108 512 112 C502 98 482 96 468 106 C460 110 452 112 432 112 Z"
+        <path data-colorable d="M432 112 C416 112 406 122 408 136 C396 139 390 148 392 160 C394 172 404 178 418 178 L546 178 C560 178 570 168 570 156 C570 144 560 134 548 133 C544 118 530 108 512 112 C502 98 482 96 468 106 C460 110 452 112 432 112 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
 
         <path d="M214 176 Q228 160 242 176 Q256 160 270 176"
@@ -480,29 +586,29 @@
               fill="none" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
 
         <line x1="336" y1="126" x2="336" y2="518" stroke="#18181b" stroke-width="6" stroke-linecap="round" />
-        <polygon points="336,126 392,146 336,166"
+        <polygon data-colorable points="336,126 392,146 336,166"
                  fill="#ffffff" stroke="#18181b" stroke-width="4.5" stroke-linejoin="round" />
 
-        <path d="M348 182
+        <path data-colorable d="M348 182
                  C412 246 456 346 468 478
                  L348 478 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
 
-        <path d="M324 214
+        <path data-colorable d="M324 214
                  C256 286 202 378 176 478
                  L324 478 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
 
-        <path d="M138 508
+        <path data-colorable d="M138 508
                  L502 508
                  C486 556 446 584 396 584
                  L234 584
                  C186 584 152 556 138 508 Z"
               fill="#ffffff" stroke="#18181b" stroke-width="5.5" stroke-linejoin="round" />
         <line x1="154" y1="536" x2="486" y2="536" stroke="#18181b" stroke-width="4.5" />
-        <circle cx="236" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
-        <circle cx="284" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
-        <circle cx="332" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+        <circle data-colorable cx="236" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+        <circle data-colorable cx="284" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
+        <circle data-colorable cx="332" cy="558" r="10" fill="#ffffff" stroke="#18181b" stroke-width="4" />
 
         <path d="M28 576
                  C64 552 104 552 140 576
@@ -533,14 +639,42 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
+    const coloringStage = document.getElementById("coloringStage");
+    const swatches = Array.from(document.querySelectorAll(".swatch"));
+
+    let activeColor = "#ffffff";
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        swatches.forEach((s) => s.classList.remove("active"));
+        swatch.classList.add("active");
+        activeColor = swatch.dataset.color;
+      });
+    });
+
+    coloringStage.querySelectorAll("[data-colorable]").forEach((el) => {
+      el.addEventListener("click", () => {
+        el.setAttribute("fill", activeColor);
+      });
+    });
+
+    function clearPage() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      coloringStage.querySelectorAll("[data-colorable]").forEach((el) => {
+        el.setAttribute("fill", "#ffffff");
+      });
+    }
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -559,6 +693,7 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
+    clearBtn.addEventListener("click", clearPage);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

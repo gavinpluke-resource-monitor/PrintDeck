@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sight Words Practice Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Sight Words practice sheet with Starter Set, Everyday Verbs, or custom editable words, tracing lanes, editable name and date lines, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-sight-words.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -41,18 +45,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -67,6 +83,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -123,7 +140,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -195,9 +211,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .words-grid {
@@ -227,6 +251,11 @@
       font-size: 17px;
       font-weight: 700;
       user-select: none;
+      outline: none;
+    }
+
+    .word-anchor[contenteditable="true"]:focus {
+      background: #eff6ff;
     }
 
     .word-lane {
@@ -279,6 +308,22 @@
       user-select: none;
     }
 
+    .lane-entry {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      background: transparent;
+    }
+
+    .lane-entry:focus {
+      background: rgba(239, 246, 255, 0.75);
+    }
+
     .sentence-box {
       width: 100%;
       margin-top: 10px;
@@ -298,8 +343,15 @@
 
     .write-line {
       border-bottom: 1px solid var(--line);
-      height: 18px;
+      height: 20px;
       margin-bottom: 8px;
+      outline: none;
+      padding: 0 2px;
+      font-size: 14px;
+    }
+
+    .write-line:focus {
+      background: #eff6ff;
     }
 
     .write-line:last-child {
@@ -342,21 +394,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -407,7 +481,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .words-grid {
@@ -420,7 +494,8 @@
       }
 
       .word-anchor,
-      .trace-word {
+      .trace-word,
+      .lane-entry {
         font-size: 14px;
       }
 
@@ -430,7 +505,7 @@
       }
 
       .write-line {
-        height: 16px;
+        height: 18px;
         margin-bottom: 6px;
       }
 
@@ -446,7 +521,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -490,9 +564,14 @@
       .word-anchor {
         background: #ffffff !important;
       }
+
+      .meta-line,
+      .lane-entry,
+      .write-line {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -505,7 +584,8 @@
         grid-template-columns: 105px 1fr 1fr !important;
       }
       body.print-portrait .word-anchor,
-      body.print-portrait .trace-word {
+      body.print-portrait .trace-word,
+      body.print-portrait .lane-entry {
         font-size: 16px !important;
       }
       body.print-portrait .sentence-box {
@@ -520,10 +600,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -538,7 +615,8 @@
         grid-template-columns: 92px 1fr 1fr !important;
       }
       body.print-landscape .word-anchor,
-      body.print-landscape .trace-word {
+      body.print-landscape .trace-word,
+      body.print-landscape .lane-entry {
         font-size: 13px !important;
       }
       body.print-landscape .sentence-box {
@@ -559,14 +637,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-sight-words" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#sight-words" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Word Set
         <select id="setSelect">
@@ -591,22 +670,22 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this sight words practice sheet">
-    <p>Practice reading, tracing, and writing 10 sight words across guided handwriting lanes in Starter Set, Everyday Verbs, or custom/blank lines, followed by a sentence writing box plus name and date lines. Choose A4 or US Letter in portrait or landscape orientation above before printing.</p>
+    <p>Practice reading, tracing, and writing 10 sight words across guided handwriting lanes in Starter Set, Everyday Verbs, or custom editable words, followed by a sentence writing box plus editable or write-in name and date lines. Type into the right-hand practice lanes or sentence lines on screen, click Clear to erase entries and header fields, and choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Sight Words</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
@@ -614,15 +693,15 @@
 
     <section class="sentence-box" aria-label="Sentence practice">
       <div class="section-label">Read &amp; Write a Sentence</div>
-      <div class="write-line"></div>
-      <div class="write-line"></div>
+      <div class="write-line" contenteditable="true" aria-label="Sentence line 1"></div>
+      <div class="write-line" contenteditable="true" aria-label="Sentence line 2"></div>
     </section>
 
     <div class="sheet-footer">PrintDeck &bull; Free Printable Sight Words</div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -631,6 +710,7 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const sheet = document.getElementById("sheet");
     const wordsGrid = document.getElementById("wordsGrid");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
 
     const wordSets = {
@@ -639,29 +719,67 @@
       blank: ["", "", "", "", "", "", "", "", "", ""]
     };
 
-    function renderWords() {
-      const words = wordSets[setSelect.value] || wordSets.starter;
-      wordsGrid.innerHTML = "";
+    let rowsState = [];
 
-      words.forEach((word) => {
+    function loadSet() {
+      const words = wordSets[setSelect.value] || wordSets.starter;
+      rowsState = words.map((word) => ({ word, practice: "" }));
+      renderWords();
+    }
+
+    function renderWords() {
+      wordsGrid.innerHTML = "";
+      const isCustom = setSelect.value === "blank";
+
+      rowsState.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "word-row";
         row.innerHTML = `
-          <div class="word-anchor">${word}</div>
+          <div class="word-anchor" ${isCustom ? 'contenteditable="true"' : ""} aria-label="Sight word ${idx + 1}">${item.word}</div>
           <div class="word-lane">
             <span class="lane-top"></span>
             <span class="lane-mid"></span>
             <span class="lane-bot"></span>
-            <span class="trace-word">${word}</span>
+            <span class="trace-word">${item.word}</span>
           </div>
           <div class="word-lane">
             <span class="lane-top"></span>
             <span class="lane-mid"></span>
             <span class="lane-bot"></span>
+            <span class="lane-entry" contenteditable="true" aria-label="Practice writing ${item.word || "word " + (idx + 1)}">${item.practice}</span>
           </div>
         `;
+
+        const anchorEl = row.querySelector(".word-anchor");
+        const traceEl = row.querySelector(".trace-word");
+        const entryEl = row.querySelector(".lane-entry");
+
+        if (isCustom) {
+          anchorEl.addEventListener("input", () => {
+            item.word = anchorEl.textContent.trim();
+            traceEl.textContent = item.word;
+          });
+        }
+
+        entryEl.addEventListener("input", () => {
+          item.practice = entryEl.textContent;
+        });
+
         wordsGrid.appendChild(row);
       });
+    }
+
+    function clearSheet() {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true'], .sentence-box .write-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      rowsState.forEach((item) => {
+        item.practice = "";
+        if (setSelect.value === "blank") {
+          item.word = "";
+        }
+      });
+      renderWords();
     }
 
     const pageStyle = document.createElement("style");
@@ -681,7 +799,8 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
-    setSelect.addEventListener("change", renderWords);
+    setSelect.addEventListener("change", loadSet);
+    clearBtn.addEventListener("click", clearSheet);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {
@@ -689,7 +808,7 @@
       window.print();
     });
 
-    renderWords();
+    loadSet();
     applySettings();
   </script>
 </body>

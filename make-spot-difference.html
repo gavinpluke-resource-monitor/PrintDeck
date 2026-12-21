@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spot the Difference Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable Spot the Difference worksheet with Garden Path and Campground scenes, editable name and date lines, interactive found tracker, and highlight toggle. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-spot-difference.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .prompt-bar {
@@ -284,6 +308,8 @@
       align-items: center;
       gap: 5px;
       color: var(--ink);
+      cursor: pointer;
+      user-select: none;
     }
 
     .sq {
@@ -293,6 +319,10 @@
       border-radius: 2px;
       display: inline-block;
       background: var(--surface);
+    }
+
+    .check-pill.checked .sq {
+      background: var(--ink);
     }
 
     .sheet-footer {
@@ -331,21 +361,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -396,7 +448,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .prompt-bar {
@@ -441,7 +493,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -488,9 +539,16 @@
       .checklist-bar {
         background: #ffffff !important;
       }
+
+      .meta-line {
+        background: transparent !important;
+      }
+
+      .check-pill.checked .sq {
+        background: var(--surface) !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -507,10 +565,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -540,14 +595,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-spot-difference" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#spot-the-difference" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Scene
         <select id="sceneSelect">
@@ -575,22 +631,22 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this spot the difference worksheet">
-    <p>Compare Picture B against Picture A to find five visual differences across the Garden Path or Campground scenes, complete with name and date fields and a #1&ndash;#5 found tracker. Toggle Highlight Differences to preview answer markers, and choose A4 or US Letter in portrait or landscape orientation above before printing.</p>
+    <p>Compare Picture B against Picture A to find five visual differences across the Garden Path or Campground scenes, complete with editable or write-in name and date lines and an interactive #1&ndash;#5 found tracker. Toggle Highlight Differences to preview answer markers, click Clear to reset tracker checks and header fields, and choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Spot the Difference</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Student name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
@@ -613,12 +669,12 @@
 
     <div class="checklist-bar" aria-label="Found differences tracker">
       <span>Found Tracker:</span>
-      <div class="check-boxes">
-        <span class="check-pill"><span class="sq"></span> #1</span>
-        <span class="check-pill"><span class="sq"></span> #2</span>
-        <span class="check-pill"><span class="sq"></span> #3</span>
-        <span class="check-pill"><span class="sq"></span> #4</span>
-        <span class="check-pill"><span class="sq"></span> #5</span>
+      <div class="check-boxes" id="foundTracker">
+        <span class="check-pill" role="checkbox" aria-checked="false" tabindex="0"><span class="sq"></span> #1</span>
+        <span class="check-pill" role="checkbox" aria-checked="false" tabindex="0"><span class="sq"></span> #2</span>
+        <span class="check-pill" role="checkbox" aria-checked="false" tabindex="0"><span class="sq"></span> #3</span>
+        <span class="check-pill" role="checkbox" aria-checked="false" tabindex="0"><span class="sq"></span> #4</span>
+        <span class="check-pill" role="checkbox" aria-checked="false" tabindex="0"><span class="sq"></span> #5</span>
       </div>
     </div>
 
@@ -626,7 +682,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -634,10 +690,27 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const hintToggle = document.getElementById("hintToggle");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const picA = document.getElementById("picA");
     const picB = document.getElementById("picB");
+    const foundTracker = document.getElementById("foundTracker");
+
+    foundTracker.querySelectorAll(".check-pill").forEach((pill, idx) => {
+      pill.setAttribute("aria-label", `Difference ${idx + 1} found`);
+      function toggle() {
+        const checked = pill.classList.toggle("checked");
+        pill.setAttribute("aria-checked", String(checked));
+      }
+      pill.addEventListener("click", toggle);
+      pill.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
 
     function buildGardenSvg(variant, showHints) {
       const isB = variant === "B";
@@ -663,10 +736,8 @@
           <rect x="0" y="102" width="720" height="38" fill="#dcfce7" />
           <path d="M120 140 Q150 112 210 102 L265 102 Q215 118 205 140 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
 
-          <!-- Sun -->
           <circle cx="95" cy="48" r="18" fill="${sunColor}" stroke="#18181b" stroke-width="2" />
 
-          <!-- House -->
           <rect x="195" y="64" width="80" height="42" fill="#fef3c7" stroke="#18181b" stroke-width="2" />
           <polygon points="188,64 235,34 282,64" fill="${roofColor}" stroke="#18181b" stroke-width="2" />
           <rect x="225" y="78" width="20" height="28" fill="#cbd5e1" stroke="#18181b" stroke-width="1.8" />
@@ -680,14 +751,11 @@
               : ""
           }
 
-          <!-- Tree -->
           <rect x="615" y="66" width="16" height="40" fill="#a16207" stroke="#18181b" stroke-width="2" />
           <circle cx="623" cy="50" r="28" fill="#86efac" stroke="#18181b" stroke-width="2" />
 
-          <!-- Bird -->
           <path d="M${birdX - 10} 44 Q${birdX - 5} 37 ${birdX} 44 Q${birdX + 5} 37 ${birdX + 10} 44" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" />
 
-          <!-- Flowers -->
           <circle cx="315" cy="112" r="7" fill="#fda4af" stroke="#18181b" stroke-width="1.5" />
           <circle cx="350" cy="112" r="7" fill="#fda4af" stroke="#18181b" stroke-width="1.5" />
           ${
@@ -724,11 +792,9 @@
           <rect x="0" y="0" width="720" height="102" fill="#f1f5f9" />
           <rect x="0" y="102" width="720" height="38" fill="#e2e8f0" />
 
-          <!-- Tent -->
           <polygon points="150,40 205,104 95,104" fill="${tentColor}" stroke="#18181b" stroke-width="2" />
           <polygon points="150,68 166,104 134,104" fill="#cbd5e1" stroke="#18181b" stroke-width="1.6" />
 
-          <!-- Stars / Moon -->
           <circle cx="290" cy="36" r="12" fill="#fef08a" stroke="#18181b" stroke-width="1.8" />
           ${
             moonCount >= 2
@@ -736,11 +802,9 @@
               : ""
           }
 
-          <!-- Campfire -->
           <polygon points="430,78 442,102 418,102" fill="${flameColor}" stroke="#18181b" stroke-width="1.8" />
           <rect x="408" y="107" width="44" height="9" rx="3" fill="#a16207" stroke="#18181b" stroke-width="1.6" transform="${logAngle}" />
 
-          <!-- Backpack -->
           ${
             hasBackpack
               ? `<rect x="525" y="76" width="28" height="28" rx="5" fill="#93c5fd" stroke="#18181b" stroke-width="1.8" />
@@ -748,7 +812,6 @@
               : ""
           }
 
-          <!-- Pine Tree -->
           <rect x="652" y="78" width="12" height="26" fill="#78350f" stroke="#18181b" stroke-width="1.8" />
           <polygon points="658,28 684,56 632,56" fill="#86efac" stroke="#18181b" stroke-width="1.8" />
           <polygon points="658,48 688,78 628,78" fill="#86efac" stroke="#18181b" stroke-width="1.8" />
@@ -771,6 +834,16 @@
       }
     }
 
+    function clearSheet() {
+      sheet.querySelectorAll("[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      foundTracker.querySelectorAll(".check-pill").forEach((pill) => {
+        pill.classList.remove("checked");
+        pill.setAttribute("aria-checked", "false");
+      });
+    }
+
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
 
@@ -790,6 +863,7 @@
 
     sceneSelect.addEventListener("change", renderScenes);
     hintToggle.addEventListener("change", renderScenes);
+    clearBtn.addEventListener("click", clearSheet);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

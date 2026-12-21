@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cryptogram Cipher Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable Cryptogram Cipher puzzle sheet with substitution quotes, interactive on-screen decoding with linked A-Z key tracker, Check, Clear, New Grid, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-cryptogram-cipher.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -15,6 +19,11 @@
       --soft: #f1f5f9;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --hi: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --bad-bg: #fee2e2;
+      --bad-ink: #991b1b;
     }
 
     * {
@@ -39,18 +48,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +86,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -263,10 +285,35 @@
       gap: 4px;
     }
 
-    .solve-line {
+    .solve-input {
       width: 100%;
       height: 22px;
+      border: none;
       border-bottom: 1.5px solid var(--ink);
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+    }
+
+    .solve-input:focus,
+    .solve-input.hi {
+      background: var(--hi);
+    }
+
+    .solve-input.checked-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .solve-input.checked-bad {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
     }
 
     .cipher-char {
@@ -274,6 +321,14 @@
       font-weight: 700;
       line-height: 1;
       color: var(--ink);
+      cursor: pointer;
+      padding: 1px 2px;
+      border-radius: 2px;
+    }
+
+    .cipher-char.hi {
+      background: var(--hi);
+      outline: 1.5px solid var(--primary);
     }
 
     .punct-slot {
@@ -317,6 +372,11 @@
       background: var(--surface);
     }
 
+    .key-cell.hi {
+      outline: 2px solid var(--primary);
+      outline-offset: -1px;
+    }
+
     .key-cipher {
       width: 100%;
       text-align: center;
@@ -327,10 +387,23 @@
       border-bottom: 1px solid var(--ink);
     }
 
-    .key-plain {
+    .key-input {
       width: 100%;
       height: 24px;
+      border: none;
       background: var(--surface);
+      text-align: center;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+    }
+
+    .key-input:focus {
+      background: var(--hi);
     }
 
     .rules-strip {
@@ -386,20 +459,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -462,8 +558,9 @@
         width: 18px;
       }
 
-      .solve-line {
+      .solve-input {
         height: 18px;
+        font-size: 11px;
       }
 
       .cipher-char {
@@ -497,6 +594,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -531,8 +630,13 @@
 
       .key-cipher {
         background: var(--soft) !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+      }
+
+      .solve-input,
+      .key-input,
+      .cipher-char {
+        background: transparent !important;
+        outline: none !important;
       }
     }
 
@@ -567,14 +671,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-cryptogram-cipher" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#cryptogram-cipher" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -591,19 +696,20 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this cryptogram cipher puzzle sheet">
-    <p>Decode a substitution-cipher quote using the topic clue, write-in letter lines above each encoded character, and an A&ndash;Z Cipher Key Tracker grid where no letter maps to itself. Click New Grid to cycle through four cipher sets, choose A4 or US Letter in portrait or landscape layout, and use Print for a clean sheet.</p>
+    <p>Decode a substitution-cipher quote using the topic clue, write-in letter boxes above each encoded character, and an A&ndash;Z Cipher Key Tracker grid where no letter maps to itself. Typing a decoded letter in either the passage or the key tracker syncs all matching cipher letters automatically. Use Check to verify your decode, Clear to reset, New Grid to cycle four sets, and Print at 100% scale.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Cryptogram Cipher</h1>
       <span class="sheet-subtitle" id="cipherLabel">Substitution Quote &bull; Set 1</span>
     </header>
@@ -632,7 +738,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -663,6 +769,8 @@
 
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
@@ -675,6 +783,10 @@
     document.head.appendChild(pageStyle);
 
     let puzzleIndex = 0;
+    let cipherToPlain = new Map(); // encoded letter -> guessed plain letter
+    let expectedCipherToPlain = new Map(); // encoded letter -> true plain letter
+    let highlightedCipher = null;
+    let checkActive = false;
 
     function buildDerangedMap(seed) {
       let state = (seed * 1103515245 + 12345) >>> 0;
@@ -697,10 +809,12 @@
       }
 
       const plainToCipher = {};
+      const cToP = new Map();
       alphabet.forEach((ch, idx) => {
         plainToCipher[ch] = targets[idx];
+        cToP.set(targets[idx], ch);
       });
-      return plainToCipher;
+      return { plainToCipher, cipherToPlain: cToP };
     }
 
     function splitIntoBalancedLines(words, maxCharsPerLine = 34) {
@@ -725,9 +839,44 @@
       return lines;
     }
 
+    function syncInputsAndHighlights() {
+      cipherLines.querySelectorAll(".solve-input").forEach((input) => {
+        const cLetter = input.dataset.cipher;
+        const guess = cipherToPlain.get(cLetter) || "";
+        input.value = guess;
+        input.classList.remove("hi", "checked-ok", "checked-bad");
+        if (highlightedCipher === cLetter) input.classList.add("hi");
+        if (checkActive && guess) {
+          const expected = expectedCipherToPlain.get(cLetter);
+          input.classList.add(guess === expected ? "checked-ok" : "checked-bad");
+        }
+      });
+
+      cipherLines.querySelectorAll(".cipher-char").forEach((charEl) => {
+        charEl.classList.toggle("hi", highlightedCipher === charEl.dataset.cipher);
+      });
+
+      alphabetGrid.querySelectorAll(".key-cell").forEach((cell) => {
+        const cLetter = cell.dataset.cipher;
+        cell.classList.toggle("hi", highlightedCipher === cLetter);
+        const input = cell.querySelector(".key-input");
+        if (input) input.value = cipherToPlain.get(cLetter) || "";
+      });
+    }
+
+    function setGuessForCipher(cLetter, rawVal) {
+      const clean = String(rawVal || "").replace(/[^a-zA-Z]/g, "").slice(-1).toUpperCase();
+      if (clean) cipherToPlain.set(cLetter, clean);
+      else cipherToPlain.delete(cLetter);
+      checkActive = false;
+      highlightedCipher = cLetter;
+      syncInputsAndHighlights();
+    }
+
     function renderCryptogram() {
       const current = cipherBank[puzzleIndex % cipherBank.length];
-      const map = buildDerangedMap((puzzleIndex + 1) * 7919);
+      const { plainToCipher, cipherToPlain: trueMap } = buildDerangedMap((puzzleIndex + 1) * 7919);
+      expectedCipherToPlain = trueMap;
 
       cipherLabel.textContent = current.label;
       cipherHint.textContent = current.hint;
@@ -746,17 +895,36 @@
 
           for (const ch of token) {
             if (/[A-Z]/.test(ch)) {
+              const cLetter = plainToCipher[ch];
               const slot = document.createElement("div");
               slot.className = "letter-slot";
 
-              const line = document.createElement("div");
-              line.className = "solve-line";
+              const input = document.createElement("input");
+              input.type = "text";
+              input.maxLength = 1;
+              input.className = "solve-input";
+              input.dataset.cipher = cLetter;
+              input.setAttribute("aria-label", `Decode cipher letter ${cLetter}`);
+              input.addEventListener("focus", () => {
+                highlightedCipher = cLetter;
+                syncInputsAndHighlights();
+              });
+              input.addEventListener("input", () => {
+                setGuessForCipher(cLetter, input.value);
+              });
 
               const cChar = document.createElement("span");
               cChar.className = "cipher-char";
-              cChar.textContent = map[ch];
+              cChar.dataset.cipher = cLetter;
+              cChar.textContent = cLetter;
+              cChar.addEventListener("click", () => {
+                highlightedCipher = cLetter;
+                syncInputsAndHighlights();
+                const keyInput = alphabetGrid.querySelector(`.key-input[data-cipher="${cLetter}"]`);
+                if (keyInput) keyInput.focus();
+              });
 
-              slot.appendChild(line);
+              slot.appendChild(input);
               slot.appendChild(cChar);
               wordEl.appendChild(slot);
             } else {
@@ -777,18 +945,32 @@
       alphabet.forEach((letter) => {
         const cell = document.createElement("div");
         cell.className = "key-cell";
+        cell.dataset.cipher = letter;
 
         const top = document.createElement("div");
         top.className = "key-cipher";
         top.textContent = letter;
 
-        const bottom = document.createElement("div");
-        bottom.className = "key-plain";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 1;
+        input.className = "key-input";
+        input.dataset.cipher = letter;
+        input.setAttribute("aria-label", `Key tracker decode for ${letter}`);
+        input.addEventListener("focus", () => {
+          highlightedCipher = letter;
+          syncInputsAndHighlights();
+        });
+        input.addEventListener("input", () => {
+          setGuessForCipher(letter, input.value);
+        });
 
         cell.appendChild(top);
-        cell.appendChild(bottom);
+        cell.appendChild(input);
         alphabetGrid.appendChild(cell);
       });
+
+      syncInputsAndHighlights();
     }
 
     function applySettings() {
@@ -805,8 +987,21 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
+    checkBtn.addEventListener("click", () => {
+      checkActive = true;
+      syncInputsAndHighlights();
+    });
+    clearBtn.addEventListener("click", () => {
+      cipherToPlain.clear();
+      checkActive = false;
+      highlightedCipher = null;
+      syncInputsAndHighlights();
+    });
     shuffleBtn.addEventListener("click", () => {
       puzzleIndex += 1;
+      cipherToPlain.clear();
+      checkActive = false;
+      highlightedCipher = null;
       renderCryptogram();
     });
     paperSelect.addEventListener("change", applySettings);

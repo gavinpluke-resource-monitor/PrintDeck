@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Telling Time Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable Telling Time worksheet with six analog clocks, Hour &amp; Half Hour, Quarter Hour, and Every 5 Minutes intervals, interactive answer entry, Show Answers, New Clocks, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-clock.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -264,10 +281,23 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.04em;
+      text-align: center;
+      color: var(--ink);
+      font-family: inherit;
     }
 
     .time-box.answer-shown {
       background: var(--soft);
+    }
+
+    .time-box.is-correct {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .time-box.is-incorrect {
+      border-color: #dc2626;
+      background: #fef2f2;
     }
 
     .sheet-footer {
@@ -306,6 +336,22 @@
       color: var(--ink);
     }
 
+    /* -- Responsive toolbar -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     /* -- Mobile -- */
     @media (max-width: 640px) {
       body {
@@ -313,14 +359,22 @@
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -465,6 +519,11 @@
       .clock-card {
         background: #ffffff !important;
       }
+
+      .time-box {
+        background: #ffffff !important;
+        border-color: #1f2937 !important;
+      }
     }
 
     /* Portrait print styles */
@@ -523,14 +582,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-clock" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#telling-time" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Interval
         <select id="stepSelect">
@@ -559,19 +619,19 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
       <button type="button" id="newBtn">New Clocks</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this telling time worksheet">
-    <p>Read each of the six numbered analog clocks with hour and minute hands, minute ticks, and numerals, then write the time in the box below it. Choose Hour &amp; Half Hour, Quarter Hour, or Every 5 Minutes, click New Clocks to refresh, toggle Show Answers, select A4 or US Letter in portrait or landscape layout, and print.</p>
+    <p>Read each of the six numbered analog clocks with hour and minute hands, minute ticks, and numerals, then type the time (such as 3:30) in the box below it. Click Check to score your entries, choose Hour &amp; Half Hour, Quarter Hour, or Every 5 Minutes, click New Clocks to refresh, toggle Show Answers, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Telling Time</h1>
       <div class="meta-fields">
         <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
@@ -579,7 +639,7 @@
       </div>
     </header>
 
-    <div class="prompt-bar">Read each analog clock and write the time in the box below it.</div>
+    <div class="prompt-bar" id="promptBar">Read each analog clock and write the time in the box below it.</div>
 
     <div class="clock-grid" id="clockGrid" aria-label="Six analog clocks"></div>
 
@@ -587,7 +647,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -595,12 +655,16 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const answerToggle = document.getElementById("answerToggle");
+    const checkBtn = document.getElementById("checkBtn");
     const newBtn = document.getElementById("newBtn");
     const printBtn = document.getElementById("printBtn");
+    const promptBar = document.getElementById("promptBar");
     const sheet = document.getElementById("sheet");
     const clockGrid = document.getElementById("clockGrid");
 
     let clockItems = [];
+    let userAnswers = ["", "", "", "", "", ""];
+    let checkedState = false;
 
     function randomTime(mode) {
       const hour = Math.floor(Math.random() * 12) + 1;
@@ -621,6 +685,16 @@
     function formatTime(hour, minute) {
       const mm = String(minute).padStart(2, "0");
       return `${hour}:${mm}`;
+    }
+
+    function normalizeTime(val) {
+      const trimmed = val.trim().replace(/\s+/g, "");
+      const match = trimmed.match(/^(\d{1,2}):(\d{1,2})$/);
+      if (!match) return "";
+      const h = Number(match[1]);
+      const m = Number(match[2]);
+      if (h < 1 || h > 12 || m < 0 || m > 59) return "";
+      return `${h}:${String(m).padStart(2, "0")}`;
     }
 
     function buildClockSvg(hour, minute) {
@@ -675,6 +749,9 @@
       const mode = stepSelect.value;
       const seen = new Set();
       clockItems = [];
+      userAnswers = ["", "", "", "", "", ""];
+      checkedState = false;
+      promptBar.textContent = "Read each analog clock and write the time in the box below it.";
 
       while (clockItems.length < 6) {
         const t = randomTime(mode);
@@ -696,18 +773,50 @@
         const card = document.createElement("div");
         card.className = "clock-card";
 
-        const boxClass = showAnswers ? "time-box answer-shown" : "time-box";
-        const boxText = showAnswers ? formatTime(item.hour, item.minute) : "";
+        const expected = formatTime(item.hour, item.minute);
+        const input = document.createElement("input");
+        input.type = "text";
+        input.inputMode = "numeric";
+        input.maxLength = 5;
+        input.placeholder = "H:MM";
+        input.setAttribute("aria-label", `Time for clock ${idx + 1}`);
+        input.className = showAnswers ? "time-box answer-shown" : "time-box";
+        input.value = showAnswers ? expected : userAnswers[idx];
+        input.readOnly = showAnswers;
+
+        if (checkedState && !showAnswers) {
+          const isMatch = normalizeTime(userAnswers[idx]) === expected;
+          input.classList.add(isMatch ? "is-correct" : "is-incorrect");
+        }
+
+        input.addEventListener("input", () => {
+          userAnswers[idx] = input.value;
+          input.classList.remove("is-correct", "is-incorrect");
+        });
 
         card.innerHTML = `
           <div class="clock-num">#${idx + 1}</div>
           <div class="clock-face-wrap">${buildClockSvg(item.hour, item.minute)}</div>
-          <div class="${boxClass}">${boxText}</div>
         `;
+        card.appendChild(input);
 
         clockGrid.appendChild(card);
       });
     }
+
+    checkBtn.addEventListener("click", () => {
+      if (answerToggle.checked) return;
+      checkedState = true;
+      let correctCount = 0;
+      clockItems.forEach((item, idx) => {
+        const expected = formatTime(item.hour, item.minute);
+        if (normalizeTime(userAnswers[idx]) === expected) {
+          correctCount += 1;
+        }
+      });
+      promptBar.textContent = `Score: ${correctCount} / ${clockItems.length} correct.`;
+      renderClocks();
+    });
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -728,7 +837,11 @@
 
     stepSelect.addEventListener("change", generateClocks);
     newBtn.addEventListener("click", generateClocks);
-    answerToggle.addEventListener("change", renderClocks);
+    answerToggle.addEventListener("change", () => {
+      checkedState = false;
+      promptBar.textContent = "Read each analog clock and write the time in the box below it.";
+      renderClocks();
+    });
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

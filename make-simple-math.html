@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simple Math Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable 20-problem simple math worksheet with addition, subtraction, or mixed mode, editable name and score lines, answer toggle, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-simple-math.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .math-grid {
@@ -247,8 +271,21 @@
     .answer-rule {
       width: 68px;
       border-top: 2px solid var(--ink);
-      height: 22px;
+      height: 24px;
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 600;
+      outline: none;
+      padding-right: 2px;
+    }
+
+    .answer-rule[contenteditable="true"]:focus {
+      background: #eff6ff;
+      color: var(--ink);
     }
 
     .sheet-footer {
@@ -287,21 +324,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -352,7 +411,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .math-grid {
@@ -377,7 +436,8 @@
       }
 
       .answer-rule {
-        height: 18px;
+        height: 20px;
+        font-size: 16px;
       }
 
       .sheet-footer {
@@ -392,7 +452,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -432,9 +491,13 @@
         flex: 1 1 auto !important;
         min-height: 0 !important;
       }
+
+      .meta-line,
+      .answer-rule {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -452,10 +515,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -480,7 +540,8 @@
         padding-right: 8px !important;
       }
       body.print-landscape .answer-rule {
-        height: 16px !important;
+        height: 18px !important;
+        font-size: 16px !important;
       }
       body.print-landscape .sheet-footer {
         margin-top: 3px !important;
@@ -488,14 +549,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-simple-math" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#simple-math" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Mode
         <select id="modeSelect">
@@ -525,25 +587,29 @@
           <option value="landscape">Landscape</option>
         </select>
       </label>
+      <label>
+        <input type="checkbox" id="solutionToggle">
+        Show Answers
+      </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="shuffleBtn">New Problems</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
+      <button type="button" class="primary" id="shuffleBtn">New Problems</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this simple math worksheet">
-    <p>Generate a 20-problem vertical arithmetic sheet in addition and subtraction, addition-only, or subtraction-only mode with numbers within 10 or within 20 and name and score lines at the top. Click New Problems to refresh the set, and choose A4 or US Letter in portrait or landscape orientation above before printing.</p>
+    <p>Generate a 20-problem vertical arithmetic sheet in addition and subtraction, addition-only, or subtraction-only mode with numbers within 10 or within 20 and editable or write-in name and score lines at the top. Type answers directly on screen, toggle Show Answers to check solutions, click Clear to erase entered answers and header fields, click New Problems to refresh the set, and choose A4 or US Letter in portrait or landscape orientation above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Simple Math</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Score:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Score:</span><span class="meta-line" contenteditable="true" aria-label="Score"></span></div>
       </div>
     </header>
 
@@ -553,7 +619,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -561,10 +627,14 @@
     const maxSelect = document.getElementById("maxSelect");
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const solutionToggle = document.getElementById("solutionToggle");
     const sheet = document.getElementById("sheet");
     const mathGrid = document.getElementById("mathGrid");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
+
+    let problems = [];
 
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -583,33 +653,68 @@
       if (op === "+") {
         const a = randInt(1, maxVal - 1);
         const b = randInt(1, maxVal - a);
-        return { top: a, op: "+", bottom: b };
+        return { top: a, op: "+", bottom: b, answer: a + b, entry: "" };
       } else {
         const a = randInt(2, maxVal);
         const b = randInt(1, a);
-        return { top: a, op: "-", bottom: b };
+        return { top: a, op: "-", bottom: b, answer: a - b, entry: "" };
       }
     }
 
-    function renderProblems() {
+    function buildProblems() {
       const mode = modeSelect.value;
       const maxVal = parseInt(maxSelect.value, 10);
+      problems = [];
+      for (let i = 0; i < 20; i++) {
+        problems.push(makeProblem(mode, maxVal));
+      }
+      renderProblems();
+    }
+
+    function renderProblems() {
+      const showAnswers = solutionToggle.checked;
       mathGrid.innerHTML = "";
 
-      for (let i = 1; i <= 20; i++) {
-        const p = makeProblem(mode, maxVal);
+      problems.forEach((p, idx) => {
         const card = document.createElement("div");
         card.className = "problem-card";
         card.innerHTML = `
-          <div class="problem-num">#${i}</div>
+          <div class="problem-num">#${idx + 1}</div>
           <div class="problem-body">
             <div>${p.top}</div>
             <div class="op-line"><span>${p.op}</span><span>${p.bottom}</span></div>
             <div class="answer-rule"></div>
           </div>
         `;
+
+        const ruleEl = card.querySelector(".answer-rule");
+        if (showAnswers) {
+          ruleEl.textContent = p.answer;
+        } else {
+          ruleEl.contentEditable = "true";
+          ruleEl.setAttribute("aria-label", `Problem ${idx + 1} answer`);
+          ruleEl.textContent = p.entry;
+          ruleEl.addEventListener("input", () => {
+            const cleaned = ruleEl.textContent.replace(/[^0-9]/g, "").slice(0, 2);
+            if (ruleEl.textContent !== cleaned) {
+              ruleEl.textContent = cleaned;
+            }
+            p.entry = cleaned;
+          });
+        }
+
         mathGrid.appendChild(card);
-      }
+      });
+    }
+
+    function clearSheet() {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      problems.forEach((p) => {
+        p.entry = "";
+      });
+      renderProblems();
     }
 
     const pageStyle = document.createElement("style");
@@ -629,9 +734,11 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
-    modeSelect.addEventListener("change", renderProblems);
-    maxSelect.addEventListener("change", renderProblems);
-    shuffleBtn.addEventListener("click", renderProblems);
+    modeSelect.addEventListener("change", buildProblems);
+    maxSelect.addEventListener("change", buildProblems);
+    solutionToggle.addEventListener("change", renderProblems);
+    clearBtn.addEventListener("click", clearSheet);
+    shuffleBtn.addEventListener("click", buildProblems);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {
@@ -639,7 +746,7 @@
       window.print();
     });
 
-    renderProblems();
+    buildProblems();
     applySettings();
   </script>
 </body>

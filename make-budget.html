@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monthly Budget Printable | PrintDeck</title>
+  <meta name="description" content="Printable Monthly Budget sheet with Income, Fixed Expenses, Savings &amp; Debt, Variable Expenses, and Month Summary, live Budget vs. Actual totals, Clear, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-budget.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -180,13 +197,22 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
     }
 
-    .date-line {
-      display: inline-block;
+    .date-input {
       width: 165px;
+      border: none;
       border-bottom: 2px solid var(--ink);
-      margin-left: 6px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 4px 2px;
+      outline: none;
     }
 
     .layout {
@@ -241,7 +267,7 @@
     }
 
     .col-hdr {
-      width: 72px;
+      width: 76px;
       font-size: 8px;
       font-weight: 600;
       color: var(--muted);
@@ -254,7 +280,7 @@
 
     .row {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       flex: 1 1 0;
       min-height: 16px;
       border-bottom: 1px solid var(--line);
@@ -265,26 +291,51 @@
       border-bottom: none;
     }
 
+    .row-label,
+    .row-input {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 9px;
+      color: var(--ink);
+      outline: none;
+      padding: 0 4px;
+    }
+
     .row-label {
       flex: 1;
-      height: 100%;
+      min-width: 0;
+    }
+
+    .row-input {
+      width: 76px;
+      border-left: 1px solid var(--line);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .summary-label {
+      flex: 1;
       display: flex;
       align-items: center;
       padding: 0 4px;
       color: var(--ink);
     }
 
-    .row-val {
-      width: 72px;
-      height: 100%;
+    .summary-val {
+      width: 76px;
       border-left: 1px solid var(--line);
       padding: 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .total-row {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       min-height: 20px;
       flex: 0 0 auto;
       border-top: 1.5px solid #9ca3af;
@@ -296,18 +347,24 @@
 
     .total-label {
       flex: 1;
-      height: 100%;
       display: flex;
       align-items: center;
       padding: 2px 4px;
     }
 
     .total-val {
-      width: 72px;
-      height: 100%;
+      width: 76px;
       border-left: 1px solid #9ca3af;
       padding: 2px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-val.negative {
+      color: #b91c1c;
     }
 
     .sheet-footer {
@@ -346,6 +403,22 @@
       color: var(--ink);
     }
 
+    /* -- Responsive toolbar -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     /* -- Mobile -- */
     @media (max-width: 640px) {
       body {
@@ -353,14 +426,22 @@
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -408,7 +489,7 @@
         font-size: 12px;
       }
 
-      .date-line {
+      .date-input {
         width: 130px;
       }
 
@@ -434,9 +515,10 @@
       }
 
       .col-hdr,
-      .row-val,
+      .row-input,
+      .summary-val,
       .total-val {
-        width: 58px;
+        width: 62px;
       }
 
       .sheet-footer {
@@ -460,6 +542,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -490,6 +574,10 @@
         width: 100% !important;
         flex: 1 1 auto !important;
         min-height: 0 !important;
+      }
+
+      .total-row {
+        background: #ffffff !important;
       }
     }
 
@@ -550,9 +638,10 @@
         padding: 4px 6px !important;
       }
       body.print-landscape .col-hdr,
-      body.print-landscape .row-val,
+      body.print-landscape .row-input,
+      body.print-landscape .summary-val,
       body.print-landscape .total-val {
-        width: 64px !important;
+        width: 66px !important;
       }
       body.print-landscape .row {
         min-height: 11px !important;
@@ -566,14 +655,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-budget" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#monthly-budget" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -590,103 +680,83 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this monthly budget printable">
-    <p>Plan and track a monthly budget with two columns covering Income, Fixed Expenses, Savings &amp; Debt, Variable Expenses, and a Month Summary across Budget and Actual columns. Includes a Month fill-in line, and prints on A4 or US Letter in portrait or landscape layout.</p>
+    <p>Plan and track a monthly budget with two columns covering Income, Fixed Expenses, Savings &amp; Debt, Variable Expenses, and a Month Summary across Budget and Actual columns. Type labels and numbers on screen for live totals, click Clear to reset entries, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <div class="header">
       <h1>Monthly Budget</h1>
-      <div class="date-field">Month: <span class="date-line"></span></div>
+      <div class="date-field">
+        <label for="monthInput">Month:</label>
+        <input id="monthInput" class="date-input" type="text" placeholder="e.g. December 2026" aria-label="Budget month">
+      </div>
     </div>
 
     <div class="layout">
       <div class="col">
-        <div class="box box-grow">
+        <div class="box box-grow" data-section="income">
           <div class="box-head">
             <span class="box-title">Income</span>
             <span class="col-hdr">Budget</span>
             <span class="col-hdr">Actual</span>
           </div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="total-row"><span class="total-label">Total Income</span><span class="total-val"></span><span class="total-val"></span></div>
+          <div class="budget-rows" data-count="6"></div>
+          <div class="total-row">
+            <span class="total-label">Total Income</span>
+            <span class="total-val" id="totalIncomeBudget">0.00</span>
+            <span class="total-val" id="totalIncomeActual">0.00</span>
+          </div>
         </div>
 
-        <div class="box box-grow">
+        <div class="box box-grow" data-section="fixed">
           <div class="box-head">
             <span class="box-title">Fixed Expenses</span>
             <span class="col-hdr">Budget</span>
             <span class="col-hdr">Actual</span>
           </div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="total-row"><span class="total-label">Total Fixed</span><span class="total-val"></span><span class="total-val"></span></div>
+          <div class="budget-rows" data-count="10"></div>
+          <div class="total-row">
+            <span class="total-label">Total Fixed</span>
+            <span class="total-val" id="totalFixedBudget">0.00</span>
+            <span class="total-val" id="totalFixedActual">0.00</span>
+          </div>
         </div>
 
-        <div class="box box-grow">
+        <div class="box box-grow" data-section="savings">
           <div class="box-head">
             <span class="box-title">Savings &amp; Debt</span>
             <span class="col-hdr">Budget</span>
             <span class="col-hdr">Actual</span>
           </div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="total-row"><span class="total-label">Total Savings / Debt</span><span class="total-val"></span><span class="total-val"></span></div>
+          <div class="budget-rows" data-count="7"></div>
+          <div class="total-row">
+            <span class="total-label">Total Savings / Debt</span>
+            <span class="total-val" id="totalSavingsBudget">0.00</span>
+            <span class="total-val" id="totalSavingsActual">0.00</span>
+          </div>
         </div>
       </div>
 
       <div class="col">
-        <div class="box box-grow">
+        <div class="box box-grow" data-section="variable">
           <div class="box-head">
             <span class="box-title">Variable Expenses</span>
             <span class="col-hdr">Budget</span>
             <span class="col-hdr">Actual</span>
           </div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label"></span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="total-row"><span class="total-label">Total Variable</span><span class="total-val"></span><span class="total-val"></span></div>
+          <div class="budget-rows" data-count="21"></div>
+          <div class="total-row">
+            <span class="total-label">Total Variable</span>
+            <span class="total-val" id="totalVariableBudget">0.00</span>
+            <span class="total-val" id="totalVariableActual">0.00</span>
+          </div>
         </div>
 
         <div class="box">
@@ -695,9 +765,21 @@
             <span class="col-hdr">Budget</span>
             <span class="col-hdr">Actual</span>
           </div>
-          <div class="row"><span class="row-label">Total Income</span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="row"><span class="row-label">Total Expenses &amp; Savings</span><span class="row-val"></span><span class="row-val"></span></div>
-          <div class="total-row"><span class="total-label">Remaining Balance</span><span class="total-val"></span><span class="total-val"></span></div>
+          <div class="row">
+            <span class="summary-label">Total Income</span>
+            <span class="summary-val" id="sumIncomeBudget">0.00</span>
+            <span class="summary-val" id="sumIncomeActual">0.00</span>
+          </div>
+          <div class="row">
+            <span class="summary-label">Total Expenses &amp; Savings</span>
+            <span class="summary-val" id="sumOutflowBudget">0.00</span>
+            <span class="summary-val" id="sumOutflowActual">0.00</span>
+          </div>
+          <div class="total-row">
+            <span class="total-label">Remaining Balance</span>
+            <span class="total-val" id="remainingBudget">0.00</span>
+            <span class="total-val" id="remainingActual">0.00</span>
+          </div>
         </div>
       </div>
     </div>
@@ -706,17 +788,119 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
+    const monthInput = document.getElementById("monthInput");
     const sheet = document.getElementById("sheet");
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
+
+    function buildRows() {
+      document.querySelectorAll(".budget-rows").forEach((container) => {
+        const count = Number(container.dataset.count) || 5;
+        const section = container.closest("[data-section]")?.dataset.section || "item";
+        container.innerHTML = "";
+
+        for (let i = 0; i < count; i++) {
+          const row = document.createElement("div");
+          row.className = "row";
+
+          const label = document.createElement("input");
+          label.type = "text";
+          label.className = "row-label";
+          label.setAttribute("aria-label", `${section} item ${i + 1} label`);
+
+          const budget = document.createElement("input");
+          budget.type = "number";
+          budget.step = "0.01";
+          budget.className = "row-input budget-amt";
+          budget.setAttribute("aria-label", `${section} item ${i + 1} budget`);
+
+          const actual = document.createElement("input");
+          actual.type = "number";
+          actual.step = "0.01";
+          actual.className = "row-input actual-amt";
+          actual.setAttribute("aria-label", `${section} item ${i + 1} actual`);
+
+          budget.addEventListener("input", recalculate);
+          actual.addEventListener("input", recalculate);
+
+          row.appendChild(label);
+          row.appendChild(budget);
+          row.appendChild(actual);
+          container.appendChild(row);
+        }
+      });
+    }
+
+    function sumSection(sectionKey, kind) {
+      const box = document.querySelector(`.box[data-section="${sectionKey}"]`);
+      if (!box) return 0;
+      const selector = kind === "budget" ? ".budget-amt" : ".actual-amt";
+      let total = 0;
+      box.querySelectorAll(selector).forEach((inp) => {
+        const v = parseFloat(inp.value);
+        if (!Number.isNaN(v)) total += v;
+      });
+      return total;
+    }
+
+    function fmt(n) {
+      return n.toFixed(2);
+    }
+
+    function setSignedTotal(el, value) {
+      el.textContent = fmt(value);
+      el.classList.toggle("negative", value < 0);
+    }
+
+    function recalculate() {
+      const incB = sumSection("income", "budget");
+      const incA = sumSection("income", "actual");
+      const fixB = sumSection("fixed", "budget");
+      const fixA = sumSection("fixed", "actual");
+      const savB = sumSection("savings", "budget");
+      const savA = sumSection("savings", "actual");
+      const varB = sumSection("variable", "budget");
+      const varA = sumSection("variable", "actual");
+
+      document.getElementById("totalIncomeBudget").textContent = fmt(incB);
+      document.getElementById("totalIncomeActual").textContent = fmt(incA);
+      document.getElementById("totalFixedBudget").textContent = fmt(fixB);
+      document.getElementById("totalFixedActual").textContent = fmt(fixA);
+      document.getElementById("totalSavingsBudget").textContent = fmt(savB);
+      document.getElementById("totalSavingsActual").textContent = fmt(savA);
+      document.getElementById("totalVariableBudget").textContent = fmt(varB);
+      document.getElementById("totalVariableActual").textContent = fmt(varA);
+
+      const outB = fixB + savB + varB;
+      const outA = fixA + savA + varA;
+      const remB = incB - outB;
+      const remA = incA - outA;
+
+      document.getElementById("sumIncomeBudget").textContent = fmt(incB);
+      document.getElementById("sumIncomeActual").textContent = fmt(incA);
+      document.getElementById("sumOutflowBudget").textContent = fmt(outB);
+      document.getElementById("sumOutflowActual").textContent = fmt(outA);
+
+      setSignedTotal(document.getElementById("remainingBudget"), remB);
+      setSignedTotal(document.getElementById("remainingActual"), remA);
+    }
+
+    clearBtn.addEventListener("click", () => {
+      monthInput.value = "";
+      sheet.querySelectorAll(".row-label, .row-input").forEach((inp) => {
+        inp.value = "";
+      });
+      recalculate();
+    });
 
     function applySettings() {
       const paper = paperSelect.value;
@@ -739,6 +923,8 @@
       window.print();
     });
 
+    buildRows();
+    recalculate();
     applySettings();
   </script>
 </body>

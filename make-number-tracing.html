@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Number Tracing &amp; Counting Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Number Tracing and Counting sheet for numbers 1-10 or 1-20 with counting dots, guided trace lanes, editable name and date lines, interactive trace check-offs, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-number-tracing.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -41,18 +45,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -67,6 +83,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -123,7 +140,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -195,9 +211,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .number-grid {
@@ -291,7 +315,16 @@
       line-height: 1;
       color: transparent;
       -webkit-text-stroke: 1px var(--trace);
+      cursor: pointer;
       user-select: none;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .trace-num.checked {
+      color: var(--ink);
+      -webkit-text-stroke: 0;
+      background: #eff6ff;
     }
 
     .sheet-footer {
@@ -330,21 +363,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -395,7 +450,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .number-grid {
@@ -432,7 +487,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -441,6 +495,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -477,9 +533,16 @@
       .count-dots {
         background: #ffffff !important;
       }
+
+      .trace-num.checked {
+        background: transparent !important;
+      }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -501,10 +564,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -538,14 +598,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-number-tracing" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#number-tracing" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Range
         <select id="rangeSelect">
@@ -577,22 +638,22 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this number tracing and counting sheet">
-    <p>Practice numeral formation and quantity recognition across Numbers 1&ndash;10 or 1&ndash;20, with each row pairing a reference number and matching counting dots with 3, 4, or 5 outlined trace numerals on guided lines plus name and date fields. Choose your range, trace count, and A4 or US Letter portrait or landscape layout above before printing.</p>
+    <p>Practice numeral formation and quantity recognition across Numbers 1&ndash;10 or 1&ndash;20, with each row pairing a reference number and matching counting dots with 3, 4, or 5 outlined trace numerals on guided lines plus editable or write-in name and date fields. Tap trace numerals on screen to mark completed practice, click Clear to reset check-offs and header fields, and choose A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Number Tracing &amp; Counting</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
@@ -602,7 +663,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -612,6 +673,7 @@
     const layoutSelect = document.getElementById("layoutSelect");
     const sheet = document.getElementById("sheet");
     const numberGrid = document.getElementById("numberGrid");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
 
     function renderNumbers() {
@@ -631,11 +693,6 @@
             dotsHtml += `<span class="count-dot"></span>`;
           }
 
-          let tracesHtml = "";
-          for (let r = 0; r < repeats; r++) {
-            tracesHtml += `<span class="trace-num">${num}</span>`;
-          }
-
           const row = document.createElement("div");
           row.className = "number-row";
           row.innerHTML = `
@@ -645,12 +702,45 @@
               <span class="lane-top"></span>
               <span class="lane-mid"></span>
               <span class="lane-bot"></span>
-              ${tracesHtml}
             </div>
           `;
+
+          const lane = row.querySelector(".number-lane");
+          for (let r = 0; r < repeats; r++) {
+            const trace = document.createElement("span");
+            trace.className = "trace-num";
+            trace.textContent = String(num);
+            trace.setAttribute("role", "button");
+            trace.setAttribute("tabindex", "0");
+            trace.setAttribute("aria-pressed", "false");
+            trace.setAttribute("aria-label", `Trace ${num}, attempt ${r + 1}`);
+            const toggle = () => {
+              const checked = trace.classList.toggle("checked");
+              trace.setAttribute("aria-pressed", String(checked));
+            };
+            trace.addEventListener("click", toggle);
+            trace.addEventListener("keydown", (e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+            lane.appendChild(trace);
+          }
+
           numberGrid.appendChild(row);
         });
       }
+    }
+
+    function clearSheet() {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      numberGrid.querySelectorAll(".trace-num.checked").forEach((el) => {
+        el.classList.remove("checked");
+        el.setAttribute("aria-pressed", "false");
+      });
     }
 
     const pageStyle = document.createElement("style");
@@ -672,6 +762,7 @@
 
     rangeSelect.addEventListener("change", renderNumbers);
     repeatSelect.addEventListener("change", renderNumbers);
+    clearBtn.addEventListener("click", clearSheet);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

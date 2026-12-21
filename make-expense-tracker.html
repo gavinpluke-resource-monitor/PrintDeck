@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Expense Tracker Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Expense Tracker sheet with editable Period and Account lines, live Spending Limit, Total Spent, and Remaining summary, interactive expense log rows, Clear, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-expense-tracker.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -193,9 +210,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 110px;
+      min-width: 110px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .summary-strip {
@@ -219,15 +244,39 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .summary-value {
-      font-size: 13px;
-      font-weight: 700;
+    .summary-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
       border-bottom: 1px solid var(--line);
       padding-bottom: 2px;
+    }
+
+    .summary-currency {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--muted);
+      min-width: 8px;
+    }
+
+    .summary-input,
+    .summary-value {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      padding: 0;
+    }
+
+    .summary-input:focus {
+      background: #eff6ff;
     }
 
     .expense-scroll {
@@ -258,32 +307,70 @@
     }
 
     .expense-table th.col-date {
-      width: 86px;
+      width: 88px;
     }
 
     .expense-table th.col-cat {
-      width: 125px;
+      width: 122px;
     }
 
     .expense-table th.col-pay {
-      width: 96px;
+      width: 92px;
     }
 
     .expense-table th.col-amt {
-      width: 96px;
+      width: 102px;
       text-align: right;
     }
 
     .expense-table td {
       border: 1px solid var(--line);
-      padding: 3px 8px;
+      padding: 2px 6px;
       vertical-align: middle;
     }
 
-    .expense-table td.cell-amt {
-      text-align: right;
+    .cell-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--ink);
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .cell-input:focus {
+      background: #eff6ff;
+    }
+
+    .amt-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+    }
+
+    .amt-prefix {
       font-size: 11px;
       color: var(--muted);
+      font-weight: 600;
+    }
+
+    .amt-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--ink);
+      text-align: right;
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .amt-input:focus {
+      background: #eff6ff;
     }
 
     .expense-table tfoot td {
@@ -299,6 +386,12 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       font-size: 11px;
+    }
+
+    .expense-table tfoot td.cell-amt {
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink);
     }
 
     .notes-box {
@@ -320,14 +413,24 @@
 
     .notes-lines {
       display: grid;
-      gap: 16px;
-      padding-top: 4px;
+      gap: 10px;
+      padding-top: 2px;
     }
 
-    .notes-lines span {
-      display: block;
+    .notes-line {
+      width: 100%;
+      border: none;
       border-bottom: 1px solid var(--line);
-      height: 1px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: var(--ink);
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .notes-line:focus {
+      background: #eff6ff;
     }
 
     .sheet-footer {
@@ -366,21 +469,44 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    /* -- Responsive -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -431,7 +557,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .summary-strip {
@@ -458,10 +584,6 @@
       .notes-box {
         margin-top: 8px;
         padding: 6px 8px;
-      }
-
-      .notes-lines {
-        gap: 14px;
       }
 
       .sheet-footer {
@@ -529,6 +651,14 @@
       .summary-card {
         background: #ffffff !important;
       }
+
+      .meta-line,
+      .summary-input,
+      .cell-input,
+      .amt-input,
+      .notes-line {
+        background: transparent !important;
+      }
     }
 
     /* Portrait print styles */
@@ -554,9 +684,6 @@
       body.print-portrait .notes-box {
         margin-top: 8px !important;
         padding: 6px 8px !important;
-      }
-      body.print-portrait .notes-lines {
-        gap: 13px !important;
       }
       body.print-portrait .sheet-footer {
         margin-top: 4px !important;
@@ -600,23 +727,21 @@
         margin-top: 6px !important;
         padding: 5px 8px !important;
       }
-      body.print-landscape .notes-lines {
-        gap: 11px !important;
-      }
       body.print-landscape .sheet-footer {
         margin-top: 3px !important;
         font-size: 8px !important;
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-expense-tracker" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#expense-tracker" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Rows
         <select id="rowSelect">
@@ -630,9 +755,10 @@
         <select id="currencySelect">
           <option value="" selected>None (Blank)</option>
           <option value="$">$ (USD)</option>
-          <option value="£">&pound; (GBP)</option>
-          <option value="€">&euro; (EUR)</option>
+          <option value="Â£">&pound; (GBP)</option>
+          <option value="â‚¬">&euro; (EUR)</option>
           <option value="R">R (ZAR)</option>
+          <option value="Rs">Rs (MUR)</option>
         </select>
       </label>
       <label>
@@ -651,37 +777,46 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this expense tracker sheet">
-    <p>Track daily expenses with Period and Account header lines, Spending Limit, Total Spent, and Remaining summary boxes, a log table for Date, Description/Merchant, Category, Method, and Amount, plus notes lines. Choose 20, 24, or 28 rows, an optional currency symbol, and A4 or US Letter portrait or landscape layout before printing.</p>
+    <p>Track daily expenses with editable Period and Account lines, live Spending Limit, Total Spent, and Remaining boxes, a log table for Date, Description/Merchant, Category, Method, and Amount, plus editable notes lines. Choose 20, 24, or 28 rows, an optional currency symbol, and A4 or US Letter portrait or landscape layout before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Expense Tracker</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Period:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Account:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Period:</span><span class="meta-line" contenteditable="true" aria-label="Period"></span></div>
+        <div class="meta-field"><span>Account:</span><span class="meta-line" contenteditable="true" aria-label="Account"></span></div>
       </div>
     </header>
 
     <section class="summary-strip" aria-label="Expense summary">
       <div class="summary-card">
         <div class="summary-label">Spending Limit</div>
-        <div class="summary-value" data-currency-slot>&nbsp;</div>
+        <div class="summary-row">
+          <span class="summary-currency" data-currency-slot></span>
+          <input type="text" inputmode="decimal" class="summary-input" id="spendingLimitInput" aria-label="Spending Limit">
+        </div>
       </div>
       <div class="summary-card">
         <div class="summary-label">Total Spent</div>
-        <div class="summary-value" data-currency-slot>&nbsp;</div>
+        <div class="summary-row">
+          <span class="summary-currency" data-currency-slot></span>
+          <span class="summary-value" id="totalSpentValue">0.00</span>
+        </div>
       </div>
       <div class="summary-card">
         <div class="summary-label">Remaining</div>
-        <div class="summary-value" data-currency-slot>&nbsp;</div>
+        <div class="summary-row">
+          <span class="summary-currency" data-currency-slot></span>
+          <span class="summary-value" id="remainingValue">0.00</span>
+        </div>
       </div>
     </section>
 
@@ -700,7 +835,7 @@
         <tfoot>
           <tr>
             <td colspan="4" class="total-label">Page Total</td>
-            <td class="cell-amt" id="footerCurrency">&nbsp;</td>
+            <td class="cell-amt" id="footerTotal">0.00</td>
           </tr>
         </tfoot>
       </table>
@@ -709,8 +844,8 @@
     <section class="notes-box" aria-label="Notes">
       <div class="section-label">Notes &amp; Budget Adjustments</div>
       <div class="notes-lines">
-        <span></span>
-        <span></span>
+        <input type="text" class="notes-line" aria-label="Note line 1">
+        <input type="text" class="notes-line" aria-label="Note line 2">
       </div>
     </section>
 
@@ -718,7 +853,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -726,34 +861,100 @@
     const currencySelect = document.getElementById("currencySelect");
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
+    const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const expenseBody = document.getElementById("expenseBody");
-    const footerCurrency = document.getElementById("footerCurrency");
+    const footerTotal = document.getElementById("footerTotal");
     const currencySlots = document.querySelectorAll("[data-currency-slot]");
-    const printBtn = document.getElementById("printBtn");
+    const spendingLimitInput = document.getElementById("spendingLimitInput");
+    const totalSpentValue = document.getElementById("totalSpentValue");
+    const remainingValue = document.getElementById("remainingValue");
+
+    function parseNum(raw) {
+      const cleaned = String(raw || "").replace(/[^0-9.-]/g, "");
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatMoney(num, symbol) {
+      const fixed = num.toFixed(2);
+      return symbol ? `${symbol} ${fixed}` : fixed;
+    }
+
+    function updateTotals() {
+      const symbol = currencySelect.value;
+      currencySlots.forEach((slot) => {
+        slot.textContent = symbol;
+      });
+
+      let total = 0;
+      expenseBody.querySelectorAll(".amt-input").forEach((input) => {
+        total += parseNum(input.value);
+      });
+
+      const limit = parseNum(spendingLimitInput.value);
+      const remaining = limit - total;
+
+      totalSpentValue.textContent = total.toFixed(2);
+      remainingValue.textContent = remaining.toFixed(2);
+      footerTotal.textContent = formatMoney(total, symbol);
+    }
 
     function renderRows() {
       const count = parseInt(rowSelect.value, 10);
       const symbol = currencySelect.value;
+      const existingRows = Array.from(expenseBody.querySelectorAll("tr")).map((tr) => {
+        const inputs = tr.querySelectorAll("input");
+        return {
+          date: inputs[0] ? inputs[0].value : "",
+          desc: inputs[1] ? inputs[1].value : "",
+          cat: inputs[2] ? inputs[2].value : "",
+          pay: inputs[3] ? inputs[3].value : "",
+          amt: inputs[4] ? inputs[4].value : ""
+        };
+      });
+
       expenseBody.innerHTML = "";
 
       for (let i = 0; i < count; i++) {
+        const prev = existingRows[i] || { date: "", desc: "", cat: "", pay: "", amt: "" };
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td class="cell-amt">${symbol ? symbol : "&nbsp;"}</td>
+          <td><input type="text" class="cell-input" aria-label="Row ${i + 1} Date" value="${prev.date.replace(/"/g, "&quot;")}"></td>
+          <td><input type="text" class="cell-input" aria-label="Row ${i + 1} Description" value="${prev.desc.replace(/"/g, "&quot;")}"></td>
+          <td><input type="text" class="cell-input" aria-label="Row ${i + 1} Category" value="${prev.cat.replace(/"/g, "&quot;")}"></td>
+          <td><input type="text" class="cell-input" aria-label="Row ${i + 1} Method" value="${prev.pay.replace(/"/g, "&quot;")}"></td>
+          <td>
+            <div class="amt-wrap">
+              <span class="amt-prefix">${symbol}</span>
+              <input type="text" inputmode="decimal" class="amt-input" aria-label="Row ${i + 1} Amount" value="${prev.amt.replace(/"/g, "&quot;")}">
+            </div>
+          </td>
         `;
         expenseBody.appendChild(tr);
       }
 
-      footerCurrency.innerHTML = symbol ? symbol : "&nbsp;";
-      currencySlots.forEach((slot) => {
-        slot.innerHTML = symbol ? symbol : "&nbsp;";
+      expenseBody.querySelectorAll(".amt-input").forEach((input) => {
+        input.addEventListener("input", updateTotals);
       });
+
+      updateTotals();
     }
+
+    clearBtn.addEventListener("click", () => {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      spendingLimitInput.value = "";
+      expenseBody.querySelectorAll("input").forEach((input) => {
+        input.value = "";
+      });
+      sheet.querySelectorAll(".notes-line").forEach((input) => {
+        input.value = "";
+      });
+      updateTotals();
+    });
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);
@@ -774,6 +975,7 @@
 
     rowSelect.addEventListener("change", renderRows);
     currencySelect.addEventListener("change", renderRows);
+    spendingLimitInput.addEventListener("input", updateTotals);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

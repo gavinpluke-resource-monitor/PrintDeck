@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Word Search Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable word search generator for kids and classrooms. Pick Animals, Colors & Shapes, or Nature & Space, choose 10x10 or 12x12, toggle answer key shading, and print on A4 or US Letter.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-word-search.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -283,6 +299,13 @@
       border: 1px solid var(--line);
       border-radius: 4px;
       text-align: center;
+      cursor: pointer;
+    }
+
+    .word-bank-item.checked {
+      text-decoration: line-through;
+      color: var(--muted);
+      background: var(--soft);
     }
 
     .bank-tip {
@@ -330,21 +353,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -420,7 +465,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -465,6 +509,12 @@
         background: #ffffff !important;
       }
 
+      .word-bank-item.checked {
+        text-decoration: none !important;
+        color: var(--ink) !important;
+        background: var(--surface) !important;
+      }
+
       .puzzle-cell.found-hint {
         background: #f4f4f5 !important;
         -webkit-print-color-adjust: exact;
@@ -472,7 +522,6 @@
       }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -485,10 +534,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -508,14 +554,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-word-search" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#word-search" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Theme
         <select id="themeSelect">
@@ -551,19 +598,18 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="shuffleBtn">New Grid</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this word search worksheet">
-    <p>Pick a topic theme (Animals, Colors &amp; Shapes, or Nature &amp; Space), choose a 10&times;10 or 12&times;12 grid, and click New Grid to generate fresh letter placements with words running left to right or top to bottom. Toggle Answer Key Shade when preparing a reference copy, and format for A4 or US Letter in portrait or landscape before printing.</p>
+    <p>Pick a topic theme (Animals, Colors &amp; Shapes, or Nature &amp; Space), choose a 10&times;10 or 12&times;12 grid, and click New Grid to generate fresh letter placements with words running left to right or top to bottom. On screen, click any word in the bank to strike it through as you solve, or toggle Answer Key Shade when preparing a teacher or parent reference copy. Select A4 or US Letter in portrait or landscape, then print at 100% scale with fit-to-page disabled so the square grid, word bank, and name and date lines stay crisp on a single page.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Word Search</h1>
       <div class="meta-fields">
         <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
@@ -589,7 +635,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -702,6 +748,7 @@
         const li = document.createElement("li");
         li.className = "word-bank-item";
         li.textContent = word;
+        li.addEventListener("click", () => li.classList.toggle("checked"));
         wordBankList.appendChild(li);
       });
     }

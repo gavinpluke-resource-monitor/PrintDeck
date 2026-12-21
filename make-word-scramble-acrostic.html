@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Word Scramble &amp; Acrostic Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable word scramble and acrostic puzzle generator with Maritime Gear, Structural Craft, and Earth & Stone sets. Print on A4 or US Letter in portrait or landscape.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-word-scramble-acrostic.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -295,10 +312,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       background: var(--surface);
       position: relative;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .lbox:focus {
+      background: #eff6ff;
     }
 
     .lbox.key-slot {
@@ -313,6 +336,7 @@
       position: absolute;
       bottom: 1px;
       right: 2px;
+      pointer-events: none;
     }
 
     .acrostic-body {
@@ -347,6 +371,14 @@
       justify-content: space-between;
       padding: 2px;
       background: var(--surface);
+      outline: none;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .acrostic-cell:focus {
+      background: #eff6ff;
     }
 
     .acrostic-idx {
@@ -354,6 +386,8 @@
       font-weight: 700;
       color: var(--muted);
       line-height: 1;
+      align-self: flex-start;
+      pointer-events: none;
     }
 
     .rules-strip {
@@ -409,20 +443,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -546,6 +603,11 @@
         min-height: 0 !important;
       }
 
+      .lbox,
+      .acrostic-cell {
+        background: #ffffff !important;
+      }
+
       .lbox.key-slot {
         background: #f4f4f5 !important;
         -webkit-print-color-adjust: exact;
@@ -565,9 +627,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -584,14 +644,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-word-scramble-acrostic" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#puzzle-word-scramble-acrostic" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -608,19 +669,18 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="shuffleBtn">New Grid</button>
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this word scramble and acrostic puzzle">
-    <p>Solve six clued word scrambles across three themed sets (Maritime Gear, Structural Craft, and Earth &amp; Stone), then copy the numbered shaded letters into the acrostic slots below to uncover the final term. Click New Grid to cycle between sets, and format for A4 or US Letter in portrait or landscape before printing.</p>
+    <p>Solve six clued word scrambles across three themed sets (Maritime Gear, Structural Craft, and Earth &amp; Stone), then copy the numbered shaded letters into the acrostic slots below to uncover the final term. You can click directly into the letter boxes on screen to test answers before printing, or leave the sheet blank for pencil and pen. Click New Grid to cycle between sets, and select A4 or US Letter in portrait or landscape before printing at 100% scale with fit-to-page disabled so both panels stay on one crisp page.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Word Scramble &amp; Acrostic</h1>
       <span class="sheet-subtitle" id="setLabel">6 Scrambles &amp; Acrostic &bull; Set 1</span>
     </header>
@@ -655,15 +715,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const puzzleSets = [
       {
-        label: "6 Scrambles & Acrostic • Set 1",
+        label: "6 Scrambles & Acrostic \u2022 Set 1",
         theme: "Theme: Maritime Gear",
-        prompt: "Arrange the 6 extracted shaded letters (1–6) to spell a nautical term:",
+        prompt: "Arrange the 6 extracted shaded letters (1\u20136) to spell a nautical term:",
         finalSlots: 6,
         items: [
           { num: 1, clue: "Harbor wall that blocks waves", jumbled: "K R E A B W T R E A", len: 10, keyIndex: 0, slotNum: 1 },
@@ -675,9 +735,9 @@
         ]
       },
       {
-        label: "6 Scrambles & Acrostic • Set 2",
+        label: "6 Scrambles & Acrostic \u2022 Set 2",
         theme: "Theme: Structural Craft",
-        prompt: "Arrange the 6 extracted shaded letters (1–6) to spell a building term:",
+        prompt: "Arrange the 6 extracted shaded letters (1\u20136) to spell a building term:",
         finalSlots: 6,
         items: [
           { num: 1, clue: "Wedge-shaped stone at an arch crown", jumbled: "Y K E S T O N E", len: 8, keyIndex: 1, slotNum: 1 },
@@ -689,9 +749,9 @@
         ]
       },
       {
-        label: "6 Scrambles & Acrostic • Set 3",
+        label: "6 Scrambles & Acrostic \u2022 Set 3",
         theme: "Theme: Earth & Stone",
-        prompt: "Arrange the 6 extracted shaded letters (1–6) to spell a geological term:",
+        prompt: "Arrange the 6 extracted shaded letters (1\u20136) to spell a geological term:",
         finalSlots: 6,
         items: [
           { num: 1, clue: "Volcanic glass formed by rapid cooling", jumbled: "B I S D I A N O", len: 8, keyIndex: 0, slotNum: 1 },
@@ -720,6 +780,42 @@
 
     let setIndex = 0;
 
+    function makeEditableBox(className, ariaLabel, tagText) {
+      const box = document.createElement("div");
+      box.className = className;
+      box.contentEditable = "true";
+      box.setAttribute("aria-label", ariaLabel);
+
+      if (tagText) {
+        const tag = document.createElement("span");
+        tag.className = "key-tag";
+        tag.textContent = tagText;
+        box.appendChild(tag);
+      }
+
+      box.addEventListener("input", () => {
+        const tag = box.querySelector(".key-tag, .acrostic-idx");
+        const raw = Array.from(box.childNodes)
+          .filter((n) => n.nodeType === Node.TEXT_NODE)
+          .map((n) => n.textContent)
+          .join("")
+          .replace(/[^a-zA-Z]/g, "")
+          .slice(-1)
+          .toUpperCase();
+
+        box.textContent = raw;
+        if (tag) {
+          if (tag.classList.contains("acrostic-idx")) {
+            box.prepend(tag);
+          } else {
+            box.appendChild(tag);
+          }
+        }
+      });
+
+      return box;
+    }
+
     function renderPuzzle() {
       const current = puzzleSets[setIndex % puzzleSets.length];
       setLabel.textContent = current.label;
@@ -747,16 +843,12 @@
         boxesEl.className = "letter-boxes";
 
         for (let i = 0; i < item.len; i++) {
-          const box = document.createElement("div");
-          if (i === item.keyIndex) {
-            box.className = "lbox key-slot";
-            const tag = document.createElement("span");
-            tag.className = "key-tag";
-            tag.textContent = String(item.slotNum);
-            box.appendChild(tag);
-          } else {
-            box.className = "lbox";
-          }
+          const isKey = i === item.keyIndex;
+          const box = makeEditableBox(
+            isKey ? "lbox key-slot" : "lbox",
+            `Word ${item.num} letter ${i + 1}`,
+            isKey ? String(item.slotNum) : ""
+          );
           boxesEl.appendChild(box);
         }
 
@@ -770,12 +862,26 @@
       for (let i = 1; i <= current.finalSlots; i++) {
         const cell = document.createElement("div");
         cell.className = "acrostic-cell";
+        cell.contentEditable = "true";
+        cell.setAttribute("aria-label", `Acrostic letter ${i}`);
 
         const idxEl = document.createElement("span");
         idxEl.className = "acrostic-idx";
         idxEl.textContent = String(i);
-
         cell.appendChild(idxEl);
+
+        cell.addEventListener("input", () => {
+          const raw = Array.from(cell.childNodes)
+            .filter((n) => n.nodeType === Node.TEXT_NODE)
+            .map((n) => n.textContent)
+            .join("")
+            .replace(/[^a-zA-Z]/g, "")
+            .slice(-1)
+            .toUpperCase();
+          cell.textContent = raw;
+          cell.prepend(idxEl);
+        });
+
         acrosticSlots.appendChild(cell);
       }
     }

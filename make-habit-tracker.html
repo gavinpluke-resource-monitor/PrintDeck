@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monthly Habit Tracker Printable | PrintDeck</title>
+  <meta name="description" content="Printable Monthly Habit Tracker for up to 15 daily habits across days 1-31 with editable Month line, interactive check/cross toggles, Monthly Notes & Reflections, Clear button, and A4 or US Letter portrait/landscape printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-habit-tracker.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -40,18 +44,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -66,6 +82,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -168,6 +185,7 @@
       padding-bottom: 8px;
       margin-bottom: 10px;
       flex: 0 0 auto;
+      gap: 16px;
     }
 
     .sheet-header h1 {
@@ -181,13 +199,23 @@
       font-size: 13px;
       font-weight: 600;
       color: #374151;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
     }
 
-    .month-line span {
+    .month-input {
       display: inline-block;
-      width: 150px;
+      min-width: 150px;
       border-bottom: 1px solid var(--ink);
-      margin-left: 6px;
+      padding: 0 4px;
+      outline: none;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .month-input:focus {
+      background: #eff6ff;
     }
 
     .tracker-scroll {
@@ -207,6 +235,7 @@
       text-align: center;
       font-size: 10px;
       height: 21px;
+      user-select: none;
     }
 
     th.habit-col,
@@ -217,6 +246,26 @@
       font-size: 11px;
       font-weight: 600;
       color: #374151;
+      outline: none;
+    }
+
+    td.habit-cell:focus {
+      background: #eff6ff;
+    }
+
+    td.day-cell {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    td.day-cell.checked {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    td.day-cell.missed {
+      background: #f1f5f9;
+      color: var(--muted);
     }
 
     th {
@@ -260,6 +309,14 @@
       border-bottom: 1px solid var(--line);
       flex: 1;
       min-height: 18px;
+      outline: none;
+      font-size: 11px;
+      padding: 1px 2px;
+      color: var(--ink);
+    }
+
+    .note-line:focus {
+      background: #eff6ff;
     }
 
     .note-line:last-child {
@@ -302,20 +359,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -363,8 +443,8 @@
         font-size: 12px;
       }
 
-      .month-line span {
-        width: 120px;
+      .month-input {
+        min-width: 120px;
       }
 
       .tracker-scroll {
@@ -424,9 +504,12 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .sheet-guide,
       .site-footer {
         display: none !important;
       }
@@ -464,6 +547,12 @@
         background: #ffffff !important;
       }
 
+      td.day-cell.checked,
+      td.day-cell.missed {
+        background: #ffffff !important;
+        color: #1f2937 !important;
+      }
+
       .notes-box {
         flex: 1 1 auto !important;
         min-height: 0 !important;
@@ -478,12 +567,15 @@
         flex: 1 !important;
         min-height: 12px !important;
       }
+
+      .month-input,
+      td.habit-cell,
+      .note-line {
+        background: transparent !important;
+      }
     }
 
     @media print {
-      .sheet-guide {
-        display: none !important;
-      }
       body.print-portrait .sheet-header {
         margin-bottom: 6px !important;
         padding-bottom: 5px !important;
@@ -518,9 +610,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -557,14 +647,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-habit-tracker" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#habit-tracker" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Paper
         <select id="paperSelect">
@@ -581,20 +672,20 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this monthly habit tracker printable">
-    <p>Track up to 15 daily habits across days 1&ndash;31 with a Month line at the top and a Monthly Notes &amp; Reflections section below. Choose A4 or US Letter in portrait or landscape layout above before printing.</p>
+    <p>Track up to 15 daily habits across days 1&ndash;31 with an editable Month line, habit name cells, and Monthly Notes &amp; Reflections lines. Click any day cell on screen to cycle through checked (&#10003;), missed (&times;), or blank, click Clear to reset all entries, and choose A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1>Monthly Habit Tracker</h1>
-      <div class="month-line">Month:<span></span></div>
+      <div class="month-line"><span>Month:</span><span class="month-input" contenteditable="true" aria-label="Month"></span></div>
     </header>
 
     <div class="tracker-scroll">
@@ -614,14 +705,14 @@
     <section class="notes-box">
       <div class="notes-header">Monthly Notes &amp; Reflections</div>
       <div class="notes-lines">
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
-        <div class="note-line"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
+        <div class="note-line" contenteditable="true"></div>
       </div>
     </section>
 
@@ -629,29 +720,55 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
     const habitBody = document.getElementById("habitBody");
+
+    const states = ["", "checked", "missed"];
+    const glyphs = { "": "", checked: "\u2713", missed: "\u00d7" };
 
     function buildRows() {
       const rowCount = 15;
       const dayCount = 31;
       let html = "";
       for (let r = 0; r < rowCount; r++) {
-        let cells = `<td class="habit-cell"></td>`;
+        let cells = `<td class="habit-cell" contenteditable="true" aria-label="Habit ${r + 1}"></td>`;
         for (let d = 0; d < dayCount; d++) {
-          cells += `<td></td>`;
+          cells += `<td class="day-cell" data-state="0" aria-label="Habit ${r + 1} day ${d + 1}"></td>`;
         }
         html += `<tr>${cells}</tr>`;
       }
       habitBody.innerHTML = html;
+
+      habitBody.querySelectorAll("td.day-cell").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const next = (Number(cell.dataset.state || 0) + 1) % states.length;
+          cell.dataset.state = String(next);
+          cell.classList.remove("checked", "missed");
+          const stateName = states[next];
+          if (stateName) cell.classList.add(stateName);
+          cell.textContent = glyphs[stateName];
+        });
+      });
     }
+
+    clearBtn.addEventListener("click", () => {
+      sheet.querySelectorAll(".month-input, td.habit-cell, .note-line").forEach((el) => {
+        el.textContent = "";
+      });
+      habitBody.querySelectorAll("td.day-cell").forEach((cell) => {
+        cell.dataset.state = "0";
+        cell.classList.remove("checked", "missed");
+        cell.textContent = "";
+      });
+    });
 
     const pageStyle = document.createElement("style");
     document.head.appendChild(pageStyle);

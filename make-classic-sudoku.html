@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Classic Sudoku Puzzle | PrintDeck</title>
+  <meta name="description" content="Printable 9x9 Classic Sudoku puzzle with Medium and Hard clue density, interactive on-screen digit entry, notes mode, Check, Clear, New Grid, Show Answers, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-classic-sudoku.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -107,6 +124,51 @@
     button.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
+    }
+
+    .keypad-bar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .keypad-digits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .keypad-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .keypad-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .keypad-status {
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .sheet-guide {
@@ -222,6 +284,44 @@
       color: var(--ink);
       background: var(--surface);
       line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    .cell.given {
+      background: #f8fafc;
+      color: var(--ink);
+    }
+
+    .cell.user-val {
+      color: var(--primary);
+    }
+
+    .cell.solution-val {
+      color: #0f766e;
+      background: #f0fdfa;
+    }
+
+    .cell.selected {
+      outline: 2.5px solid var(--primary);
+      outline-offset: -2.5px;
+      background: #eff6ff;
+      z-index: 2;
+    }
+
+    .cell.peer {
+      background: #f8fafc;
+    }
+
+    .cell.is-correct {
+      background: #f0fdf4;
+      color: #15803d;
+    }
+
+    .cell.is-incorrect {
+      background: #fef2f2;
+      color: #b91c1c;
     }
 
     .cell.box-right {
@@ -230,6 +330,25 @@
 
     .cell.box-bottom {
       border-bottom: 3.5px solid var(--ink);
+    }
+
+    .cell-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    .cell-notes span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .rules-strip {
@@ -285,20 +404,43 @@
       color: var(--ink);
     }
 
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -311,6 +453,17 @@
       .back-link {
         font-size: 13px;
         padding: 6px 8px;
+      }
+
+      .keypad-bar {
+        padding: 8px 10px;
+        margin-bottom: 10px;
+      }
+
+      .keypad-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
       }
 
       .sheet-guide {
@@ -362,6 +515,10 @@
         font-size: 18px;
       }
 
+      .cell-notes {
+        font-size: 7px;
+      }
+
       .rules-strip {
         flex-direction: column;
         gap: 4px;
@@ -389,9 +546,12 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
+      .keypad-bar,
       .sheet-guide,
       .site-footer {
         display: none !important;
@@ -457,14 +617,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-classic-sudoku" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-4.html#puzzle-classic-sudoku" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Level
         <select id="levelSelect">
@@ -488,21 +649,45 @@
           <option value="landscape">Landscape</option>
         </select>
       </label>
+
+      <label>
+        <input type="checkbox" id="answerToggle">
+        Show Answers
+      </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" id="shuffleBtn">New Grid</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
+  <div class="keypad-bar" role="toolbar" aria-label="Sudoku number pad">
+    <div class="keypad-digits">
+      <span>Keypad:</span>
+      <button type="button" class="keypad-btn" data-digit="1">1</button>
+      <button type="button" class="keypad-btn" data-digit="2">2</button>
+      <button type="button" class="keypad-btn" data-digit="3">3</button>
+      <button type="button" class="keypad-btn" data-digit="4">4</button>
+      <button type="button" class="keypad-btn" data-digit="5">5</button>
+      <button type="button" class="keypad-btn" data-digit="6">6</button>
+      <button type="button" class="keypad-btn" data-digit="7">7</button>
+      <button type="button" class="keypad-btn" data-digit="8">8</button>
+      <button type="button" class="keypad-btn" data-digit="9">9</button>
+      <button type="button" id="notesBtn">Notes: Off</button>
+      <button type="button" id="eraseCellBtn">Erase</button>
+    </div>
+    <span class="keypad-status" id="statusText">Click a cell and type 1&ndash;9 or use the keypad.</span>
+  </div>
+
   <section class="sheet-guide" aria-label="About this classic Sudoku puzzle">
-    <p>Fill the 9x9 grid divided into 3x3 boxes so that the digits 1 to 9 appear once in every row, column, and 3x3 block. Choose Medium or Hard clue density, click New Grid for a fresh puzzle, select A4 or US Letter in portrait or landscape layout, and print.</p>
+    <p>Fill the 9x9 grid divided into 3x3 boxes so that the digits 1 to 9 appear once in every row, column, and 3x3 block. Click any empty cell to enter digits 1&ndash;9 from your keyboard or keypad, toggle Notes to jot candidates, click Check to verify entries, toggle Show Answers, click New Grid for a fresh puzzle, and print at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Classic Sudoku</h1>
       <span class="sheet-subtitle" id="levelLabel">9x9 Logic Grid &bull; Medium</span>
     </header>
@@ -520,15 +705,21 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
     const levelSelect = document.getElementById("levelSelect");
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
+    const answerToggle = document.getElementById("answerToggle");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const shuffleBtn = document.getElementById("shuffleBtn");
     const printBtn = document.getElementById("printBtn");
+    const notesBtn = document.getElementById("notesBtn");
+    const eraseCellBtn = document.getElementById("eraseCellBtn");
+    const statusText = document.getElementById("statusText");
     const sheet = document.getElementById("sheet");
     const board = document.getElementById("sudokuBoard");
     const levelLabel = document.getElementById("levelLabel");
@@ -537,6 +728,13 @@
     document.head.appendChild(pageStyle);
 
     let seedOffset = 0;
+    let solutionGrid = [];
+    let givenMask = [];
+    let userGrid = [];
+    let notesGrid = [];
+    let selectedCoord = { r: 0, c: 0 };
+    let notesMode = false;
+    let checkStatus = [];
 
     function buildValidGrid(offset) {
       const grid = Array.from({ length: 9 }, () => Array(9).fill(0));
@@ -579,26 +777,113 @@
       return grid;
     }
 
-    function renderGrid() {
-      const solution = buildValidGrid(seedOffset);
+    function initPuzzleState() {
+      solutionGrid = buildValidGrid(seedOffset);
       const level = levelSelect.value;
       const clueCount = level === "hard" ? 28 : 36;
 
+      givenMask = Array.from({ length: 9 }, () => Array(9).fill(false));
+      userGrid = Array.from({ length: 9 }, () => Array(9).fill(0));
+      notesGrid = Array.from({ length: 9 }, () => Array.from({ length: 9 }, () => new Set()));
+      checkStatus = Array.from({ length: 9 }, () => Array(9).fill(""));
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const score = ((r * 13 + c * 7 + seedOffset * 19 + ((r + c) % 3) * 11) % 81);
+          if (score < clueCount) {
+            givenMask[r][c] = true;
+            userGrid[r][c] = solutionGrid[r][c];
+          }
+        }
+      }
+
+      statusText.textContent = "Click a cell and type 1\u20139 or use the keypad.";
+      renderGrid();
+    }
+
+    function applyDigitToSelected(digit) {
+      if (answerToggle.checked) return;
+      const { r, c } = selectedCoord;
+      if (givenMask[r][c]) return;
+
+      checkStatus[r][c] = "";
+      if (notesMode) {
+        userGrid[r][c] = 0;
+        if (notesGrid[r][c].has(digit)) {
+          notesGrid[r][c].delete(digit);
+        } else {
+          notesGrid[r][c].add(digit);
+        }
+      } else {
+        userGrid[r][c] = digit;
+        notesGrid[r][c].clear();
+      }
+      renderGrid();
+    }
+
+    function eraseSelected() {
+      if (answerToggle.checked) return;
+      const { r, c } = selectedCoord;
+      if (givenMask[r][c]) return;
+      userGrid[r][c] = 0;
+      notesGrid[r][c].clear();
+      checkStatus[r][c] = "";
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const level = levelSelect.value;
+      const showAnswers = answerToggle.checked;
       board.innerHTML = "";
 
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
           const cell = document.createElement("div");
           cell.className = "cell";
+          cell.setAttribute("role", "gridcell");
           if (c === 2 || c === 5) cell.classList.add("box-right");
           if (r === 2 || r === 5) cell.classList.add("box-bottom");
 
-          const score = ((r * 13 + c * 7 + seedOffset * 19 + ((r + c) % 3) * 11) % 81);
-          if (score < clueCount) {
-            cell.textContent = String(solution[r][c]);
-          } else {
-            cell.textContent = "";
+          const isSelected = selectedCoord.r === r && selectedCoord.c === c;
+          const isPeer =
+            !isSelected &&
+            (selectedCoord.r === r ||
+              selectedCoord.c === c ||
+              (Math.floor(selectedCoord.r / 3) === Math.floor(r / 3) &&
+                Math.floor(selectedCoord.c / 3) === Math.floor(c / 3)));
+
+          if (isSelected) cell.classList.add("selected");
+          else if (isPeer) cell.classList.add("peer");
+
+          const isGiven = givenMask[r][c];
+          const val = showAnswers ? solutionGrid[r][c] : userGrid[r][c];
+
+          if (isGiven) {
+            cell.classList.add("given");
+            cell.textContent = String(val);
+          } else if (showAnswers) {
+            cell.classList.add("solution-val");
+            cell.textContent = String(val);
+          } else if (val > 0) {
+            cell.classList.add("user-val");
+            cell.textContent = String(val);
+            if (checkStatus[r][c] === "correct") cell.classList.add("is-correct");
+            if (checkStatus[r][c] === "incorrect") cell.classList.add("is-incorrect");
+          } else if (notesGrid[r][c].size > 0) {
+            const notesWrap = document.createElement("div");
+            notesWrap.className = "cell-notes";
+            for (let n = 1; n <= 9; n++) {
+              const span = document.createElement("span");
+              span.textContent = notesGrid[r][c].has(n) ? String(n) : "";
+              notesWrap.appendChild(span);
+            }
+            cell.appendChild(notesWrap);
           }
+
+          cell.addEventListener("click", () => {
+            selectedCoord = { r, c };
+            renderGrid();
+          });
 
           board.appendChild(cell);
         }
@@ -606,6 +891,84 @@
 
       levelLabel.textContent = `9x9 Logic Grid \u2022 ${level === "hard" ? "Hard" : "Medium"}`;
     }
+
+    document.querySelectorAll(".keypad-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const digit = Number(btn.dataset.digit);
+        applyDigitToSelected(digit);
+      });
+    });
+
+    notesBtn.addEventListener("click", () => {
+      notesMode = !notesMode;
+      notesBtn.classList.toggle("primary", notesMode);
+      notesBtn.textContent = notesMode ? "Notes: On" : "Notes: Off";
+    });
+
+    eraseCellBtn.addEventListener("click", eraseSelected);
+
+    clearBtn.addEventListener("click", () => {
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (!givenMask[r][c]) {
+            userGrid[r][c] = 0;
+            notesGrid[r][c].clear();
+            checkStatus[r][c] = "";
+          }
+        }
+      }
+      statusText.textContent = "Cleared your entries.";
+      renderGrid();
+    });
+
+    checkBtn.addEventListener("click", () => {
+      let filled = 0;
+      let correct = 0;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          if (givenMask[r][c]) continue;
+          const val = userGrid[r][c];
+          if (val > 0) {
+            filled += 1;
+            if (val === solutionGrid[r][c]) {
+              checkStatus[r][c] = "correct";
+              correct += 1;
+            } else {
+              checkStatus[r][c] = "incorrect";
+            }
+          } else {
+            checkStatus[r][c] = "";
+          }
+        }
+      }
+      statusText.textContent = `Checked ${filled} entries: ${correct} correct.`;
+      renderGrid();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+      if (e.key >= "1" && e.key <= "9") {
+        applyDigitToSelected(Number(e.key));
+      } else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") {
+        eraseSelected();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedCoord.r = (selectedCoord.r + 8) % 9;
+        renderGrid();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedCoord.r = (selectedCoord.r + 1) % 9;
+        renderGrid();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        selectedCoord.c = (selectedCoord.c + 8) % 9;
+        renderGrid();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        selectedCoord.c = (selectedCoord.c + 1) % 9;
+        renderGrid();
+      }
+    });
 
     function applySettings() {
       const paper = paperSelect.value;
@@ -621,10 +984,11 @@
       pageStyle.textContent = `@page { size: ${size} ${layout}; margin: 6mm; }`;
     }
 
-    levelSelect.addEventListener("change", renderGrid);
+    levelSelect.addEventListener("change", initPuzzleState);
+    answerToggle.addEventListener("change", renderGrid);
     shuffleBtn.addEventListener("click", () => {
       seedOffset += 1;
-      renderGrid();
+      initPuzzleState();
     });
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
@@ -634,7 +998,7 @@
     });
 
     applySettings();
-    renderGrid();
+    initPuzzleState();
   </script>
 </body>
 </html>

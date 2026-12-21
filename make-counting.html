@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Counting &amp; Number Bonds Worksheet | PrintDeck</title>
+  <meta name="description" content="Printable Counting &amp; Quantity worksheet with six object sets up to 10 or 20, editable Name and Date fields, interactive on-screen total entry, Check, Clear, Show Answers, New Sheet, and A4 or US Letter printing.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-counting.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -15,6 +19,11 @@
       --soft: #f1f5f9;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --hi: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --bad-bg: #fee2e2;
+      --bad-ink: #991b1b;
     }
 
     * {
@@ -39,18 +48,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +86,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -193,9 +215,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: var(--hi);
     }
 
     .prompt-bar {
@@ -272,21 +302,39 @@
       font-weight: 700;
     }
 
-    .answer-box {
+    .answer-input {
       width: 68px;
       height: 32px;
       border: 1.5px solid var(--ink);
       border-radius: 4px;
       background: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      text-align: center;
+      font-family: inherit;
       font-size: 18px;
       font-weight: 700;
+      color: var(--ink);
+      outline: none;
     }
 
-    .answer-box.answer-shown {
+    .answer-input:focus {
+      background: var(--hi);
+      border-color: var(--primary);
+    }
+
+    .answer-input.answer-shown {
       background: var(--line);
+    }
+
+    .answer-input.checked-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-ink);
+    }
+
+    .answer-input.checked-bad {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+      border-color: var(--bad-ink);
     }
 
     .sheet-footer {
@@ -325,21 +373,44 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    /* -- Responsive -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -390,7 +461,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .prompt-bar {
@@ -422,7 +493,7 @@
         height: 22px;
       }
 
-      .answer-box {
+      .answer-input {
         width: 58px;
         height: 28px;
         font-size: 15px;
@@ -486,6 +557,17 @@
       .count-card {
         background: #ffffff !important;
       }
+
+      .answer-input.checked-ok,
+      .answer-input.checked-bad {
+        background: transparent !important;
+        color: var(--ink) !important;
+        border-color: var(--ink) !important;
+      }
+
+      .meta-line {
+        background: transparent !important;
+      }
     }
 
     /* Portrait print styles */
@@ -540,7 +622,7 @@
         width: 22px !important;
         height: 22px !important;
       }
-      body.print-landscape .answer-box {
+      body.print-landscape .answer-input {
         width: 58px !important;
         height: 28px !important;
         font-size: 15px !important;
@@ -551,14 +633,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-counting" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="page-2.html#counting" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Range
         <select id="rangeSelect">
@@ -586,23 +669,24 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" id="checkBtn">Check</button>
+      <button type="button" id="clearBtn">Clear</button>
       <button type="button" id="newBtn">New Sheet</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this counting and quantity worksheet">
-    <p>Count six sets of illustrated objects&mdash;apples, stars, balls, leaves, hearts, and blocks&mdash;up to 10 or 20 and write each total in the answer box. Includes Name and Date header lines, Show Answers toggle, New Sheet generator, and A4 or US Letter portrait or landscape print options.</p>
+    <p>Count six sets of illustrated objects&mdash;apples, stars, balls, leaves, hearts, and blocks&mdash;up to 10 or 20 and type or write each total in the answer box. Includes editable Name and Date lines, Check, Clear, Show Answers toggle, New Sheet generator, and A4 or US Letter printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Counting &amp; Quantity</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Name:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Name:</span><span class="meta-line" contenteditable="true" aria-label="Name"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
@@ -614,7 +698,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -622,6 +706,8 @@
     const paperSelect = document.getElementById("paperSelect");
     const layoutSelect = document.getElementById("layoutSelect");
     const answerToggle = document.getElementById("answerToggle");
+    const checkBtn = document.getElementById("checkBtn");
+    const clearBtn = document.getElementById("clearBtn");
     const newBtn = document.getElementById("newBtn");
     const printBtn = document.getElementById("printBtn");
     const sheet = document.getElementById("sheet");
@@ -637,11 +723,15 @@
     ];
 
     let boxesData = [];
+    let userAnswers = ["", "", "", "", "", ""];
+    let checkStatus = ["", "", "", "", "", ""];
 
     function generateBoxes() {
       const maxVal = parseInt(rangeSelect.value, 10);
       const usedCounts = new Set();
       boxesData = [];
+      userAnswers = ["", "", "", "", "", ""];
+      checkStatus = ["", "", "", "", "", ""];
 
       for (let i = 0; i < 6; i++) {
         let count = Math.floor(Math.random() * maxVal) + 1;
@@ -667,8 +757,10 @@
         card.className = "count-card";
 
         const svgsHtml = Array.from({ length: box.count }, () => box.icon.svg).join("");
-        const ansClass = showAnswers ? "answer-box answer-shown" : "answer-box";
-        const ansText = showAnswers ? String(box.count) : "";
+        const classes = ["answer-input"];
+        if (showAnswers) classes.push("answer-shown");
+        if (!showAnswers && checkStatus[idx] === "ok") classes.push("checked-ok");
+        if (!showAnswers && checkStatus[idx] === "bad") classes.push("checked-bad");
 
         card.innerHTML = `
           <div class="count-top">
@@ -678,12 +770,40 @@
           <div class="items-stage" aria-label="${box.count} ${box.icon.name} icons">${svgsHtml}</div>
           <div class="answer-row">
             <span class="answer-label">Total:</span>
-            <div class="${ansClass}">${ansText}</div>
+            <input type="text" inputmode="numeric" maxlength="2" class="${classes.join(" ")}" aria-label="Total for Box ${idx + 1}">
           </div>
         `;
 
+        const input = card.querySelector(".answer-input");
+        if (showAnswers) {
+          input.value = String(box.count);
+          input.readOnly = true;
+        } else {
+          input.value = userAnswers[idx] || "";
+          input.addEventListener("input", () => {
+            const clean = input.value.replace(/[^0-9]/g, "");
+            input.value = clean;
+            userAnswers[idx] = clean;
+            checkStatus[idx] = "";
+            input.classList.remove("checked-ok", "checked-bad");
+          });
+        }
+
         countGrid.appendChild(card);
       });
+    }
+
+    function checkAnswers() {
+      if (answerToggle.checked) return;
+      boxesData.forEach((box, idx) => {
+        const raw = (userAnswers[idx] || "").trim();
+        if (!raw) {
+          checkStatus[idx] = "";
+          return;
+        }
+        checkStatus[idx] = Number(raw) === box.count ? "ok" : "bad";
+      });
+      renderBoxes();
     }
 
     const pageStyle = document.createElement("style");
@@ -705,7 +825,20 @@
 
     rangeSelect.addEventListener("change", generateBoxes);
     newBtn.addEventListener("click", generateBoxes);
-    answerToggle.addEventListener("change", renderBoxes);
+    checkBtn.addEventListener("click", checkAnswers);
+    clearBtn.addEventListener("click", () => {
+      userAnswers = ["", "", "", "", "", ""];
+      checkStatus = ["", "", "", "", "", ""];
+      answerToggle.checked = false;
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      renderBoxes();
+    });
+    answerToggle.addEventListener("change", () => {
+      checkStatus = ["", "", "", "", "", ""];
+      renderBoxes();
+    });
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", applySettings);
     printBtn.addEventListener("click", () => {

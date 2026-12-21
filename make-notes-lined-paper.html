@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Notes &amp; Lined Paper Sheet | PrintDeck</title>
+  <meta name="description" content="Printable Notes and Lined Paper sheet with Wide Ruled, College Ruled, and Graph Grid options, optional left margin, editable Topic and Date fields, and Clear button. Configure A4 or US Letter in portrait or landscape and print at 100% scale.">
+  <meta name="author" content="Gavin Pluke">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://printdeck.org/make-notes-lined-paper.html">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -39,18 +43,30 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 18px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px 14px;
       align-items: center;
-      justify-content: space-between;
     }
 
-    .toolbar-group {
+    .toolbar-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 10px 14px;
       align-items: center;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
     }
 
     .back-link {
@@ -65,6 +81,7 @@
       border-radius: 6px;
       padding: 8px 12px;
       background: var(--primary);
+      white-space: nowrap;
     }
 
     .back-link:hover {
@@ -121,7 +138,6 @@
       color: var(--ink);
     }
 
-    /* -- Screen preview sheet -- */
     .sheet {
       margin: 0 auto;
       background: var(--surface);
@@ -193,9 +209,17 @@
 
     .meta-line {
       display: inline-block;
-      width: 115px;
+      min-width: 115px;
       border-bottom: 1px solid var(--ink);
-      height: 14px;
+      height: 15px;
+      color: var(--ink);
+      font-weight: 500;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .meta-line:focus {
+      background: #eff6ff;
     }
 
     .page-frame {
@@ -233,6 +257,16 @@
       flex: 1 1 0;
       min-height: 16px;
       border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 4px 2px;
+      font-size: 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .ruled-row:focus {
+      background: #eff6ff;
     }
 
     .ruled-row:last-child {
@@ -249,6 +283,16 @@
         linear-gradient(to right, var(--line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--line) 1px, transparent 1px);
       background-size: 24px 24px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 24px;
+      color: var(--ink);
+      outline: none;
+      overflow: auto;
+    }
+
+    .grid-area:focus {
+      background-color: rgba(239, 246, 255, 0.55);
     }
 
     .page-frame.style-grid .ruled-area {
@@ -299,21 +343,43 @@
       color: var(--ink);
     }
 
-    /* -- Mobile -- */
+    @media (max-width: 820px) {
+      .toolbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .toolbar-controls {
+        grid-column: 1 / -1;
+        order: 2;
+      }
+
+      .toolbar-actions {
+        order: 1;
+      }
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 10px 8px 24px;
       }
 
       .toolbar {
+        grid-template-columns: 1fr;
         padding: 10px;
         margin-bottom: 10px;
         gap: 8px;
       }
 
-      .toolbar-group {
+      .toolbar-nav,
+      .toolbar-controls,
+      .toolbar-actions {
+        order: initial;
         width: 100%;
         justify-content: space-between;
+      }
+
+      .toolbar-actions button {
+        flex: 1 1 auto;
       }
 
       .toolbar label {
@@ -364,7 +430,7 @@
       }
 
       .meta-line {
-        width: 90px;
+        min-width: 90px;
       }
 
       .page-frame {
@@ -392,7 +458,6 @@
       }
     }
 
-    /* -- Print base -- */
     @media print {
       html,
       body {
@@ -401,6 +466,8 @@
         background: #ffffff !important;
         width: 100% !important;
         height: 100% !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .toolbar,
@@ -437,9 +504,14 @@
       .margin-col {
         background: #ffffff !important;
       }
+
+      .meta-line,
+      .ruled-row,
+      .grid-area {
+        background: transparent !important;
+      }
     }
 
-    /* Portrait print styles */
     @media print {
       body.print-portrait .sheet-header {
         margin-bottom: 7px !important;
@@ -452,10 +524,7 @@
         margin-top: 4px !important;
         font-size: 8.5px !important;
       }
-    }
 
-    /* Landscape print styles */
-    @media print {
       body.print-landscape .sheet-header {
         margin-bottom: 4px !important;
         padding-bottom: 4px !important;
@@ -472,14 +541,15 @@
       }
     }
   </style>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://printdeck.org/make-notes-lined-paper" />
 </head>
 <body>
 
   <div class="toolbar">
-    <div class="toolbar-group">
+    <div class="toolbar-nav">
       <a href="printdeck.html#notes-lined-paper" class="back-link">&larr; Back</a>
+    </div>
+
+    <div class="toolbar-controls">
       <label>
         Line Style
         <select id="styleSelect">
@@ -511,36 +581,36 @@
       </label>
     </div>
 
-    <div class="toolbar-group">
+    <div class="toolbar-actions">
+      <button type="button" class="primary" id="clearBtn">Clear</button>
       <button type="button" class="primary" id="printBtn">Print</button>
     </div>
   </div>
 
   <section class="sheet-guide" aria-label="About this notes and lined paper sheet">
-    <p>Take structured notes with Topic and Date fields across Wide Ruled, College Ruled, or Graph Grid formats, with an optional left margin line for ruled pages. Select your line style, margin setting, and A4 or US Letter portrait or landscape layout above before printing.</p>
+    <p>Take structured notes with editable or write-in Topic and Date fields across Wide Ruled, College Ruled, or Graph Grid formats, with an optional left margin line for ruled pages. Click lines or the grid area on screen to draft notes, click Clear to reset text and header fields, and choose A4 or US Letter in portrait or landscape layout above before printing at 100% scale with fit-to-page disabled.</p>
   </section>
 
   <main class="sheet paper-a4 layout-portrait" id="sheet">
     <header class="sheet-header">
-  <meta name="google-adsense-account" content="ca-pub-3002546513226125">
       <h1 class="sheet-title">Notes</h1>
       <div class="meta-fields">
-        <div class="meta-field"><span>Topic:</span><span class="meta-line"></span></div>
-        <div class="meta-field"><span>Date:</span><span class="meta-line"></span></div>
+        <div class="meta-field"><span>Topic:</span><span class="meta-line" contenteditable="true" aria-label="Topic"></span></div>
+        <div class="meta-field"><span>Date:</span><span class="meta-line" contenteditable="true" aria-label="Date"></span></div>
       </div>
     </header>
 
     <section class="page-frame has-margin" id="pageFrame" aria-label="Note writing sheet">
       <div class="margin-col" aria-hidden="true"></div>
       <div class="ruled-area" id="ruledArea"></div>
-      <div class="grid-area" aria-hidden="true"></div>
+      <div class="grid-area" id="gridArea" contenteditable="true" aria-label="Graph grid notes"></div>
     </section>
 
     <div class="sheet-footer">PrintDeck &bull; Free Printable Notes Sheet</div>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
+    <p>&copy; 2026 PrintDeck. Created by Gavin Pluke. Free for personal use. &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms and Conditions</a></p>
   </footer>
 
   <script>
@@ -551,6 +621,8 @@
     const sheet = document.getElementById("sheet");
     const pageFrame = document.getElementById("pageFrame");
     const ruledArea = document.getElementById("ruledArea");
+    const gridArea = document.getElementById("gridArea");
+    const clearBtn = document.getElementById("clearBtn");
     const printBtn = document.getElementById("printBtn");
 
     function renderLines() {
@@ -572,8 +644,20 @@
       for (let i = 0; i < rowCount; i++) {
         const div = document.createElement("div");
         div.className = "ruled-row";
+        div.setAttribute("contenteditable", "true");
+        div.setAttribute("aria-label", `Note line ${i + 1}`);
         ruledArea.appendChild(div);
       }
+    }
+
+    function clearSheet() {
+      sheet.querySelectorAll("header .meta-line[contenteditable='true']").forEach((el) => {
+        el.textContent = "";
+      });
+      ruledArea.querySelectorAll(".ruled-row").forEach((el) => {
+        el.textContent = "";
+      });
+      gridArea.textContent = "";
     }
 
     function updateMargin() {
@@ -603,6 +687,7 @@
 
     styleSelect.addEventListener("change", renderLines);
     marginSelect.addEventListener("change", updateMargin);
+    clearBtn.addEventListener("click", clearSheet);
     paperSelect.addEventListener("change", applySettings);
     layoutSelect.addEventListener("change", () => {
       applySettings();
