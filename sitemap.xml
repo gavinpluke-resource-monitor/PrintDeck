@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://printdeck.org/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://printdeck.org/make-2027-calendar</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://printdeck.org/make-alphabet-tracing</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://printdeck.org/make-battleship-grid</loc>
@@ -333,4 +333,3 @@
     <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
-
