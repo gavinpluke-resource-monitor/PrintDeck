@@ -1,6 +1,2 @@
 ﻿/favicon.ico /favicon.svg 301
 /downloads/downloads/* /downloads/:splat 301
-/downloads/*.pdf  410
-/make-coloring-wildlife-portrait  410
-/make-nonogram-picross  410
-/make-coloring-geometric-mandala  410
