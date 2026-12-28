@@ -1,8 +1,4 @@
-﻿const GONE_EXACT = new Set([
-  "/make-coloring-wildlife-portrait",
-  "/make-nonogram-picross",
-  "/make-coloring-geometric-mandala",
-]);
+const GONE_EXACT = new Set([]);
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
