@@ -1,2 +1,3 @@
 ﻿/favicon.ico /favicon.svg 301
 /downloads/downloads/* /downloads/:splat 301
+/printdeck / 301
